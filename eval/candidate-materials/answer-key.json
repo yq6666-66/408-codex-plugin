@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0",
+  "basis": "项目原创参考解。盲解比对另存，行为轨不读取此文件。",
+  "answers": [
+    {
+      "questionId": "EX-DS-EXT-001",
+      "referenceAnswer": "1；5。",
+      "reason": "4 的首位置是 1；10 超出最大元素，插入点落在尾后的 5。"
+    },
+    {
+      "questionId": "EX-DS-EXT-002",
+      "referenceAnswer": "B、D、A、C；不能。",
+      "reason": "键为 1 的 B 在 D 前，键为 2 的 A 在 C 前；仅看键值无法观察同键身份顺序，单个样例也不能证明算法对所有输入稳定。"
+    },
+    {
+      "questionId": "EX-DS-EXT-003",
+      "referenceAnswer": "5 个叶子，12 个结点。",
+      "reason": "n₀=n₂+1=5；4×2+3=11 条边，非空树共有 12 个结点。"
+    },
+    {
+      "questionId": "EX-DS-EXT-004",
+      "referenceAnswer": "A、B、C、D；加边后无拓扑序。",
+      "reason": "依次使 C 和 D 入度归零；新增 B→C→D→B 构成环。"
+    },
+    {
+      "questionId": "EX-CO-EXT-001",
+      "referenceAnswer": "01001；10111；11101，即 −3，无有符号溢出。",
+      "reason": "00110 + (10110+1) 得 11101；−3 属于 [−16,15]。 按题设进位输入为0，完整第二加数为10111；若说明取反得到10110、另加进位1，还须换算出本题要求的完整加数。"
+    },
+    {
+      "questionId": "EX-CO-EXT-002",
+      "referenceAnswer": "未命中、命中、未命中、未命中；34 替换块 0。",
+      "reason": "块号依次为 0、0、4、0。块 0 与块 4 都映射行 0。"
+    },
+    {
+      "questionId": "EX-CO-EXT-003",
+      "referenceAnswer": "CPI=3，CPU 时间 6 μs。",
+      "reason": "总周期 300×2+100×6=1200，以 200×10⁶ 周期/秒换算。"
+    },
+    {
+      "questionId": "EX-CO-EXT-004",
+      "referenceAnswer": "9 拍，27 ns。",
+      "reason": "首条填流水需 4 拍，后 5 条每拍完成一条。"
+    },
+    {
+      "questionId": "EX-OS-EXT-001",
+      "referenceAnswer": "FIFO 3 次，LRU 4 次；第 4 次访问 C 首次淘汰不同。",
+      "reason": "FIFO 第4步淘汰 A，末步 B 命中；LRU 第4步淘汰 B，末步 B 缺页。"
+    },
+    {
+      "questionId": "EX-OS-EXT-002",
+      "referenceAnswer": "首次响应 3；周转 5；等待 3。",
+      "reason": "B 由 5 运行至 7，相对到达时刻 2 计算。一次连续无 I/O 的非抢占运行使等待全部集中在首次运行前。"
+    },
+    {
+      "questionId": "EX-OS-EXT-003",
+      "referenceAnswer": "虚拟页号 2、页内偏移 5、物理地址 6149。",
+      "reason": "2053=2×1024+5，映射页框 6 后地址为 6×1024+5。"
+    },
+    {
+      "questionId": "EX-OS-EXT-004",
+      "referenceAnswer": "选 Y 需保存被修改数据；选 X 无需写回。",
+      "reason": "两者均有后备副本。X 与副本一致，Y 的副本过时；不能在复用页框时丢掉 Y 的唯一最新版本。"
+    },
+    {
+      "questionId": "EX-CN-EXT-001",
+      "referenceAnswer": "520、520、540。",
+      "reason": "[520,529] 尚缺时累计边界停在 520；空洞填满并接上已缓存片段后，连续范围到 539。"
+    },
+    {
+      "questionId": "EX-CN-EXT-002",
+      "referenceAnswer": "C、B。",
+      "reason": "10.4.9.1 同时匹配三个前缀，/16 最长；10.5.9.1 最长匹配 /8。"
+    },
+    {
+      "questionId": "EX-CN-EXT-003",
+      "referenceAnswer": "6 ms。",
+      "reason": "每链路串行化 8000/(8×10⁶) 秒=1 ms；两次串行化与两段各 2 ms 的传播相加。"
+    },
+    {
+      "questionId": "EX-CN-EXT-004",
+      "referenceAnswer": "1500 字节。",
+      "reason": "两窗口上限取较小值 4000，扣除已在途 2500；不把较大接收窗口当作唯一限制。"
+    },
+    {
+      "questionId": "EX-MA-EXT-001",
+      "referenceAnswer": "ξ=2。",
+      "reason": "[1,3] 连续、(1,3) 可导；割线斜率 (12−2)/2=5，与 2ξ+1=5 相等。"
+    },
+    {
+      "questionId": "EX-MA-EXT-002",
+      "referenceAnswer": "(x,y)=(t,3−t)，t 为任意实数；改成 7 时无实数解。",
+      "reason": "第二式原来为第一式两倍；改后消元得 0=1。"
+    },
+    {
+      "questionId": "EX-MA-EXT-003",
+      "referenceAnswer": "新积分限 1、2；结果 ln 2。",
+      "reason": "du=2x dx，积分化为 ∫₁² du/u。"
+    },
+    {
+      "questionId": "EX-EN-EXT-001",
+      "referenceAnswer": "让步为试调查只有 12 份回复；直接理由为访谈没有发现表述含混的题项。",
+      "reason": "Although 从句交代不利情况；because 从句解释仍保留问卷的理由。可用等义中文。"
+    },
+    {
+      "questionId": "EX-EN-EXT-002",
+      "referenceAnswer": "例如 Cycling to work is associated with lower self-reported stress in this study.",
+      "reason": "选择 is associated with 或明确同义的非因果措辞；保留自报压力与本研究范围。"
+    },
+    {
+      "questionId": "EX-EN-EXT-003",
+      "referenceAnswer": "例如 Could you please send me your feedback on my project by Friday?",
+      "reason": "语法通顺且具备礼貌请求、明确项目反馈及不晚于周五的期限即可。可接受 would/could、合宜的完整陈述式问句等。"
+    },
+    {
+      "questionId": "EX-PO-EXT-001",
+      "referenceAnswer": "甲对；乙错。",
+      "reason": "全国人大制定、修改刑事、民事、国家机构及其他基本法律。常委会在全国人大闭会期间可作部分补充和修改，但不得同该法律的基本原则相抵触。"
+    },
+    {
+      "questionId": "EX-PO-EXT-002",
+      "referenceAnswer": "590 未达 600 人的提议下限；有效提议表决至少需 2000 人赞成。",
+      "reason": "人大代表联名路径至少五分之一，赞成票按全体代表至少三分之二计算；此处未采用全国人大常委会提议的另一条路径。"
+    }
+  ],
+  "extraCardSelfCheck": {
+    "CO-ALU-001": "按题设进位输入为0，应与 A 直接相加的完整4位数为1011，结果1101，表示 −3，无有符号溢出。"
+  }
+}

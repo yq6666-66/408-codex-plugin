@@ -84,7 +84,7 @@ class HostTraceAuditTests(unittest.TestCase):
         self.assertEqual(report["pluginSkillInvocations"], 0)
 
     def test_bare_skill_name_is_supported(self):
-        self.write(event(skill="kaoyan-review-executor"))
+        self.write(event(skill="kaoyan-study-cycle"))
         self.assertEqual(audit_trace(self.path, "explicit")["pluginSkillInvocations"], 1)
 
     def test_empty_or_wrong_format_is_rejected(self):

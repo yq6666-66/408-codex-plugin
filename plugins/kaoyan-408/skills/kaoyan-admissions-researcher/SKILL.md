@@ -8,7 +8,7 @@ description: 调研硕士招生院校、招生详情、最近两个已完成招�
 ## 加载与边界
 
 - 读取 [能力路由契约](../../references/capability-routing-contract.md)、[证据与版权契约](../../references/evidence-copyright-contract.md) 和 [招生调研共享契约](../../references/admissions-research-contract.md)。
-- 本轮主责是招生调研；需要规划时完成必要事实检索后由主 Agent 连续交给 `$kaoyan-408-planner`，不要求用户复制交接卡。
+- 本轮主责是招生调研；需要规划时完成必要事实检索后由主 Agent 连续交给 `$kaoyan-study-cycle`，不要求用户复制交接卡。
 - 默认 Markdown 报告，无应用、数据库或强制 JSON。查询默认不自动保存；用户明确要求保存后才读取相应双知识库写入规则。
 
 ## 连续调研流程

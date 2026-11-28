@@ -156,7 +156,7 @@ class RepositoryMutationTests(unittest.TestCase):
         path = self.repo / "README.md"
         path.write_text(
             path.read_text(encoding="utf-8").replace(
-                f"--ref v{self.version}", "--ref v9.9.9"
+                "--ref v2.8.0", "--ref v9.9.9"
             ),
             encoding="utf-8",
             newline="\n",
@@ -168,7 +168,7 @@ class RepositoryMutationTests(unittest.TestCase):
         path = self.repo / "README.md"
         path.write_text(
             path.read_text(encoding="utf-8").replace(
-                f"--branch v{self.version}", "--branch v9.9.9"
+                "--branch v2.8.0", "--branch v9.9.9"
             ),
             encoding="utf-8",
             newline="\n",

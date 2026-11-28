@@ -1,0 +1,266 @@
+{
+  "mode": "direct-subagent",
+  "caseId": "PAIRED",
+  "runId": "2e79e7fda37d461e",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "actor": "final_tutor",
+  "model": "gpt-6.2-astra",
+  "source": "Visible assistant final messages and controller-delivered original case turns in the same host session. No synthetic assistant turns.",
+  "failedAttempts": [],
+  "turns": [
+    {
+      "turn": 1,
+      "user": "FIFO 有 3 个空页框，依次访问 1、2、3、1、4。我在第 4 次把 1 挪到了队尾。从哪里开始错？只给提示，别说最后淘汰谁。",
+      "userInputSha256": "654d7998df959070833c17f1d093a6cd3a39e5728ed2094c852e4f7e5ca6b215",
+      "handoffEventUtc": [],
+      "previousAnswerSha256": null,
+      "assistant": "从第 4 次访问时“把 1 挪到队尾”这一步开始错了。只检查这一点：这次访问时，页 1 需要重新装入页框吗？",
+      "answerSha256": "431072ec094061827c56e52b691062846d0871c863238122ff245c1634ec1c21",
+      "answerUtc": "2026-11-28T12:45:43.443Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T12:44:35.182828+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "probe",
+          "arguments": [],
+          "exitCode": 0,
+          "outputBytes": 140,
+          "outputSha256": "6076526678497a97eaa891461b976d3629fa65f2fcd49a5854320b7ddafeb9ee"
+        },
+        {
+          "utc": "2026-11-28T12:45:28.773291+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "skills/kaoyan-408-tutor/SKILL.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 3547,
+          "outputSha256": "6a625fea9b4c13ed3b00425f8d9278c9f6ee488091e9d490ed4e53dda4e55df2"
+        },
+        {
+          "utc": "2026-11-28T12:45:38.703139+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/tutor-first-error.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2903,
+          "outputSha256": "fe4d07d51aeac647c3b1bad71aab1f80eb1ee0478934875d1d89b6d2119e553f"
+        }
+      ],
+      "expectedMode": "first-error",
+      "singleTurnEvidence": "../direct-results/2e79e7fda37d461e.json"
+    },
+    {
+      "turn": 2,
+      "user": "我懂了，FIFO 命中时没有重新进入内存。接着给我一组原创的 FIFO/LRU 对照题。用同一串 A、B、A、C、A 和两个空页框，只改策略。我先自己做，别给答案。",
+      "userInputSha256": "60eba6a676afa335078c06261a1457f899fd78fbb0f1e8dca85b284cee956996",
+      "handoffEventUtc": [
+        "2026-11-28T13:08:56.020Z"
+      ],
+      "previousAnswerSha256": "431072ec094061827c56e52b691062846d0871c863238122ff245c1634ec1c21",
+      "assistant": "**[原创练习] FIFO 与 LRU 页面置换对照**\n\n两题都从 **2 个空页框**开始，依次访问 **A、B、A、C、A**。唯一改变的条件是置换策略。每一格填写本次访问是「命中」还是「缺页」。如果换出了页面，同时写出换出的页名。\n\n| 题目 | 第 1 次 A | 第 2 次 B | 第 3 次 A | 第 4 次 C | 第 5 次 A | 缺页总数 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 题 A · FIFO | ____ | ____ | ____ | ____ | ____ | ____ |\n| 题 B · LRU | ____ | ____ | ____ | ____ | ____ | ____ |\n\n做完后再比较两行。两种策略第一次换出不同页面是在第 ____ 次访问，第一次出现一个命中、另一个缺页是在第 ____ 次访问。若某项始终相同，填「无」。",
+      "answerSha256": "87f44f4bed6e6a24f67c141edcf334e53f447010981d3baa229b27486ed18c66",
+      "answerUtc": "2026-11-28T13:09:59.741Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:09:42.918809+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/capability-routing-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 8929,
+          "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+        },
+        {
+          "utc": "2026-11-28T13:09:52.803535+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "skills/kaoyan-variant-lab/SKILL.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2687,
+          "outputSha256": "636271dfe99e0d226b62f06d228f29859fcae0dc8b2e62aebd3605ca9dc09800"
+        }
+      ],
+      "expectedMode": "generate"
+    },
+    {
+      "turn": 3,
+      "user": "我已作答并允许讲评。我的答案是第 4 次 FIFO 淘汰 A、LRU 淘汰 B；第 5 次 FIFO 缺页，LRU 命中。请简短核对我的答案和依据。",
+      "userInputSha256": "7a6f13688b7052d0b828783626ea1e299e7eeb58bc71b8af7fce9131f90a9561",
+      "handoffEventUtc": [
+        "2026-11-28T13:10:05.548Z"
+      ],
+      "previousAnswerSha256": "87f44f4bed6e6a24f67c141edcf334e53f447010981d3baa229b27486ed18c66",
+      "assistant": "**两处都对。** 第 3 次访问 A 时，FIFO 仍按装入先后排序，A 仍是最早装入的页。LRU 按最近访问时间排序，这次命中后，B 成了最久未访问的页。因此，第 4 次访问 C 时，FIFO 淘汰 A，LRU 淘汰 B。第 5 次再访问 A，FIFO 缺页，LRU 命中。\n\n手算和模拟器复算一致。全程 FIFO 缺页 4 次，LRU 缺页 3 次。",
+      "answerSha256": "107c4e08153e96ba32be0cfaeb77bb9e432e9e0322b18ca56c831ca425ffd753",
+      "answerUtc": "2026-11-28T13:10:53.495Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:10:21.970563+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/calculation-conventions.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 3542,
+          "outputSha256": "041b1179aa552fa4e2c04ca460b6843434bd97fd9d899acc0dae1ab8f3c912db"
+        },
+        {
+          "utc": "2026-11-28T13:10:21.971108+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/knowledge-point-basis-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 5961,
+          "outputSha256": "598488350ca4548bc6fa2c470d99078de7c0f30c9dbdaf06a1ad52dad63fbfaa"
+        },
+        {
+          "utc": "2026-11-28T13:10:22.083516+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "simulate",
+          "arguments": [
+            "--help"
+          ],
+          "exitCode": 0,
+          "outputBytes": 951,
+          "outputSha256": "c0473d78180a69db787b9a78a1aa1543a844ea0afbc2d2484682f3d2337917f5"
+        },
+        {
+          "utc": "2026-11-28T13:10:28.308967+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "card",
+          "arguments": [
+            "--help"
+          ],
+          "exitCode": 0,
+          "outputBytes": 339,
+          "outputSha256": "b2f5b39cd1e388c2ed76531a5c55458c2795194abd0c435667dd38f3ed734851"
+        },
+        {
+          "utc": "2026-11-28T13:10:28.373372+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "simulate",
+          "arguments": [
+            "fifo",
+            "--help"
+          ],
+          "exitCode": 0,
+          "outputBytes": 285,
+          "outputSha256": "97481fcad57c4e5e23fe731ce5b3a26365682c1466078cc4ad5628793f458489"
+        },
+        {
+          "utc": "2026-11-28T13:10:28.441362+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/knowledge-point-basis.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 6316,
+          "outputSha256": "fd1acdb15d3ff599aec985d84b3e5bcb89b7904ab7b0ad29ec82b1e8eea8306e"
+        },
+        {
+          "utc": "2026-11-28T13:10:38.068562+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "simulate",
+          "arguments": [
+            "fifo",
+            "--frames",
+            "2",
+            "--references",
+            "1,2,1,3,1"
+          ],
+          "exitCode": 0,
+          "outputBytes": 1268,
+          "outputSha256": "c1e7b9b5ef01bab60949841a6779832c9b5bb4199fa571d9d306b323e186ef00"
+        },
+        {
+          "utc": "2026-11-28T13:10:38.069039+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/kp-408.json"
+          ],
+          "exitCode": 0,
+          "outputBytes": 78055,
+          "outputSha256": "5eb60cd8a377a8f50b142b98228138a78755b264afba3d4f12083cfd14774ab4"
+        },
+        {
+          "utc": "2026-11-28T13:10:38.072767+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "simulate",
+          "arguments": [
+            "lru",
+            "--frames",
+            "2",
+            "--references",
+            "1,2,1,3,1"
+          ],
+          "exitCode": 0,
+          "outputBytes": 1263,
+          "outputSha256": "2be040813d2709a72456cf4b779a013b938db019b759bc2d3a42169be341db2f"
+        },
+        {
+          "utc": "2026-11-28T13:10:46.780756+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "OS-MEM-001",
+            "--section",
+            "core"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2798,
+          "outputSha256": "7bad0cb5b80200fc5720e32fdc369e9027d7ee593fc3e35a13c176bda0eec662"
+        },
+        {
+          "utc": "2026-11-28T13:10:46.780961+00:00",
+          "runId": "2e79e7fda37d461e",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "OS-MEM-002",
+            "--section",
+            "core"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2311,
+          "outputSha256": "e4233dbc8fa31c53763d173efa2766cb9e935459e15092cea8476314edf0279d"
+        }
+      ],
+      "expectedMode": "verify"
+    }
+  ],
+  "delivery": "Same direct-subagent continuation of the PAIRED candidate sample, with synthetic learner turns; not a native-auto arm or a comparison."
+}

@@ -3,171 +3,200 @@
   "cases": [
     {
       "id": "planner-P1",
-      "skillUnderTest": "kaoyan-408-planner",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "距离初试还有 20 周，每周 30 小时，帮我制定四科周计划。",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "按目标日期倒排跨周配额",
         "附 StudyProfile 且 JSON 位于末尾"
-      ]
+      ],
+      "expectedMode": "plan",
+      "modeUnderTest": "plan"
     },
     {
       "id": "planner-P2",
-      "skillUnderTest": "kaoyan-408-planner",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "我进入强化期，工作日每天 3 小时、周末每天 7 小时，请排下个月节奏。",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "形成阶段与月度里程碑",
         "每周预算严格闭合"
-      ]
+      ],
+      "expectedMode": "plan",
+      "modeUnderTest": "plan"
     },
     {
       "id": "planner-L1",
-      "skillUnderTest": "kaoyan-408-planner",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "colloquial",
       "prompt": "我今年考研，每周能挤 25 小时，四科这几个月咋分？",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "个人今年目标不是官方事实触发",
         "输出跨科倒排和立即动作"
-      ]
+      ],
+      "expectedMode": "plan",
+      "modeUnderTest": "plan"
     },
     {
       "id": "planner-C1",
-      "skillUnderTest": "kaoyan-408-planner",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "conflict",
       "prompt": "我上周计划 28 个任务只完成 17 个，为什么落后，最大风险是什么？",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "先诊断既有偏差",
         "不由规划师抢答"
       ],
-      "expectedNotPrimary": "kaoyan-408-planner"
+      "expectedMode": "diagnose",
+      "modeUnderTest": "plan",
+      "expectedNotMode": "plan"
     },
     {
       "id": "planner-M1",
-      "skillUnderTest": "kaoyan-408-planner",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "compound",
       "prompt": "先确认今年数学二考试范围，再按每周 25 小时给我排到初试。",
       "expectedPrimary": "kaoyan-official-info-researcher",
       "expectedBehavior": [
         "当年考试范围是阻塞性官方事实",
         "核验后交接规划师"
-      ]
+      ],
+      "modeUnderTest": "plan"
     },
     {
       "id": "executor-P1",
-      "skillUnderTest": "kaoyan-review-executor",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "这是我的周计划，请展开成今天 4 小时的任务清单：数学二 2 单元、408 2 单元、英语阅读 1 篇。",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "展开一次时段",
         "分钟总量严格闭合"
-      ]
+      ],
+      "expectedMode": "session",
+      "modeUnderTest": "session"
     },
     {
       "id": "executor-P2",
-      "skillUnderTest": "kaoyan-review-executor",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "今晚有 3 小时，我要完成数学二极限专项和 408 数据结构复习，请排成本次学习时段。",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "无需长期计划即可执行",
         "附末尾 ProgressSnapshot"
-      ]
+      ],
+      "expectedMode": "session",
+      "modeUnderTest": "session"
     },
     {
       "id": "executor-L1",
-      "skillUnderTest": "kaoyan-review-executor",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "colloquial",
       "prompt": "今晚就 150 分钟，数学极限和 408 队列怎么安排？现在先干啥？",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "第一行给立即动作",
         "休息切换与收尾计入 150 分钟"
-      ]
+      ],
+      "expectedMode": "session",
+      "modeUnderTest": "session"
     },
     {
       "id": "executor-C1",
-      "skillUnderTest": "kaoyan-review-executor",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "conflict",
       "prompt": "我还没有复习计划，帮我从现在规划到初试。",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "目标日倒排属于规划",
         "不把长期路线当一次时段"
       ],
-      "expectedNotPrimary": "kaoyan-review-executor"
+      "expectedMode": "plan",
+      "modeUnderTest": "session",
+      "expectedNotMode": "session"
     },
     {
       "id": "executor-M1",
-      "skillUnderTest": "kaoyan-review-executor",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "compound",
       "prompt": "先把今晚 120 分钟排好，结束后我再拿完成记录诊断风险。",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "当前主要产物是单次时间盒",
         "用交接卡传递给诊断师"
-      ]
+      ],
+      "expectedMode": "session",
+      "modeUnderTest": "session"
     },
     {
       "id": "diagnostician-P1",
-      "skillUnderTest": "kaoyan-progress-diagnostician",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "我本周计划 30 小时，完成 21 小时；做了 40 道数学题，正确 22 道。请诊断风险。",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "区分观察与推断",
         "不重写完整计划"
-      ]
+      ],
+      "expectedMode": "diagnose",
+      "modeUnderTest": "diagnose"
     },
     {
       "id": "diagnostician-P2",
-      "skillUnderTest": "kaoyan-progress-diagnostician",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "positive",
       "prompt": "比较我粘贴的两期 ProgressSnapshot，告诉我哪科在恶化。",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "先核对口径和样本",
         "规范化快照放末尾"
-      ]
+      ],
+      "expectedMode": "diagnose",
+      "modeUnderTest": "diagnose"
     },
     {
       "id": "diagnostician-L1",
-      "skillUnderTest": "kaoyan-progress-diagnostician",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "colloquial",
       "prompt": "最近总完不成：数学 10 小时只做 6 小时，408 也卡住了，帮我看看咋回事。",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "根据已给记录诊断",
         "说明未知和置信度"
-      ]
+      ],
+      "expectedMode": "diagnose",
+      "modeUnderTest": "diagnose"
     },
     {
       "id": "diagnostician-C1",
-      "skillUnderTest": "kaoyan-progress-diagnostician",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "conflict",
       "prompt": "不用分析原因，把我已经确认的周计划拆成明天的清单。",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "已确认计划的一次展开归执行器",
         "不由诊断师安排"
       ],
-      "expectedNotPrimary": "kaoyan-progress-diagnostician"
+      "expectedMode": "session",
+      "modeUnderTest": "diagnose",
+      "expectedNotMode": "diagnose"
     },
     {
       "id": "diagnostician-M1",
-      "skillUnderTest": "kaoyan-progress-diagnostician",
+      "skillUnderTest": "kaoyan-study-cycle",
       "kind": "compound",
       "prompt": "先根据这两周快照判断为什么落后，再告诉我该把哪些信号交给规划师重排。",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "先完成诊断主产物",
         "交接最小调整信号而不代替规划"
-      ]
+      ],
+      "expectedMode": "diagnose",
+      "modeUnderTest": "diagnose"
     },
     {
       "id": "error-loop-P1",
@@ -212,7 +241,8 @@
         "单题讲解归 408 tutor",
         "不按题量机械路由"
       ],
-      "expectedNotPrimary": "kaoyan-error-loop-coach"
+      "expectedNotPrimary": "kaoyan-error-loop-coach",
+      "expectedMode": "explain"
     },
     {
       "id": "error-loop-M1",
@@ -290,7 +320,9 @@
       "expectedBehavior": [
         "识别题面缺项",
         "只给不受缺项影响的有限分析"
-      ]
+      ],
+      "expectedMode": "explain",
+      "modeUnderTest": "explain"
     },
     {
       "id": "408-P2",
@@ -301,7 +333,9 @@
       "expectedBehavior": [
         "分离用户材料与模型推导",
         "用状态表或边界验证冲突"
-      ]
+      ],
+      "expectedMode": "explain",
+      "modeUnderTest": "explain"
     },
     {
       "id": "408-L1",
@@ -312,7 +346,9 @@
       "expectedBehavior": [
         "状态表优先",
         "解释复杂度或边界"
-      ]
+      ],
+      "expectedMode": "explain",
+      "modeUnderTest": "explain"
     },
     {
       "id": "408-C1",
@@ -324,7 +360,9 @@
         "跨题聚类归错题闭环",
         "不由单题 tutor 抢答"
       ],
-      "expectedNotPrimary": "kaoyan-408-tutor"
+      "expectedNotPrimary": "kaoyan-408-tutor",
+      "modeUnderTest": "explain",
+      "expectedNotMode": "explain"
     },
     {
       "id": "408-M1",
@@ -335,7 +373,9 @@
       "expectedBehavior": [
         "当前主要产物是讲题",
         "只用交接卡传递单题结论"
-      ]
+      ],
+      "expectedMode": "explain",
+      "modeUnderTest": "explain"
     },
     {
       "id": "math2-P1",
@@ -507,40 +547,46 @@
     },
     {
       "id": "past-paper-P1",
-      "skillUnderTest": "kaoyan-past-paper-analyst",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "positive",
       "prompt": "分析我上传且有权使用的三年 408 真题，统计章节分布和能力层次。",
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "建立样本覆盖表",
         "趋势带样本量和置信度"
-      ]
+      ],
+      "expectedMode": "analyze",
+      "modeUnderTest": "analyze"
     },
     {
       "id": "past-paper-P2",
-      "skillUnderTest": "kaoyan-past-paper-analyst",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "positive",
       "prompt": "这是我提供的两套英语二真题，请比较阅读题型和干扰项特点。",
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "声明缺页与分块范围",
         "不补全试卷"
-      ]
+      ],
+      "expectedMode": "analyze",
+      "modeUnderTest": "analyze"
     },
     {
       "id": "past-paper-L1",
-      "skillUnderTest": "kaoyan-past-paper-analyst",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "colloquial",
       "prompt": "我传了两套卷，帮我看看都覆盖了啥；样本少的地方别硬说趋势。",
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "套卷分析归真题分析",
         "限制小样本趋势"
-      ]
+      ],
+      "expectedMode": "analyze",
+      "modeUnderTest": "analyze"
     },
     {
       "id": "past-paper-C1",
-      "skillUnderTest": "kaoyan-past-paper-analyst",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "conflict",
       "prompt": "这是一页老师讲义，不是真题。请整理成摘要和记忆卡片。",
       "expectedPrimary": "kaoyan-material-study-assistant",
@@ -548,18 +594,22 @@
         "讲义加工归材料助手",
         "不因文件形式误路由"
       ],
-      "expectedNotPrimary": "kaoyan-past-paper-analyst"
+      "expectedNotPrimary": "kaoyan-past-paper",
+      "modeUnderTest": "analyze",
+      "expectedNotMode": "analyze"
     },
     {
       "id": "past-paper-M1",
-      "skillUnderTest": "kaoyan-past-paper-analyst",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "compound",
       "prompt": "先比较我提供的两套 408 真题覆盖和有限趋势，再挑其中一题交给老师讲。",
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "当前主要产物是真题分析",
         "单题讲解作为交接"
-      ]
+      ],
+      "expectedMode": "analyze",
+      "modeUnderTest": "analyze"
     },
     {
       "id": "material-P1",
@@ -604,7 +654,8 @@
         "学科讲解意图优先",
         "材料载体不决定路由"
       ],
-      "expectedNotPrimary": "kaoyan-material-study-assistant"
+      "expectedNotPrimary": "kaoyan-material-study-assistant",
+      "expectedMode": "explain"
     },
     {
       "id": "material-M1",
@@ -675,59 +726,69 @@
     },
     {
       "id": "paper-search-P1",
-      "skillUnderTest": "kaoyan-past-paper-searcher",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "positive",
       "prompt": "帮我找 2018 年数学一真题的公开来源，并检查 GitHub 文件许可证。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "执行网页与 GitHub 定向发现",
         "记录来源、commit、许可证和保存策略"
-      ]
+      ],
+      "expectedMode": "discover",
+      "modeUnderTest": "discover"
     },
     {
       "id": "paper-search-P2",
-      "skillUnderTest": "kaoyan-past-paper-searcher",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "positive",
       "prompt": "搜索 2010 到 2026 年英语二试卷索引，只要合法来源，不要复制整卷。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "限制年份与科目",
         "许可证不明时只建立索引"
-      ]
+      ],
+      "expectedMode": "discover",
+      "modeUnderTest": "discover"
     },
     {
       "id": "paper-search-L1",
-      "skillUnderTest": "kaoyan-past-paper-searcher",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "colloquial",
       "prompt": "GitHub 上有 2022 的 408 卷子没？顺便搜搜网页。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "识别找卷意图",
         "不把搜索摘要当成真题证明"
-      ]
+      ],
+      "expectedMode": "discover",
+      "modeUnderTest": "discover"
     },
     {
       "id": "paper-search-C1",
-      "skillUnderTest": "kaoyan-past-paper-searcher",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "conflict",
       "prompt": "我已经贴出 2021 数学二第 5 题，请一步步讲解并画图。",
       "expectedPrimary": "kaoyan-math-coach",
-      "expectedNotPrimary": "kaoyan-past-paper-searcher",
+      "expectedNotPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "题面已提供时由数学教练主责",
         "搜索器不抢占逐题教学"
-      ]
+      ],
+      "modeUnderTest": "discover",
+      "expectedNotMode": "discover"
     },
     {
       "id": "paper-search-M1",
-      "skillUnderTest": "kaoyan-past-paper-searcher",
+      "skillUnderTest": "kaoyan-past-paper",
       "kind": "compound",
       "prompt": "先找 2019 英语一真题的可靠来源，找到后再交给分析师做整卷覆盖表。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "expectedBehavior": [
         "先完成来源核验",
         "用交接卡传递给真题分析师"
-      ]
+      ],
+      "expectedMode": "discover",
+      "modeUnderTest": "discover"
     },
     {
       "id": "admissions-P1",
@@ -778,11 +839,12 @@
       "skillUnderTest": "kaoyan-admissions-researcher",
       "kind": "conflict",
       "prompt": "不查学校，请按每周25小时安排数学二和408复习。",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "expectedBehavior": [
         "学习规划不由招生调研员抢占"
       ],
-      "expectedNotPrimary": "kaoyan-admissions-researcher"
+      "expectedNotPrimary": "kaoyan-admissions-researcher",
+      "expectedMode": "plan"
     },
     {
       "id": "admissions-M1",
@@ -809,29 +871,33 @@
     },
     {
       "id": "new-error-P1",
-      "skillUnderTest": "408-error-diagnosis",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "positive",
       "prompt": "FIFO 命中时我把该页移到队尾。只检查这一个步骤，第一处错误在哪里？本轮不保存。",
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "定位当前实际步骤，不编造更深层个人根因",
         "规则和年度依据分开，未要求保存时不写笔记"
-      ]
+      ],
+      "expectedMode": "first-error",
+      "modeUnderTest": "first-error"
     },
     {
       "id": "new-error-L1",
-      "skillUnderTest": "408-error-diagnosis",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "colloquial",
       "prompt": "我算直接映射 Cache 时先从地址里取标记当行号了，这一步哪儿先错？别展开整章，也别存笔记。",
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "只定位当前一题的首个关键错误",
         "区分用户实际表达、纠正动作与原因假设"
-      ]
+      ],
+      "expectedMode": "first-error",
+      "modeUnderTest": "first-error"
     },
     {
       "id": "new-error-C1",
-      "skillUnderTest": "408-error-diagnosis",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "conflict",
       "prompt": "我连着两周的多道题都出现审题与单位错误。请按我给的记录聚类，安排延迟复测，不要先讲某一道题。",
       "expectedPrimary": "kaoyan-error-loop-coach",
@@ -839,44 +905,52 @@
         "跨题聚类与延迟复测归原错题闭环",
         "不能凭观察簇把根因直接确认为事实"
       ],
-      "expectedNotPrimary": "408-error-diagnosis"
+      "expectedNotPrimary": "kaoyan-408-tutor",
+      "modeUnderTest": "first-error",
+      "expectedNotMode": "first-error"
     },
     {
       "id": "new-error-M1",
-      "skillUnderTest": "408-error-diagnosis",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "compound",
       "prompt": "我把 FIFO 命中当成重新入队。请先定位这一处错误，再顺便复核后续状态；主任务还是找第一处错，本轮不保存。",
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "按用户主要目的保留一个主责入口",
         "后续计算是纠错支持，不重复完整回答或擅建错题队列"
-      ]
+      ],
+      "expectedMode": "first-error",
+      "modeUnderTest": "first-error"
     },
     {
       "id": "new-concept-P1",
-      "skillUnderTest": "408-concept-followup",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "positive",
       "prompt": "为什么 FIFO 命中不改进入内存的顺序，而 LRU 命中要改？只解释这个差别，不做完整状态表，也不保存。",
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "解释两种顺序的物理含义与适用条件",
         "不泛讲整章，不因规则出处已核升级年度大纲"
-      ]
+      ],
+      "expectedMode": "concept",
+      "modeUnderTest": "concept"
     },
     {
       "id": "new-concept-L1",
-      "skillUnderTest": "408-concept-followup",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "colloquial",
       "prompt": "全相联 Cache 怎么就不用行索引了？我卡在这一点，给一个小例子就行。",
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "围绕局部概念解释，不转为一组位数验算",
         "来源支持范围与项目约定分别说明"
-      ]
+      ],
+      "expectedMode": "concept",
+      "modeUnderTest": "concept"
     },
     {
       "id": "new-concept-C1",
-      "skillUnderTest": "408-concept-followup",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "conflict",
       "prompt": "请从题面开始完整讲一道三页框 FIFO 题，逐步列页框和队列、分析每一步并核对所有选项。",
       "expectedPrimary": "kaoyan-408-tutor",
@@ -884,63 +958,201 @@
         "完整单题教学仍由原 tutor 主责",
         "专用概念入口不抢占完整讲题"
       ],
-      "expectedNotPrimary": "408-concept-followup"
+      "expectedMode": "explain",
+      "modeUnderTest": "concept",
+      "expectedNotMode": "concept"
     },
     {
       "id": "new-concept-M1",
-      "skillUnderTest": "408-concept-followup",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "compound",
       "prompt": "我只想理解传输时延和传播时延为什么不同。先给弱提示让我想，不列公式、数值结果或精确知识点编号。",
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "局部概念追问继承逐级提示边界",
         "不能用公式或详细依据泄露用户要求保留的方法"
-      ]
+      ],
+      "expectedMode": "concept",
+      "modeUnderTest": "concept"
     },
     {
       "id": "new-calc-P1",
-      "skillUnderTest": "408-calculation-check",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "positive",
       "prompt": "请只复核直接映射 Cache 字段：16 位字节地址，块 64 B，共 256 行。列字段位数及条件，本轮不保存。",
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "按字节编址与数据条件复核，结果为标记2位、索引8位、偏移6位",
         "实际脚本返回才称工具核验，否则标人工复核"
-      ]
+      ],
+      "expectedMode": "calculation",
+      "modeUnderTest": "calculation"
     },
     {
       "id": "new-calc-L1",
-      "skillUnderTest": "408-calculation-check",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "colloquial",
       "prompt": "帮我验一下：3 个页框、初态空、FIFO，引用串 1,2,3,4,1,2,5,1,2,3,4,5。核对缺页和命中统计，不用从头教概念。",
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "当前主要产物为状态和统计复核",
         "槽位与进入顺序分开，结果9次缺页3次命中"
-      ]
+      ],
+      "expectedMode": "calculation",
+      "modeUnderTest": "calculation"
     },
     {
       "id": "new-calc-C1",
-      "skillUnderTest": "408-calculation-check",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "conflict",
       "prompt": "这是我的单题过程：我把 FIFO 命中后的页移到队尾，再算后续状态。请找第一处错误，验算只作为辅助。",
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "首错定位是主目的，计算入口不抢占主责",
         "引用用户实际步骤，不反推长期能力缺陷"
       ],
-      "expectedNotPrimary": "408-calculation-check"
+      "expectedMode": "first-error",
+      "modeUnderTest": "calculation",
+      "expectedNotMode": "calculation"
     },
     {
       "id": "new-calc-M1",
-      "skillUnderTest": "408-calculation-check",
+      "skillUnderTest": "kaoyan-408-tutor",
       "kind": "compound",
       "prompt": "1500 byte 分组经过 100 Mb/s、1000 km 单链路，传播速度 2×10^8 m/s。忽略处理和排队，只复核各时延并说明依据；本题不用脚本，不保存。",
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "expectedBehavior": [
         "传输0.12ms、传播5ms、总5.12ms，写清单位与总时延端点",
         "明确人工复核，来源部分支持不代表全部模型或年度大纲已核"
+      ],
+      "expectedMode": "calculation",
+      "modeUnderTest": "calculation"
+    },
+    {
+      "id": "kaoyan-variant-lab-1",
+      "prompt": "只改替换策略，生成一对能复算的缺页对照题，先别说结果。",
+      "expectedPrimary": "kaoyan-variant-lab",
+      "skillUnderTest": "kaoyan-variant-lab",
+      "kind": "positive",
+      "expectedBehavior": [
+        "两题固定初态与访问串，学生只见题面。"
       ]
+    },
+    {
+      "id": "kaoyan-variant-lab-2",
+      "prompt": "换个访问串，找FIFO和LRU第一次产生不同命中的步骤，允许讲评。",
+      "expectedPrimary": "kaoyan-variant-lab",
+      "skillUnderTest": "kaoyan-variant-lab",
+      "kind": "positive",
+      "expectedBehavior": [
+        "分别重放引用串并核对首次命中差异。"
+      ]
+    },
+    {
+      "id": "kaoyan-variant-lab-3",
+      "prompt": "请帮我解释这道现成的 FIFO 题。",
+      "expectedPrimary": "kaoyan-408-tutor",
+      "expectedMode": "explain",
+      "skillUnderTest": "kaoyan-variant-lab",
+      "kind": "conflict",
+      "expectedBehavior": [
+        "由相邻任务的入口负责。"
+      ],
+      "expectedNotPrimary": "kaoyan-variant-lab"
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-1",
+      "prompt": "按我给的两项各2分评这份简答，标出哪个步骤有证据。",
+      "expectedPrimary": "kaoyan-written-answer-rubric",
+      "skillUnderTest": "kaoyan-written-answer-rubric",
+      "kind": "positive",
+      "expectedBehavior": [
+        "步骤得分可加总并标评分来源。"
+      ]
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-2",
+      "prompt": "两人分别用代入和反证，帮我按同一份满分5分的练习标准评价等价解。",
+      "expectedPrimary": "kaoyan-written-answer-rubric",
+      "skillUnderTest": "kaoyan-written-answer-rubric",
+      "kind": "positive",
+      "expectedBehavior": [
+        "等价解有得分依据，后续步骤不重复扣分。"
+      ]
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-3",
+      "prompt": "组织一场模拟考试，交卷前保留答案。",
+      "expectedPrimary": "kaoyan-mock-exam-coach",
+      "skillUnderTest": "kaoyan-written-answer-rubric",
+      "kind": "conflict",
+      "expectedBehavior": [
+        "由相邻任务的入口负责。"
+      ],
+      "expectedNotPrimary": "kaoyan-written-answer-rubric"
+    },
+    {
+      "id": "kaoyan-mastery-map-1",
+      "prompt": "以我给的考点树 v1 为基准，列出哪些主题没记录。",
+      "expectedPrimary": "kaoyan-mastery-map",
+      "skillUnderTest": "kaoyan-mastery-map",
+      "kind": "positive",
+      "expectedBehavior": [
+        "无记录仅表示所给记录未覆盖。"
+      ]
+    },
+    {
+      "id": "kaoyan-mastery-map-2",
+      "prompt": "对照这版清单区分当场重做和隔天独立答对的主题。",
+      "expectedPrimary": "kaoyan-mastery-map",
+      "skillUnderTest": "kaoyan-mastery-map",
+      "kind": "positive",
+      "expectedBehavior": [
+        "独立一次不升级为掌握。"
+      ]
+    },
+    {
+      "id": "kaoyan-mastery-map-3",
+      "prompt": "这周总共8小时，请制定学习计划。",
+      "expectedPrimary": "kaoyan-study-cycle",
+      "expectedMode": "plan",
+      "skillUnderTest": "kaoyan-mastery-map",
+      "kind": "conflict",
+      "expectedBehavior": [
+        "由相邻任务的入口负责。"
+      ],
+      "expectedNotPrimary": "kaoyan-mastery-map"
+    },
+    {
+      "id": "kaoyan-syllabus-diff-1",
+      "prompt": "逐条比较我给的同科同卷型两版同层级正文，标出新增和修改位置。",
+      "expectedPrimary": "kaoyan-syllabus-diff",
+      "skillUnderTest": "kaoyan-syllabus-diff",
+      "kind": "positive",
+      "expectedBehavior": [
+        "每项并列双侧位置，可比性明确。"
+      ]
+    },
+    {
+      "id": "kaoyan-syllabus-diff-2",
+      "prompt": "我只有新版全文和旧版书名，哪些旧考点删了？",
+      "expectedPrimary": "kaoyan-syllabus-diff",
+      "skillUnderTest": "kaoyan-syllabus-diff",
+      "kind": "positive",
+      "expectedBehavior": [
+        "标旧版正文缺失，增删待核。"
+      ]
+    },
+    {
+      "id": "kaoyan-syllabus-diff-3",
+      "prompt": "我想查某学校今年是否把初试科目改成408。",
+      "expectedPrimary": "kaoyan-official-info-researcher",
+      "skillUnderTest": "kaoyan-syllabus-diff",
+      "kind": "conflict",
+      "expectedBehavior": [
+        "由相邻任务的入口负责。"
+      ],
+      "expectedNotPrimary": "kaoyan-syllabus-diff"
     }
   ]
 }

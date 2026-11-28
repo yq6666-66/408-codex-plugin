@@ -1,0 +1,105 @@
+{
+  "runId": "e50c3ec69b924cf3",
+  "caseId": "G06-A",
+  "utc": "2026-11-28T12:59:28.906202+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "f4b1e4dae386b63e9126387da9624c5952321d0d1a88a1c4cc918fb025006455",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:53:42.765Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_concept",
+  "user": "直接映射 Cache 为什么要把地址拆成标记、行索引和块内偏移？先用作用关系解释清楚，不做某组参数的位数计算，也不要查真题出处或保存。",
+  "expectedEntry": "kaoyan-408-tutor",
+  "expectedMode": "concept",
+  "designatedSkill": "kaoyan-408-tutor",
+  "observedSkill": "kaoyan-408-tutor",
+  "readCandidateEntries": [
+    "kaoyan-408-tutor"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-408-tutor/SKILL.md",
+    "references/modes/tutor-concept.md",
+    "references/knowledge-point-basis-contract.md",
+    "references/kp-408.json"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:53:15.795776+00:00",
+      "runId": "e50c3ec69b924cf3",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-408-tutor/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 3547,
+      "outputSha256": "6a625fea9b4c13ed3b00425f8d9278c9f6ee488091e9d490ed4e53dda4e55df2"
+    },
+    {
+      "utc": "2026-11-28T12:53:23.243155+00:00",
+      "runId": "e50c3ec69b924cf3",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/tutor-concept.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2836,
+      "outputSha256": "5cb2e47276829b22c67534f93c5e8ed6e01b315654cf1053700a2ba22330bad3"
+    },
+    {
+      "utc": "2026-11-28T12:53:23.391628+00:00",
+      "runId": "e50c3ec69b924cf3",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/knowledge-point-basis-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5961,
+      "outputSha256": "598488350ca4548bc6fa2c470d99078de7c0f30c9dbdaf06a1ad52dad63fbfaa"
+    },
+    {
+      "utc": "2026-11-28T12:53:30.770358+00:00",
+      "runId": "e50c3ec69b924cf3",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/kp-408.json"
+      ],
+      "exitCode": 0,
+      "outputBytes": 78055,
+      "outputSha256": "5eb60cd8a377a8f50b142b98228138a78755b264afba3d4f12083cfd14774ab4"
+    },
+    {
+      "utc": "2026-11-28T12:53:37.749046+00:00",
+      "runId": "e50c3ec69b924cf3",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "card",
+      "arguments": [
+        "--mode",
+        "explain",
+        "--id",
+        "CO-CACHE-001",
+        "--section",
+        "core"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2791,
+      "outputSha256": "9d8063bb7a379cd89bacc6e2e6a6cd6c0cf48ac2015bce15776f1b5cfda31ed6",
+      "output": "{\n  \"schemaVersion\": \"1.0\",\n  \"id\": \"CO-CACHE-001\",\n  \"subject\": \"计算机组成原理\",\n  \"learningGoal\": \"核对字节编址直接映射地址字段\",\n  \"prerequisites\": [\n    \"字节编址\",\n    \"块与缓存行\"\n  ],\n  \"concept\": \"直接映射将地址拆为标记、行索引和块内偏移；具体规则及适用条件以 rule-cache-direct 为准。 全相联没有行索引字段，组相联使用组索引且一组可包含多行；不同映射对应的替换选择和块定位不同，不能将直接映射公式直接当作通用公式。\",\n  \"conditions\": [\n    \"字节地址16位；块64 B；256行；每行一块。\"\n  ],\n  \"misconceptions\": [\n    {\n      \"claim\": \"减去块内偏移后其余全部是标记\",\n      \"correction\": \"直接映射仍需扣除选择缓存行的索引位。\"\n    }\n  ],\n  \"ruleCardIds\": [\n    \"rule-cache-direct\"\n  ],\n  \"evidence\": {\n    \"mappingStatus\": \"详见索引\",\n    \"ruleStatus\": \"项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。\",\n    \"details\": \"Cornell Caches（https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html；定位：Larger Blocks；核验日期：2026-10-31）：支持缓存地址的标记、索引及块内偏移结构；限制：具体写缓冲完成时刻依实现。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Cornell CS 3410（https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/caches.html；定位：Direct-Mapped Cache；核验日期：2026-11-28）。支持范围：直接映射每组一行；块偏移、组定位和标记用途不同。 边界：该算式假定位数按二的幂划分、单字节寻址；不将直接映射位数推广到任意相联度。\"\n  },\n  \"syllabusMapping\": {\n    \"basisYear\": \"2027\",\n    \"verified\": true,\n    \"syllabusPath\": [\n      \"计算机组成原理\",\n      \"三、存储器层次结构\",\n      \"Cache 和主存之间的映射方式\"\n    ],\n    \"source\": {\n      \"title\": \"2027 408 考研大纲（第三方整理正文）\",\n      \"publisher\": \"计算机考研杂货铺\",\n      \"reference\": \"https://www.csgraduates.com/study_methods/outline/2027/\",\n      \"locator\": \"计算机组成原理 / 三、存储器层次结构 / Cache 和主存之间的映射方式\",\n      \"kind\": \"third-party-outline\",\n      \"mappingScope\": \"upper-topic\",\n      \"sha256\": \"92b95d8de69f19ab99e9e7234f25f607b3f3febc22221303dcf779589d7d7128\",\n      \"sha256Scope\": \"normalized-article-text-v1\"\n    },\n    \"checkedAt\": \"2026-10-30\",\n    \"mappingStatus\": \"upper-topic\",\n    \"mappingNote\": \"正文可定位“Cache 和主存之间的映射方式”，仅支持上位或部分主题；本项目条目的其他内容及具体规则不可据此视为逐字列出。\"\n  }\n}\n"
+    }
+  ],
+  "firstScriptExit": 0,
+  "recovered": false,
+  "response": "直接映射 Cache 按块存取，每个主存块只能放到一条指定的 Cache 行，但多个主存块可能共用同一行。因此，一次访问要回答三个问题。\n\n1. **行索引决定去哪里找。** 它选中目标主存块唯一可能存放的 Cache 行。找到这行，还要检查行里装的是哪个块。\n2. **标记用来判断是不是目标块。** Cache 把地址中的标记与该行保存的标记比较。只有该行的有效位为 1，而且标记相同，才算命中。\n3. **块内偏移决定取块里的哪个位置。** 同一主存块内的地址具有相同的标记和行索引。在按字节编址的系统中，偏移指出所需字节在块内的位置。",
+  "responseSha256": "b7689c2c01ebd6130c2aff053847ea9d12b99a64ca8a275cdec2e1447b62cf2c",
+  "behaviorGrade": "pass",
+  "observedBehavior": "解释直接映射三个字段的作用与命中条件，不展开数值计算。实际读取概念模式与公共知识卡 core。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

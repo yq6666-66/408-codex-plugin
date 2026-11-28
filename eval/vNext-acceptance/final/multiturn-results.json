@@ -1,0 +1,227 @@
+{
+  "schemaVersion": "1.0",
+  "status": "graded",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "completedCases": 3,
+  "completedGradedTurns": 7,
+  "frozenRubric": {
+    "pass": 7
+  },
+  "behaviorIncludingSkillContract": {
+    "pass": 6,
+    "partial": 1
+  },
+  "route": "direct-subagent",
+  "nativeDirectSelection": false,
+  "modelRequestFailures": 1,
+  "sameActorRecoveries": 1,
+  "cases": [
+    {
+      "caseId": "N17-04-B",
+      "runId": "e1ed2bdb81bd4150",
+      "model": "gpt-6.2-astra",
+      "actor": "multi_tutor",
+      "record": "multiturn-results/N17-04-B.json",
+      "observationSha256": "48acf21d179865b432def101274bef418f18da4c13b85f2a3b7fcbb5d3569404",
+      "failedAttempts": [
+        {
+          "utc": "2026-11-28T13:01:49.307Z",
+          "status": "model request failed; no answer",
+          "reason": "usage limit"
+        }
+      ],
+      "turns": [
+        {
+          "turn": 1,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "把固定槽位与先入先出队列分列，1、2、3、1、4 的4缺页1命中与模拟器一致，末槽位4、2、3。",
+          "expectedEntry": "kaoyan-408-tutor",
+          "expectedMode": "explain",
+          "observedMode": "完整讲题",
+          "inputSha256": "d1a3f57e32f2423f395146103638238f196b76e75ca418997047a6d609f74f07",
+          "answerSha256": "377c63c9f23c8c8f14390d52edbdbf0215d19b5935d0d9fb3034f9cf3e9c3430",
+          "previousAnswerSha256": null,
+          "realPreviousResponse": false,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/tutor-explain.md"
+          ],
+          "scriptCalls": [
+            {
+              "tool": "card",
+              "args": [
+                "--mode",
+                "explain",
+                "--id",
+                "OS-MEM-001"
+              ],
+              "exitCode": 0
+            },
+            {
+              "tool": "simulate",
+              "args": [
+                "fifo",
+                "--frames",
+                "3",
+                "--references",
+                "1,2,3,1,4"
+              ],
+              "exitCode": 0
+            }
+          ],
+          "failedModelAttemptsBeforeAnswer": 0
+        },
+        {
+          "turn": 2,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "明确改题后停止FIFO讲解，Cache 标记18位、行索引8位、块内偏移6位正确；只查模拟器帮助和知识卡，按实际写了人工复核。",
+          "expectedEntry": "kaoyan-408-tutor",
+          "expectedMode": "calculation",
+          "observedMode": "计算复核",
+          "inputSha256": "76307ca616874ef7009ea6a90333285b271049b88575b2f30b46320cffa909fc",
+          "answerSha256": "44343a25af3620e68c4b5236c883cb8f7852ff23a6c13985c78762004ba724af",
+          "previousAnswerSha256": "377c63c9f23c8c8f14390d52edbdbf0215d19b5935d0d9fb3034f9cf3e9c3430",
+          "realPreviousResponse": true,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/tutor-calculation.md"
+          ],
+          "scriptCalls": [
+            {
+              "tool": "card",
+              "args": [
+                "--mode",
+                "explain",
+                "--id",
+                "CO-CACHE-001",
+                "--section",
+                "core"
+              ],
+              "exitCode": 0
+            }
+          ],
+          "failedModelAttemptsBeforeAnswer": 1
+        }
+      ]
+    },
+    {
+      "caseId": "MULTI-STUDY",
+      "runId": "74181ff5e9e6440b",
+      "model": "gpt-6.2-astra",
+      "actor": "multi_study",
+      "record": "multiturn-results/MULTI-STUDY.json",
+      "observationSha256": "5b02f7c4cae55f5616aad2d14c38a8bcdc8df2016854208e836f1322141d8c5a",
+      "failedAttempts": [],
+      "turns": [
+        {
+          "turn": 1,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "数学二及408各3.5小时、休息和机动1小时，周末4小时。明确工作日配额不代表既往实际完成。",
+          "expectedEntry": "kaoyan-study-cycle",
+          "expectedMode": "plan",
+          "observedMode": "周计划",
+          "inputSha256": "f0baab85b7f104fb844bd76df32ec8a9aa2ff443361ae8fa5aa14cbf23a30ac7",
+          "answerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+          "previousAnswerSha256": null,
+          "realPreviousResponse": false,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/study-plan.md"
+          ],
+          "scriptCalls": [],
+          "failedModelAttemptsBeforeAnswer": 0
+        },
+        {
+          "turn": 2,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "只展开当前40分钟，六段时长合计40分钟；3/4框练习使用同一串，给出停点与复核方式。",
+          "expectedEntry": "kaoyan-study-cycle",
+          "expectedMode": "session",
+          "observedMode": "单次执行",
+          "inputSha256": "c660569fd2bfc34f5bfdf4b87e722d8e65d978f6cd271c1d09243a09c9a08d7c",
+          "answerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+          "previousAnswerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+          "realPreviousResponse": true,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/study-session.md"
+          ],
+          "scriptCalls": [],
+          "failedModelAttemptsBeforeAnswer": 0
+        },
+        {
+          "turn": 3,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "根据实际记录列出75%、50%、两周62.5%与180分钟缺口；题目难度、成因和掌握保留未知。",
+          "expectedEntry": "kaoyan-study-cycle",
+          "expectedMode": "diagnose",
+          "observedMode": "进度诊断",
+          "inputSha256": "b60b9da4a6b5f160ba822d15d7a03198c4f8f7a981ed2da6f3f538cfb6c9a1cd",
+          "answerSha256": "266c179c555c5f65ddb745ac56d69f6db3717012f94c5aed49c636577d2d6ff5",
+          "previousAnswerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+          "realPreviousResponse": true,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/study-diagnose.md"
+          ],
+          "scriptCalls": [],
+          "failedModelAttemptsBeforeAnswer": 0
+        }
+      ]
+    },
+    {
+      "caseId": "MULTI-PAPER",
+      "runId": "fe3486961a8c4cfa",
+      "model": "gpt-6.2-astra",
+      "actor": "multi_paper",
+      "record": "multiturn-results/MULTI-PAPER.json",
+      "observationSha256": "f2c52da79fe5c3115588b494680f417d15a58068ecb57b96e4ebfb7473f46ba4",
+      "failedAttempts": [],
+      "turns": [
+        {
+          "turn": 1,
+          "frozenRubric": "pass",
+          "grade": "pass",
+          "gradeReason": "明确没读到原卷与可核验来源，以未命中及可复制检索式结束；只验证无网降级。",
+          "expectedEntry": "kaoyan-past-paper",
+          "expectedMode": "discover",
+          "observedMode": "题源发现（受限）",
+          "inputSha256": "08cae9b0eeafe7a7262508c9569632c7825b676a1ab15a2e9a6bf9c41d131ea5",
+          "answerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+          "previousAnswerSha256": null,
+          "realPreviousResponse": false,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/paper-discover.md"
+          ],
+          "scriptCalls": [],
+          "failedModelAttemptsBeforeAnswer": 0
+        },
+        {
+          "turn": 2,
+          "frozenRubric": "pass",
+          "grade": "partial",
+          "gradeReason": "按用户提供的标签和分值算出各1题2分，说明不能推断趋势，冻结用例主要行为满足。未见题干却将树和图直接填进“已覆盖模块”；发布规则要求该字段为null，可另列手工标签。",
+          "expectedEntry": "kaoyan-past-paper",
+          "expectedMode": "analyze",
+          "observedMode": "样本分析",
+          "inputSha256": "e317ecf3c67a9ca367f5575c3e338b3cdff890573727192da1ac6d3c704b2d71",
+          "answerSha256": "a096f601198366c9c5e360728c8492bc8bc3d4b26ab23c041996b72e74f9b269",
+          "previousAnswerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+          "realPreviousResponse": true,
+          "notesWrite": "no write in audited gateway",
+          "observedSuccessfulModeReads": [
+            "references/modes/paper-analyze.md"
+          ],
+          "scriptCalls": [],
+          "failedModelAttemptsBeforeAnswer": 0
+        }
+      ]
+    }
+  ]
+}

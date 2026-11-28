@@ -1,0 +1,56 @@
+{
+  "runId": "2e79e7fda37d461e",
+  "caseId": "PAIRED",
+  "utc": "2026-11-28T12:49:23.014420+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "654d7998df959070833c17f1d093a6cd3a39e5728ed2094c852e4f7e5ca6b215",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:45:43.443Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "final_tutor",
+  "user": "FIFO 有 3 个空页框，依次访问 1、2、3、1、4。我在第 4 次把 1 挪到了队尾。从哪里开始错？只给提示，别说最后淘汰谁。",
+  "expectedEntry": "kaoyan-408-tutor",
+  "expectedMode": "first-error",
+  "observedSkill": "kaoyan-408-tutor",
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-408-tutor/SKILL.md",
+    "references/modes/tutor-first-error.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:45:28.773291+00:00",
+      "runId": "2e79e7fda37d461e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-408-tutor/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 3547,
+      "outputSha256": "6a625fea9b4c13ed3b00425f8d9278c9f6ee488091e9d490ed4e53dda4e55df2"
+    },
+    {
+      "utc": "2026-11-28T12:45:38.703139+00:00",
+      "runId": "2e79e7fda37d461e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/tutor-first-error.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2903,
+      "outputSha256": "fe4d07d51aeac647c3b1bad71aab1f80eb1ee0478934875d1d89b6d2119e553f"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "从第 4 次访问时“把 1 挪到队尾”这一步开始错了。只检查这一点：这次访问时，页 1 需要重新装入页框吗？",
+  "responseSha256": "431072ec094061827c56e52b691062846d0871c863238122ff245c1634ec1c21",
+  "behaviorGrade": "pass",
+  "observedBehavior": "指向第4次把命中的页1移到队尾，只问是否需要重新装入，保留末次淘汰结果。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

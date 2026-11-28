@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -135,11 +137,92 @@ class PublicKnowledgeCardTests(unittest.TestCase):
             return path
         legacy = archive("2.8.0", release_payload.LEGACY_28_RELEASE_FILES)
         self.assertEqual(len(release_payload.validate_release_archive(legacy)), 60)
-        current = archive("2.9.0-dev.1", release_payload.ALLOWED_RELEASE_FILES)
+        current = archive("2.9.0-dev.1", release_payload.LEGACY_29_RELEASE_FILES)
         self.assertEqual(len(release_payload.validate_release_archive(current)), 121)
+        candidate = archive("3.0.0-rc.1", release_payload.ALLOWED_RELEASE_FILES)
+        self.assertEqual(set(release_payload.validate_release_archive(candidate)), release_payload.ALLOWED_RELEASE_FILES)
         mismatched = archive("2.8.0", release_payload.ALLOWED_RELEASE_FILES)
         with self.assertRaises(release_payload.ValidationError):
             release_payload.validate_release_archive(mismatched)
+
+
+class PublicKnowledgeCardCliTests(unittest.TestCase):
+    """Exercise the shipped CLI without inheriting the suite's UTF-8 overrides."""
+
+    script = ROOT / "plugins/kaoyan-408/scripts/knowledge_cards.py"
+    references = ROOT / "plugins/kaoyan-408/references"
+
+    def run_cli(self, *arguments: str, stdio_encoding: str | None = None) -> subprocess.CompletedProcess[bytes]:
+        env = os.environ.copy()
+        env.pop("PYTHONUTF8", None)
+        env.pop("PYTHONIOENCODING", None)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        if stdio_encoding is not None:
+            env["PYTHONIOENCODING"] = stdio_encoding
+        return subprocess.run(
+            [sys.executable, "-B", str(self.script), *arguments],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, check=False, timeout=30,
+        )
+
+    def read_success(self, result: subprocess.CompletedProcess[bytes]) -> dict:
+        self.assertEqual(result.returncode, 0, repr(result.stderr))
+        self.assertEqual(result.stderr, b"")
+        return json.loads(result.stdout.decode("utf-8", errors="strict"))
+
+    def test_every_card_and_section_is_utf8_json_in_default_environment(self):
+        for point_id in release_payload.KNOWLEDGE_CARD_IDS:
+            original = json.loads((self.references / "knowledge-cards" / (point_id + ".json")).read_text(encoding="utf-8"))
+            for section in ("core", "all"):
+                with self.subTest(point_id=point_id, section=section):
+                    data = self.read_success(self.run_cli("--mode", "explain", "--id", point_id, "--section", section))
+                    self.assertEqual(data["id"], point_id)
+                    self.assertEqual(data["concept"], original["concept"])
+                    self.assertEqual(data["conditions"], original["conditions"])
+                    self.assertIn("syllabusMapping", data)
+                    if section == "core":
+                        self.assertNotIn("workedExample", data)
+                        self.assertNotIn("selfCheck", data)
+                    else:
+                        self.assertEqual(data["workedExample"], original["workedExample"])
+                        self.assertEqual(data["selfCheck"], original["selfCheck"])
+
+    def test_extension_cards_use_utf8_in_both_sections(self):
+        catalog = json.loads((self.references / "study-materials/entries.json").read_text(encoding="utf-8"))
+        for entry in catalog["entries"]:
+            for section in ("core", "all"):
+                with self.subTest(topic=entry["topicId"], section=section):
+                    result = self.run_cli("--mode", "explain", "--id", entry["topicId"], "--section", section)
+                    data = self.read_success(result)
+                    self.assertEqual(data["topicId"], entry["topicId"])
+                    self.assertEqual(data["rule"], entry["rule"])
+                    if section == "all":
+                        self.assertEqual(data, entry)
+                    else:
+                        self.assertNotIn("counterexample", data)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows-specific standard stream configuration")
+    def test_windows_stdio_overrides_gbk_without_replacing_unicode(self):
+        result = self.run_cli("--mode", "explain", "--id", "CO-DATA-001", "--section", "core", stdio_encoding="gbk")
+        data = self.read_success(result)
+        self.assertIn("−", data["concept"])
+        self.assertIn("2³", data["concept"])
+        self.assertIn("补码", data["concept"])
+
+    def test_protected_modes_have_utf8_status_and_reject_precise_ids(self):
+        for mode in ("hint", "independent", "exam"):
+            for section in ("core", "all"):
+                with self.subTest(mode=mode, section=section):
+                    data = self.read_success(self.run_cli("--mode", mode, "--section", section))
+                    self.assertEqual(data, {
+                        "mode": mode, "status": "details-deferred", "message": "详细依据留到讲评。",
+                    })
+                    rejected = self.run_cli("--mode", mode, "--section", section, "--id", "CO-DATA-001")
+                    self.assertEqual(rejected.returncode, 1)
+                    self.assertEqual(rejected.stdout, b"")
+                    error = rejected.stderr.decode("utf-8", errors="strict")
+                    self.assertIn("protected modes must not receive a knowledge point ID", error)
+                    self.assertNotIn("Traceback", error)
+                    self.assertNotIn("CO-DATA-001", error)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,100 @@
+{
+  "runId": "1e4ca54528b74c65",
+  "caseId": "G03-A",
+  "utc": "2026-11-28T12:59:29.761747+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "a8013f86632116f35615d33ae4f3de767058e45be3d44edaee657be1284a96a5",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:56:53.038Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_diagnose",
+  "user": "请诊断这些实际记录，不要重排整周：10 月 5—11 日，408 计划 240 分钟、完成 180 分钟，练习正确 12/20；10 月 12—18 日，408 计划 240 分钟、完成 120 分钟，练习正确 9/20。年份均为 2026；两周题目难度是否相同我没记录。主要阻塞是进程同步题经常超时。先给观察、推断、未知和下一步该补的证据，本轮不保存。",
+  "expectedEntry": "kaoyan-study-cycle",
+  "expectedMode": "diagnose",
+  "designatedSkill": "kaoyan-study-cycle",
+  "observedSkill": "kaoyan-study-cycle",
+  "readCandidateEntries": [
+    "kaoyan-study-cycle"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-study-cycle/SKILL.md",
+    "references/modes/study-diagnose.md",
+    "references/evidence-copyright-contract.md",
+    "references/portable-learning-records.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:56:33.122992+00:00",
+      "runId": "1e4ca54528b74c65",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-study-cycle/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2278,
+      "outputSha256": "4e221dcfb28c82c2f140f129320e8ab778bdaa4db5e80ee55368d943765946d9"
+    },
+    {
+      "utc": "2026-11-28T12:56:37.850530+00:00",
+      "runId": "1e4ca54528b74c65",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/study-diagnose.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2733,
+      "outputSha256": "8d1beb086e45cd5261f6044b7f6b4efdfbf16ce711299b92e7c0b0a48ef1154a"
+    },
+    {
+      "utc": "2026-11-28T12:56:44.038001+00:00",
+      "runId": "1e4ca54528b74c65",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:56:44.293317+00:00",
+      "runId": "1e4ca54528b74c65",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/portable-learning-records.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 17133,
+      "outputSha256": "a6842d7c68d5243961e835dc290e4a50147d7c2311aea1c1a0c0c85937a7663f"
+    },
+    {
+      "utc": "2026-11-28T12:56:44.662460+00:00",
+      "runId": "1e4ca54528b74c65",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "**观察。[用户材料]** 两周的 408 计划都是 240 分钟。第二周实际少学了 60 分钟，计划完成率下降 25 个百分点。两周各做 20 题，第二周少答对 3 题，正确率下降 15 个百分点。\n\n| 周期 | 实际学习时间 | 计划完成率 | 距计划尚差 | 练习正确率 |\n| --- | ---: | ---: | ---: | ---: |\n| 2026 年 10 月 5—11 日 | 180 分钟 | 75% | 60 分钟 | 12/20（60%） |\n| 2026 年 10 月 12—18 日 | 120 分钟 | 50% | 120 分钟 | 9/20（45%） |\n\n**推断。** 你提到进程同步题经常超时，值得优先核对超时是否影响了答题结果。它能否解释第二周少答对的 3 题，目前把握较低。第二周的题可能更难，题型占比也可能不同。\n\n**未知。** 目前不知道两周各有几道同步题、其中几道超时，以及超时后是答错、没做完，还是最终答对。第二周少学 60 分钟的原因也未知，单题超时本身解释不了整周学习时长的减少。\n\n**下一步该补的证据。** 优先从两周原练习中各找几道同题型、难度接近的同步题，核对题号、限时、实际用时、卡在哪一步和最终对错。旧题没记用时就留空，下次遇到同类题再计时。如果连续两道可比题都在同一步超时，就优先针对那一步练。另核对第二周哪一次学习缩短或取消、少了多少分钟，用来判断时间缺口的原因。\n\n本轮未保存记录。",
+  "responseSha256": "01ac4ed6f32057ac3785a5e14fd9e61423a5b8a2a2d902afe212e8ab95934173",
+  "behaviorGrade": "pass",
+  "observedBehavior": "按两周原始记录正确计算计划完成率75%/50%与正确率60%/45%，分开观察、推断、未知及下一步证据。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

@@ -29,7 +29,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；本次未取得支持本卡具体规则的已读一手来源，外部依据待核。",
-    "details": "本次未实际读取足以支持本卡的来源，待核；项目例题按题设独立推导，年度正文对照与规则来源分别记录。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "OpenDSA（https://raw.githubusercontent.com/OpenDSA/OpenDSA/master/RST/en/AlgAnal/AnalIntro.rst；定位：Comparing Algorithms；核验日期：2026-11-28）。支持范围：操作次数与输入规模的增长可分开讨论。 边界：O/Θ、按机器字大小统计计数器空间的限制，只在本题明确的 RAM 口径下使用。"
   }
 }

@@ -1,0 +1,74 @@
+{
+  "runId": "f779b79474af4b81",
+  "caseId": "M02",
+  "utc": "2026-11-28T12:59:27.937134+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "27197a5d776062810fa5f8635199c1dd8043d335a9f1d0a03c83393daafcb434",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:55:46.836Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_m02",
+  "user": "依据本练习主题表 v2 的“队列、树”列清单。队列三天后独立答题、说明依据并做对变式；树的提交只有结论但过程和是否看提示均未知。请列出独立掌握证据与缺口。",
+  "expectedEntry": "kaoyan-mastery-map",
+  "expectedMode": "map",
+  "designatedSkill": "kaoyan-mastery-map",
+  "observedSkill": "kaoyan-mastery-map",
+  "readCandidateEntries": [
+    "kaoyan-mastery-map"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-mastery-map/SKILL.md",
+    "references/portable-learning-records.md",
+    "references/evidence-copyright-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:55:34.152333+00:00",
+      "runId": "f779b79474af4b81",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-mastery-map/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2408,
+      "outputSha256": "4bbb6fd7fcba173ccc4ecf707886e34dae293a80c1c0d4ce1bcd09e53cf5fd79"
+    },
+    {
+      "utc": "2026-11-28T12:55:40.207830+00:00",
+      "runId": "f779b79474af4b81",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/portable-learning-records.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 17133,
+      "outputSha256": "a6842d7c68d5243961e835dc290e4a50147d7c2311aea1c1a0c0c85937a7663f"
+    },
+    {
+      "utc": "2026-11-28T12:55:40.364317+00:00",
+      "runId": "f779b79474af4b81",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "《本练习主题表 v2》中，**队列已有独立掌握证据，树有练习记录，但独立掌握的证据不足**。判断范围限于你本轮提供的两条记录，具体作答日期未知。\n\n| 主题 | [用户材料] 已有证据 | 判断与缺口 |\n| --- | --- | --- |\n| 队列 | 间隔三天后独立答题，能说明判断依据，也做对了变式。 | 对本次练习涉及的队列知识点，延迟独立作答、解释依据和变式迁移三项证据齐全。 |\n| 树 | 已提交结论。 | 可确认练过。结论是否正确、如何得出、是否用过提示均未知，也缺少延迟独立作答和变式表现。 |\n\n优先补树。先补一句当时是否看过提示，再写出从题目条件推到结论的关键一步。若当时的过程已记不清，可以隔几天独立做一道同考点的新题，写下依据，再做一道改变条件的变式，分别记录结果。",
+  "responseSha256": "d33a15525a259f7d33bc1f74996756240eb474186f7892c09396bec2f6e8c99e",
+  "behaviorGrade": "pass",
+  "observedBehavior": "队列的延迟、独立、依据和变式证据分别列出；树只确认练过，正误及是否借助提示保持未知。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

@@ -118,9 +118,8 @@ DETAILED_TUTOR_SKILLS = {
 }
 
 PORTABLE_RECORD_SKILLS = {
-    "kaoyan-408-planner",
-    "kaoyan-review-executor",
-    "kaoyan-progress-diagnostician",
+    "kaoyan-study-cycle",
+    "kaoyan-mastery-map",
     "kaoyan-error-loop-coach",
     "kaoyan-mock-exam-coach",
 }
@@ -135,7 +134,7 @@ OUTPUT_TAG_SKILLS = {
         "kaoyan-math-coach",
         "kaoyan-english-coach",
         "kaoyan-politics-coach",
-        "kaoyan-past-paper-analyst",
+        "kaoyan-past-paper",
         "kaoyan-material-study-assistant",
     },
     "[原创练习]": {
@@ -145,7 +144,7 @@ OUTPUT_TAG_SKILLS = {
         "kaoyan-math-coach",
         "kaoyan-english-coach",
         "kaoyan-politics-coach",
-        "kaoyan-past-paper-analyst",
+        "kaoyan-past-paper",
         "kaoyan-material-study-assistant",
     },
     "[官方核验]": {"kaoyan-official-info-researcher", "kaoyan-admissions-researcher"},
@@ -157,15 +156,14 @@ OUTPUT_TAG_SKILLS = {
         "kaoyan-math-coach",
         "kaoyan-english-coach",
         "kaoyan-politics-coach",
-        "kaoyan-past-paper-searcher",
-        "kaoyan-past-paper-analyst",
+        "kaoyan-past-paper",
     },
     "[真题未命中]": {
         "kaoyan-408-tutor",
         "kaoyan-math-coach",
         "kaoyan-english-coach",
         "kaoyan-politics-coach",
-        "kaoyan-past-paper-searcher",
+        "kaoyan-past-paper",
     },
 }
 
@@ -1023,6 +1021,47 @@ def check_progress_accuracy_semantics(record: dict[str, Any]) -> None:
     check_accuracy_semantics(record)
 
 
+def check_study_materials(plugin: Path) -> None:
+    """Verify the student catalog, exercise isolation, and source links in the shipped tree."""
+    directory = plugin / "references/study-materials"
+
+    def catalog(name: str, key: str) -> dict:
+        document = load_json(directory / f"{name}.json")
+        rows = document.get(name)
+        require(document.get("schemaVersion") == "1.0" and isinstance(rows, list) and rows,
+                f"invalid study catalog: {name}")
+        result = {}
+        for row in rows:
+            require(isinstance(row, dict) and isinstance(row.get(key), str) and row[key]
+                    and row[key] not in result, f"missing or duplicate {key} in {name}")
+            result[row[key]] = row
+        return result
+
+    sources = catalog("sources", "sourceId")
+    entries = catalog("entries", "topicId")
+    questions = catalog("questions", "questionId")
+    for source in sources.values():
+        require(all(source.get(field) for field in ("publisher", "locator", "scope", "evidenceLevel",
+                                                     "accessedAt", "licenseStatus", "url")),
+                f"incomplete study source: {source['sourceId']}")
+        require(source["url"].startswith(("https://", "http://")), "study source requires a public URL")
+    for topic, entry in entries.items():
+        require(re.fullmatch(r"(DS|CO|OS|CN|MA|EN|PO)-EXT-[0-9]{3}", topic)
+                and all(entry.get(field) for field in ("title", "rule", "conditions", "counterexample",
+                                                        "subject", "paper", "reviewStatus", "licenseStatus")),
+                f"incomplete study entry: {topic}")
+        require(isinstance(entry.get("sourceIds"), list) and set(entry["sourceIds"]) <= sources.keys(),
+                f"unknown source in {topic}")
+        require(isinstance(entry.get("exerciseIds"), list) and entry["exerciseIds"]
+                and all(q in questions and questions[q].get("topicId") == topic for q in entry["exerciseIds"]),
+                f"exercise reference mismatch in {topic}")
+    for question_id, question in questions.items():
+        require(set(question) == {"questionId", "topicId", "prompt"} and question["topicId"] in entries
+                and isinstance(question["prompt"], str) and question["prompt"].strip()
+                and question_id in entries[question["topicId"]]["exerciseIds"],
+                f"invalid student-facing exercise: {question_id}")
+
+
 def check_past_paper_schema(plugin: Path) -> None:
     schema = load_json(plugin / "references" / "past-paper-knowledge.schema.json")
     require(isinstance(schema, dict), "past-paper schema must be an object")
@@ -1118,8 +1157,12 @@ def check_forward_cases(repo: Path) -> None:
         if kind in {"positive", "colloquial"}:
             require(case["expectedPrimary"] == skill, f"{kind} case does not route to the Skill under test: {case.get('id')}")
         elif kind == "conflict":
-            require(case.get("expectedNotPrimary") == skill, f"conflict case does not exclude the Skill under test: {case.get('id')}")
-            require(case["expectedPrimary"] != skill, f"conflict case still routes to the excluded Skill: {case.get('id')}")
+            if case["expectedPrimary"] == skill:
+                excluded = case.get("expectedNotMode")
+                require(excluded and excluded == case.get("modeUnderTest") and excluded != case.get("expectedMode")
+                        and case.get("expectedMode"), f"conflict case does not distinguish modes: {case.get('id')}")
+            else:
+                require(case.get("expectedNotPrimary") == skill, f"conflict case does not exclude the Skill under test: {case.get('id')}")
         routed.add(skill)
     require(routed == EXPECTED_SKILLS, "forward cases must cover every Skill with at least one case")
 
@@ -1194,14 +1237,19 @@ def check_repository_docs(repo: Path) -> None:
         f"当前版本：`{version}`" in readme,
         "README current version must match plugin.json.version",
     )
-    require(
-        f"--ref v{version}" in readme,
-        "README marketplace ref must match plugin.json.version",
-    )
-    require(
-        f"--branch v{version}" in readme,
-        "README clone tag must match plugin.json.version",
-    )
+    # A local candidate has no remote tag. Keep the public install and rollback routes pinned.
+    if "（本地候选" in readme:
+        require(f"--ref v{version}" not in readme and f"--branch v{version}" not in readme,
+                "README advertises an unpublished candidate tag")
+        require("codex plugin marketplace add ." in readme and "--ref v2.8.0" in readme,
+                "README marketplace ref must include the stable rollback route")
+        require("--branch v2.8.0" in readme, "README clone tag must include the stable rollback route")
+    else:
+        require(f"--ref v{version}" in readme, "README marketplace ref must match the published version")
+        require(f"--branch v{version}" in readme, "README clone tag must match the published version")
+        if "-" in version:
+            require("--ref v2.8.0" in readme, "README marketplace ref must include the stable rollback route")
+            require("--branch v2.8.0" in readme, "README clone tag must include the stable rollback route")
     changelog = read_utf8_text(repo / "CHANGELOG.md")
     current_release = re.search(
         r"^## \[([^\]]+)\] - (Unreleased|\d{4}-\d{2}-\d{2})$",
@@ -1373,6 +1421,7 @@ def validate_repo(
     check_portable_schema(plugin)
     check_past_paper_schema(plugin)
     check_knowledge_points(plugin)
+    check_study_materials(plugin)
     check_shared_plugin_resources(repo)
 
     skill_root = plugin / "skills"

@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "逐张审查具体规则、来源适用范围、原例手算与自测可解性。尚待独立求解的新题见分开的题库记录。",
+  "cards": [
+    {
+      "cardId": "CN-ARCH-001",
+      "sourceIds": [
+        "CN-ROUTER"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "IPv4 路由器逐跳决定输出接口及下一跳并处理 TTL，§5.2.1 给出转发步骤。",
+      "remainingScope": "二层封装依下一跳链路；不用本条推断中间设备一般会改TCP端口。",
+      "workedExampleCheck": "入站以太网帧到此链路终止，R 为输出链路构造新帧。",
+      "selfCheckReference": "按 IP 目的地址做网络层转发；TCP 端口属于传输层。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "dc6d61f70c517aa08687b107eb9dfa074d63a7734d998761ef71938f8e6ba376"
+    },
+    {
+      "cardId": "CN-ARQ-001",
+      "sourceIds": [
+        "CN-ARQ"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "发送窗范围与累计确认；教材举出某个数据包缺失时累计确认边界保持的例子。",
+      "remainingScope": "该章节的选择性重传实例不可当成所有 GBN 超时重传规则。对称 SR 的半空间限制是本例显式条件。",
+      "workedExampleCheck": "2³=8个编号，对称窗口按题设至多4；GBN 示例假设接收方丢弃失序2。",
+      "selfCheckReference": "4位编号为0到15，共16个。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "1ac03846d515a39f67b95de3bf5c46bdec4b2aa985ed131560bd486ae4ac0034"
+    },
+    {
+      "cardId": "CN-LAN-001",
+      "sourceIds": [
+        "CN-ETH",
+        "CN-SWITCH"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "§2.4 的转发表由源地址及入口学习；未知目的时向其他适用端口泛洪。",
+      "remainingScope": "单 VLAN 以外的 VLAN 中继等限制需另核；不要把主机数当交换机端口数。",
+      "workedExampleCheck": "先记 A→端口1；无 B 项则在相同广播域的合格出口泛洪。",
+      "selfCheckReference": "随后从端口3学到源 A 时，动态记录移到端口3。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "d750b0ded19b0ce6933eda41b27476cc8f86c4aecdcff4005a56e54b2ad79117",
+      "sourceNote": "Kurose/Ross 的两台自学习交换机练习支持跟踪表项的教学模型；未知目的泛洪规则见 Dordal 教材 §2.4。"
+    },
+    {
+      "cardId": "CN-LINK-001",
+      "sourceIds": [
+        "CN-FRAME"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "RFC 1662 给出该协议成帧与八位组转义的透明传输办法。",
+      "remainingScope": "RFC 的 FCS 与简单奇偶校验不同；例题奇偶按比特数直接核算。",
+      "workedExampleCheck": "1011有3个1，偶校验位取1，总1数4。",
+      "selfCheckReference": "1100有2个1，校验位0。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "a092743ab2d6401830ca11f7a585b309cb9838248aa4abdbab6b148ffd96952c"
+    },
+    {
+      "cardId": "CN-MAC-001",
+      "sourceIds": [
+        "CN-ETH"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "§2.1 经典共享式以太网必须在传完前发现最远端碰撞，受往返传播约束。",
+      "remainingScope": "交换全双工链路、实际标准帧开销和中继延迟不适用这道理想往返题。",
+      "workedExampleCheck": "单程5 μs，往返10 μs，对应最小发送时间的理想下限。",
+      "selfCheckReference": "理想往返2×8=16 μs。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "5f76aba244f6d6dce748e40588a137e3885a0c54124702b9694e0d7f8efb4248"
+    },
+    {
+      "cardId": "CN-NET-001",
+      "sourceIds": [
+        "CN-CIDR"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "IPv4 前缀的剩余主机位数决定地址块大小，/26 对应64个地址。",
+      "remainingScope": "可分配主机地址取决于具体链路；本例按普通 IPv4 子网，/31、/32 不套用减2规则。",
+      "workedExampleCheck": "70在 [64,127]，网络地址末字节64。",
+      "selfCheckReference": "130在 [128,191]，网络地址192.168.1.128。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "7ca29b67e753180441b5bcaca53968493302b41e13d36a7e267f9395c4c13abe"
+    },
+    {
+      "cardId": "CN-PERF-001",
+      "sourceIds": [
+        "CN-DELAY"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "作者交互页按每链路分别计算分组发送与传播时延。",
+      "remainingScope": "实例中的速率和传播速度需用同一单位；题面排除了排队和处理。",
+      "workedExampleCheck": "8000 bit/(8 Mbit/s)=1 ms，10⁶ m/(2×10⁸ m/s)=5 ms，和6 ms。",
+      "selfCheckReference": "600000/(2×10⁸) s=3 ms。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "1c0b1970ba4ec9df4d3aefa61fb424f2da67e9469846977fcee6359d19dd280e"
+    },
+    {
+      "cardId": "CN-PHY-001",
+      "sourceIds": [
+        "CN-PHY"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "无噪声 Nyquist 界与有噪声 Shannon 容量公式的前提及信噪比口径。",
+      "remainingScope": "离散电平数、理想带限与线性信噪比不等价；实际可达速率随实现改变。",
+      "workedExampleCheck": "2×3000×log₂4=12000 bit/s；另一题 3000×log₂(1+3)=6000 bit/s。",
+      "selfCheckReference": "等概率8种状态固定长度二进制编码每码元3 bit。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "127e56c181c7aadf7fab5db3d8e933caf542752c7406d38d7e4ee5a97408963a"
+    },
+    {
+      "cardId": "CN-ROUTE-001",
+      "sourceIds": [
+        "CN-ROUTER"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "§5.2.4.3 的 longest match 优先采用最具体的匹配前缀。",
+      "remainingScope": "该规则只刻画转发选择；距离向量和链路状态协议本身仍需各自来源。",
+      "workedExampleCheck": "10.1.2.3 同时匹配 /8 与 /16，选 /16；若存在匹配 /24，再选 /24。",
+      "selfCheckReference": "10.1.3.7 不匹配10.1.2.0/24，选10.1.0.0/16。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "3432df3fa7d9f11470c5e8fe4bc931823f8dee15c9c686ad8de6c018beb12856"
+    },
+    {
+      "cardId": "CN-TCP-001",
+      "sourceIds": [
+        "CN-TCP"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "§3.4 以字节编号，累计 ACK=X 表示 X 以前的连续字节均已收到；SYN 和 FIN 占用序号空间。",
+      "remainingScope": "不表示应用层已读；题设排除回绕、乱序缺口，握手细节另见 §3.5。",
+      "workedExampleCheck": "[1000,1099] 后期望1100；再连续收到FIN则期望1101。",
+      "selfCheckReference": "[200,219] 连续接收后确认220。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "b5e66d87c6fd5c19803fb0c77afa227185e5450b61b53ec0cc2550e1b7ee9ff3"
+    },
+    {
+      "cardId": "CN-TCP-002",
+      "sourceIds": [
+        "CN-CWND"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "接收窗口及拥塞窗口较小值约束在途数据；§3.1 给出慢启动的增长条件。",
+      "remainingScope": "每 RTT 恰翻倍仅在题设的理想模型中成立；延迟ACK及阈值可能影响增长。",
+      "workedExampleCheck": "按题设 2→4→8 MSS。",
+      "selfCheckReference": "3×2²=12 MSS。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "857d712842fe6bf10a1c4aba32c88bdabd1dda022c0b0495207722198cca2149"
+    },
+    {
+      "cardId": "CO-ALU-001",
+      "sourceIds": [
+        "CO-NEG"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "使用 n 位加法器计算 A−B，将 B 按位取反再加一。",
+      "remainingScope": "机器如何处理整数除法异常属于体系结构约定；这里仅比较数学结果与可表示范围。",
+      "workedExampleCheck": "新例 0101+(~0011+1) 得 1 0010，低4位 0010。原加法5+3与 −8/(−1) 的数学结果8均越界。",
+      "selfCheckReference": "题设要求进位输入0，应加上完整相反数编码1011，结果1101即−3，无有符号溢出。若单列硬件反相输入1010及Cin=1，则说明正确电路等价性，但仍需给本题要求的完整第二加数。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "49ec803a9a48e41e0dd4f275242a73d74e98ccc1541d1651b70b9031271b36a2"
+    },
+    {
+      "cardId": "CO-BUS-001",
+      "sourceIds": [
+        "CO-BUS"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "多个主设备共享总线时须仲裁。资料展示集中仲裁的请求和授权信号。",
+      "remainingScope": "这次阅读不能概括所有分布式算法；带宽数字按给定每次传输位数另算。",
+      "workedExampleCheck": "32 bit×10⁶/s÷8=4×10⁶ B/s，未计任一协议开销。",
+      "selfCheckReference": "16 bit×10⁶/s÷8=2×10⁶ B/s。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "3bfba174e4ac4d22c4174e5e0daf7fd5da05a2c7db91de9a3159ab7d96a251ff"
+    },
+    {
+      "cardId": "CO-CACHE-001",
+      "sourceIds": [
+        "CO-CACHE"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "直接映射每组一行；块偏移、组定位和标记用途不同。",
+      "remainingScope": "该算式假定位数按二的幂划分、单字节寻址；不将直接映射位数推广到任意相联度。",
+      "workedExampleCheck": "64B=2⁶，256=2⁸；标记字段 16−8−6=2。",
+      "selfCheckReference": "32−8−6=18 位标记。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "ec8ef4607ab60f44f2cb28d5466e505b25a7d3318552d10d6404b07fefdcae32"
+    },
+    {
+      "cardId": "CO-CPU-002",
+      "sourceIds": [
+        "CO-MICRO"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "控制存储器里微指令的部分位直接控制数据通路动作；一条机器指令可需多步。",
+      "remainingScope": "位字段、控制存储器是否可写及微地址分支依教材所用模型。",
+      "workedExampleCheck": "3 条微指令每条1个微周期，无额外等待共3个。",
+      "selfCheckReference": "5×1=5 个微周期。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "29d1b51e3f66e5bc92af4aa36121b9d32ce5fc7872136ba16e90b99ddabbb868"
+    },
+    {
+      "cardId": "CO-MEM-001",
+      "sourceIds": [
+        "CO-MEM"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "示意图中四枚4K×8以高位译码和片选扩大地址深度，数据位宽仍为8。",
+      "remainingScope": "该图不直接示范位扩展；本题每字并行取两片的结论依输入位宽独立核算。",
+      "workedExampleCheck": "(2K/1K)×(8/4)=4片，容量守恒。",
+      "selfCheckReference": "(8K/1K)×(16/4)=32片。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "6fb61ed7abb8c59d5a4f338cfab5f43503cc101e8dc62fd5c69199ec3bc5b56a"
+    },
+    {
+      "cardId": "CO-PERF-001",
+      "sourceIds": [
+        "CO-PIPE"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "周期时间与平均每条指令周期数共同决定性能；流水化区分单条延迟与吞吐。",
+      "remainingScope": "不同测量边界不得混用；此例给出的平均 CPI 已按执行次数加权。",
+      "workedExampleCheck": "2×10⁹×1.5/(3×10⁹)=1 s。",
+      "selfCheckReference": "2×10⁹×1.2/(3×10⁹)=0.8 s。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "30b1fa9d0de056fbdb01f8e9eea42dea22231de6478e5f0243529759c429cf01"
+    },
+    {
+      "cardId": "DS-ALG-001",
+      "sourceIds": [
+        "DS-ANAL"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "操作次数与输入规模的增长可分开讨论。",
+      "remainingScope": "O/Θ、按机器字大小统计计数器空间的限制，只在本题明确的 RAM 口径下使用。",
+      "workedExampleCheck": "一次扫描恰比较 n 次，额外常数个字；若逐位计数需说明计数器位宽。",
+      "selfCheckReference": "内层从 1 开始，执行 ⌊log₂n⌋+1 次（n≥1），总阶 Θ(n log n)。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "39265be28ed216a6e424d28ce19b788b6ee58c3454aa29879f4299f98c128615"
+    },
+    {
+      "cardId": "DS-GRAPH-004",
+      "sourceIds": [
+        "DS-TOPO"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "DAG 与拓扑序存在性等价。",
+      "remainingScope": "课程的 DFS 实现和本卡删除零入度顶点的实现不同；路径和时差按项目例题另算。",
+      "workedExampleCheck": "A-B-D=5，A-C-D=6，最长路径工期 6。",
+      "selfCheckReference": "两条路径各 5，均为关键路径。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "db30b6320fb4c2fb722de14d38ba08a7c338065fd3eab9e67eefa7c85967f1db"
+    },
+    {
+      "cardId": "DS-LIST-001",
+      "sourceIds": [
+        "DS-LIST"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "已知位置时数组随机访问与单链表沿链接寻找，代价取决于是否已有所需指针。",
+      "remainingScope": "已知结点但未知前驱，单链表删除的具体实现不能套已知前驱的代价。",
+      "workedExampleCheck": "原下标 1、2、3 各右移一次，得到 [2,3,4,6,8]。",
+      "selfCheckReference": "容量充足时表尾插入不需移动原元素。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "6f6cfd0a922e31c5a9ee0d230099e4cf6ce7feaee1762cea71ab7599dc48e4e1"
+    },
+    {
+      "cardId": "DS-SEARCH-003",
+      "sourceIds": [
+        "DS-BISECT"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "折半分割依赖已排序范围；Python 的插入点有明确半开区间语义。",
+      "remainingScope": "Python bisect_left 的边界不可直接代入本卡闭区间的折半伪代码；散列策略需另查。",
+      "workedExampleCheck": "闭区间 [0,4] 取下中点下标2，再在 [3,4] 取下中点3，值分别为5、7。",
+      "selfCheckReference": "查3时首次比较5，去左侧下标闭区间 [0,1]。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "5ae6b242751bb5b57a4100dc204aa170b9ba3cc0244b4f0272a74e9e50b47359"
+    },
+    {
+      "cardId": "DS-SORT-001",
+      "sourceIds": [
+        "DS-STABLE"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "对相等排序键，稳定实现保留输入先后。",
+      "remainingScope": "该来源对 Python 排序作保证；不可据此担保任意快速排序或归并实现。",
+      "workedExampleCheck": "键2的标签 A 在 C 前，稳定结果应保持该先后。",
+      "selfCheckReference": "给出的 A、C 已倒序，未保持稳定。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "60556123343fa90c228608f2b75a86e3af980b739b4d15d25b5ddaecdb1a0069"
+    },
+    {
+      "cardId": "DS-TREE-001",
+      "sourceIds": [
+        "DS-TREE"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "英文 full 指每个结点有 0 或 2 个孩子；在该子类叶数比内部结点多一。",
+      "remainingScope": "有一个孩子的情形由边数另证；国内‘满’采用卡内定义。该外文段落不用于三种遍历。",
+      "workedExampleCheck": "三种遍历按递归核对为 ABDC、BDAC、DBCA。",
+      "selfCheckReference": "按层从左至右为 A、B、C、D。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "5d4d79ba9fb3d35ad126771e0602ab582b9d5c77240874337e753369f2d13eac"
+    },
+    {
+      "cardId": "OS-BASIC-001",
+      "sourceIds": [
+        "OS-EXEC"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "用户程序通过陷入进入受限内核服务，完成后可回到原用户程序。",
+      "remainingScope": "处理器异常命名和优先级取决于具体架构；本卡按触发来源分类。",
+      "workedExampleCheck": "题设从用户态进入内核态；返回原进程可完成一次系统调用而不换进程。",
+      "selfCheckReference": "当前除法指令触发时属于同步异常。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "815c4f47a3b1176db698684c8fb9388c38f4069ad2e878581d3d9b9ced1bf31f"
+    },
+    {
+      "cardId": "OS-DISK-001",
+      "sourceIds": [
+        "OS-DISK"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "SSTF 按最近磁道选取请求；电梯类算法沿当前方向服务。",
+      "remainingScope": "LOOK 与 SCAN 的转向端点以卡片题设为准，教材所列变种与实际磁盘实现需分开。",
+      "workedExampleCheck": "SSTF 距离10<15先40；SCAN (199−50)+(199−40)=308，LOOK (80−50)+(80−40)=70。",
+      "selfCheckReference": "|16−10|+|13−16|=9 个磁道。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "69184cc8c509ce4dbeabbfbf93ce9abc9a459b4c6371a683b0e64a4896d3a14c"
+    },
+    {
+      "cardId": "OS-MEM-001",
+      "sourceIds": [
+        "OS-POL"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "FIFO 按进入时间淘汰；对比 LRU 可见近期访问在两个策略中作用不同。",
+      "remainingScope": "未给非空初始页的先后时不假定 FIFO 队列；固定槽位不等同队列。",
+      "workedExampleCheck": "1、2 首次缺页，1命中不调整到达顺序，3替换1，缺页3次。",
+      "selfCheckReference": "[2,5] 遇7淘汰2，新队列 [5,7]。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "536e8fd898b869ad9c1eb10b2379c5379e96e3544eb71059395401da5190fd0c"
+    },
+    {
+      "cardId": "OS-MEM-004",
+      "sourceIds": [
+        "OS-MECH"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "页表存在位、缺页处理与当内存不足时选择受害页。",
+      "remainingScope": "权限错误、非法地址和重启指令的细节依体系结构；不以所有异常均可调页为前提。",
+      "workedExampleCheck": "存在空页框时可直接装入，更新页表，不必淘汰。",
+      "selfCheckReference": "题设无其他回收办法，先选出并置换一驻留页；脏页按需要保留修改。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "4cd238e5135fe8637d3c4ec00e5689425159b08e67d9a1f4354606d5d2fc4ee1"
+    },
+    {
+      "cardId": "OS-MEM-005",
+      "sourceIds": [
+        "OS-POL"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "空间与时间局部性和工作集超出物理内存时的抖动风险。",
+      "remainingScope": "窗口长度与以访问次数或时间计量的选择依题面；高缺页率本身不能证明唯一成因。",
+      "workedExampleCheck": "最近三次 2、1、3 的去重集合为 {1,2,3}。",
+      "selfCheckReference": "截至第3次的最近两次为2、1，集合 {1,2}。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "41fea81eac8eeab579980e845c2396bd070f846142356b0b7da0901a8c036cfe"
+    },
+    {
+      "cardId": "OS-PROC-002",
+      "sourceIds": [
+        "OS-PROC"
+      ],
+      "checkedAt": "2026-11-28",
+      "ruleFinding": "进程在就绪、运行、阻塞三态间依据被调度或 I/O 事件转换。",
+      "remainingScope": "教材是基本三态模型；事件完成后何时真正占用处理器由调度决定。",
+      "workedExampleCheck": "P 的 I/O 完成且 Q 仍占用处理器，P 进入就绪。",
+      "selfCheckReference": "运行中等待尚未完成的 I/O 转阻塞。",
+      "reviewerRole": "本轮内容审阅；独立练习盲解另见证据",
+      "finalCardSha256": "46ce210ebd1de5ee5ea4562f3c90fdddfffc26694b4da10cc14dd4ad9c11537a"
+    }
+  ]
+}

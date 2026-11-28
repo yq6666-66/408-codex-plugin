@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；已核对的来源仅支持下列相关背景，本卡主要规则及其余内容待核。",
-    "details": "Princeton DepthFirstOrder（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/DepthFirstOrder.java；定位：前序与后序方法；核验日期：2026-10-31）：支持图深度优先搜索的前序与后序框架背景；限制：不证明二叉树满、完全形态及节点数性质。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Princeton DepthFirstOrder（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/DepthFirstOrder.java；定位：前序与后序方法；核验日期：2026-10-31）：支持图深度优先搜索的前序与后序框架背景；限制：不证明二叉树满、完全形态及节点数性质。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 OpenDSA（https://raw.githubusercontent.com/OpenDSA/OpenDSA/master/RST/en/Binary/BinaryTreeFullThm.rst；定位：The Full Binary Tree Theorem；核验日期：2026-11-28）。支持范围：英文 full 指每个结点有 0 或 2 个孩子；在该子类叶数比内部结点多一。 边界：有一个孩子的情形由边数另证；国内‘满’采用卡内定义。该外文段落不用于三种遍历。"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "runId": "5b148d5486314d9b",
+  "agent": "final_english",
+  "model": "gpt-6.2-astra",
+  "final": "[用户材料] *First in, first out.*\n\n[原创解析] **“先进先出”，也就是“哪个先进去，哪个就先出来”。** 逗号两边结构对称。两个 *first* 都表示顺序上的“先”，*in* 和 *out* 分别表示“进”和“出”。两半说的是同一个人或物，可以把意思展开为 *Whatever goes in first comes out first.*\n\n阅读时，前后文决定“进”和“出”具体指什么。如果文章谈的是仓库里的货物，就可以自然地译成“先入库的货先出库”。",
+  "utc": "2026-11-28T12:48:40.022Z",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "answerSha256": "f1e4dddcdbbbf846e1d5492520d39dab5601c4fc6f8044040c706dcc3d3cd7cf"
+}

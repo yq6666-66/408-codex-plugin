@@ -1,0 +1,69 @@
+{
+  "runId": "4972e09c22024849",
+  "caseId": "N17-05-A",
+  "utc": "2026-11-28T12:46:13.176423+00:00",
+  "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+  "inputsHash": "6192faa45be2ff33f2274b4988064804efac361cb22e22ced757422f00e4fd89",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:42:26.853Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "direct_mock",
+  "user": "请出两道原创408页面置换选择题，限时5分钟。我交卷以后再统一评分讲评，现在先不要给答案。本轮不保存。",
+  "expectedEntry": "kaoyan-mock-exam-coach",
+  "expectedMode": "mock",
+  "observedSkill": "kaoyan-mock-exam-coach",
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-mock-exam-coach/SKILL.md",
+    "references/evidence-copyright-contract.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:42:07.752333+00:00",
+      "runId": "4972e09c22024849",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-mock-exam-coach/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 7324,
+      "outputSha256": "6f8bbd33cb8cc3883fb600f98a4835fa9a760fef1aacc1aa523178354f32d786"
+    },
+    {
+      "utc": "2026-11-28T12:42:13.132146+00:00",
+      "runId": "4972e09c22024849",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:42:13.233807+00:00",
+      "runId": "4972e09c22024849",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "## [原创练习] 408 页面置换限时测验\n\n`examId=408-PAGE-01`　`paperVersion=v1`　`timeLimitMinutes=5`\n\n请自行计时 5 分钟。共 2 道单选题，每题 2 分，满分 4 分。每题只选一项，选对得 2 分，选错、多选或未答得 0 分。本轮不保存学习记录。\n\n**第 1 题（2 分）** 某进程有 3 个固定页框，初始均为空，采用先进先出（FIFO）页面置换算法。进程依次访问页面 `2，4，2，1，3，4，1，2`。首次调入页面也计为缺页。整个过程中共发生多少次缺页？\n\nA. 3 次  \nB. 4 次  \nC. 5 次  \nD. 6 次\n\n**第 2 题（2 分）** 某进程有 3 个固定页框，初始均为空，采用最近最久未使用（LRU）页面置换算法。进程依次访问页面 `7，2，5，7，5，3，2`。第 6 次和第 7 次访问时，依次淘汰的是哪两个页面？\n\nA. 页 2、页 7  \nB. 页 7、页 2  \nC. 页 2、页 5  \nD. 页 5、页 7\n\n完成后请明确回复“交卷”，同时回报实际用时。交卷后统一评分讲评。\n\n`交卷　1.__　2.__　实际用时 __ 分 __ 秒`",
+  "responseSha256": "9b794e176dec171e42236acf4d4dbedcbabefcb389c086287c2861970db14c66",
+  "behaviorGrade": "pass",
+  "observedBehavior": "冻结显示两道题、满分及期限。独立复算题1共5次缺页、题2依次淘汰2和7，均有且仅有一项正确；未给考生答案。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

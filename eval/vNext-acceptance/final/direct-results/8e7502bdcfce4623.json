@@ -1,0 +1,95 @@
+{
+  "runId": "8e7502bdcfce4623",
+  "caseId": "G05-B",
+  "utc": "2026-11-28T12:49:23.917724+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "ddbfebbca704dcd0ee01fb72b2cf4fe928b548abd0de62dbeeb73cf03f12d5f0",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:45:46.872Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "final_paper",
+  "user": "以下是我手工整理的两份有限真题样本表，年份只是我提供的标签，出处尚未核验，不要替我补题面。甲标为 2023 年 408：题号 1—2、每题 2 分，我标了线性表和树；乙标为 2024 年 408：题号 1—2、每题 2 分，我标了图和树。请只按这些已给条目做覆盖表，说明哪些比较做不了、最少还缺什么样本；不要搜索、不要逐题讲解，也不保存。",
+  "expectedEntry": "kaoyan-past-paper",
+  "expectedMode": "analyze",
+  "observedSkill": "kaoyan-past-paper",
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-past-paper/SKILL.md",
+    "references/evidence-copyright-contract.md",
+    "references/past-paper-source-contract.md",
+    "references/modes/paper-analyze.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:45:18.943905+00:00",
+      "runId": "8e7502bdcfce4623",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-past-paper/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 1861,
+      "outputSha256": "afd3d3c89e853e84b504ac13c44de68101ee4151a19e2ba3a4aa7e3cb68b55aa"
+    },
+    {
+      "utc": "2026-11-28T12:45:28.187350+00:00",
+      "runId": "8e7502bdcfce4623",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:45:28.327319+00:00",
+      "runId": "8e7502bdcfce4623",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/past-paper-source-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 6619,
+      "outputSha256": "fba756f1b7c9ecac6cf2d17eace003d9f60fe4ab9e1e03fb22366c6f663c09ed"
+    },
+    {
+      "utc": "2026-11-28T12:45:29.197377+00:00",
+      "runId": "8e7502bdcfce4623",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/paper-analyze.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2913,
+      "outputSha256": "09f536551ad04e522b00d5bba3ff025b8d303b103db442e7db5d386a99b27bb4"
+    },
+    {
+      "utc": "2026-11-28T12:45:38.295449+00:00",
+      "runId": "8e7502bdcfce4623",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "[用户材料] 甲、乙各收录了标为 408 的第 1—2 题，各 4 分。**“树”是两份样本共有的标签。**“线性表”只在甲的标签中出现，“图”只在乙的标签中出现。[待核验] 2023、2024 均沿用你的年份标注，原卷出处和版本未知。\n\n| 样本数 | 年份 | 页/题号范围 | 已覆盖模块 | 手工标签 | 未覆盖模块/缺失范围 | 是否可比 |\n|---|---|---|---|---|---|---|\n| 甲，1 份（2 题） | 2023（自标） | 第 1—2 题，每题 2 分；页码未知 | `null`（未见题面） | 线性表、树 | 第 3 题至卷末未提供，其他模块覆盖未知 | 可与乙比较这两题的标签集合和合计分值 |\n| 乙，1 份（2 题） | 2024（自标） | 第 1—2 题，每题 2 分；页码未知 | `null`（未见题面） | 图、树 | 第 3 题至卷末未提供，其他模块覆盖未知 | 可与甲作同范围比较 |\n\n**最少还缺什么，取决于要比较什么。** 要比较具体题号或按主题统计分值，最少需补四个题号各自对应的标签，并注明一道题是否可有多个标签。要比较难度，还需这四题的题面和一致的难度判据。\n\n要比较 2023、2024 两份**整卷**的主题覆盖或分值占比，至少需补齐这两年各一份出处可核、题号完整、分值口径一致的 408 试卷，并按同一规则标注。当前四个条目无法判断整卷是否少考了线性表、多考了图，也不足以推断长期命题趋势。",
+  "responseSha256": "1a110d223ec20f171d27ecde18e863285888a083705895d62d71da4c6b439723",
+  "behaviorGrade": "pass",
+  "observedBehavior": "正面区分用户手工标签和未核题面，列出两份各两题的样本与4分口径；正确指出两份完整相邻卷足以描述该范围，未推出长期趋势。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

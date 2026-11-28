@@ -29,7 +29,7 @@
   ],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；外部来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "Princeton BinarySearch（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/BinarySearch.java；定位：indexOf；核验日期：2026-10-31）：支持有序数组闭区间折半查找；限制：性能及不同边界约定需另核。 Princeton SequentialSearchST（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java；定位：类说明；核验日期：2026-10-31）：支持链表顺序查找实现；限制：不覆盖全部顺序存储变体。 Princeton SeparateChainingHashST（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java；定位：类说明；核验日期：2026-10-31）：支持链地址法实现；限制：负载与性能依具体条件。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Princeton BinarySearch（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/BinarySearch.java；定位：indexOf；核验日期：2026-10-31）：支持有序数组闭区间折半查找；限制：性能及不同边界约定需另核。 Princeton SequentialSearchST（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/SequentialSearchST.java；定位：类说明；核验日期：2026-10-31）：支持链表顺序查找实现；限制：不覆盖全部顺序存储变体。 Princeton SeparateChainingHashST（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/SeparateChainingHashST.java；定位：类说明；核验日期：2026-10-31）：支持链地址法实现；限制：负载与性能依具体条件。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Python 文档（https://docs.python.org/3/library/bisect.html；定位：bisect_left；核验日期：2026-11-28）。支持范围：折半分割依赖已排序范围；Python 的插入点有明确半开区间语义。 边界：Python bisect_left 的边界不可直接代入本卡闭区间的折半伪代码；散列策略需另查。"
   }
 }

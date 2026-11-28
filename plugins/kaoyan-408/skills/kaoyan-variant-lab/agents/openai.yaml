@@ -1,0 +1,4 @@
+interface:
+  display_name: "可验算变式练习"
+  short_description: "用只改变一个条件的原创对照题检验理解，按学生作答状态展示复算证据"
+  default_prompt: "使用 $kaoyan-variant-lab 给我一组能区分 FIFO 与 LRU 的原创对照题，每题两个空页框，先让我独立做。"

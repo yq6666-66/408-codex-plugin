@@ -11,6 +11,8 @@ description: 把用户提供的学习笔记整理为问答卡、摘要、提纲�
 - 材料与原创练习读取[证据与版权契约](../../references/evidence-copyright-contract.md)。
 - 摘要和改写不生成便携记录；跨题复测交错题闭环。
 
+若用户选用随包公共材料，可按卷型和年度从[学习条目](../../references/study-materials/entries.json)选主题，从[原创题面](../../references/study-materials/questions.json)取练习；仅允许讲评时才按确切 ID 调用 `scripts/knowledge_cards.py --mode explain --id <已匹配ID>`。区分项目原创与用户给出的材料并保留来源。
+
 ## 按产物路由
 
 - 摘要、卡片、提纲、结构化改写或基于材料做自测：本 Skill。

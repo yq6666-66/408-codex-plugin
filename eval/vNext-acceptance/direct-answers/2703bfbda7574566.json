@@ -1,0 +1,9 @@
+{
+  "runId": "2703bfbda7574566",
+  "agent": "supp_english",
+  "model": "gpt-6.2-astra",
+  "final": "[用户材料] *First in, first out.*\n\n[原创解析] **“先进先出”**，意思是“最先进入的，也最先出去”。逗号两边结构相同，都用 *first* 表示“最先”。前半句的 *in* 表示进入，后半句的 *out* 表示出去。两边都省去了具体的人或物以及动作动词，可以展开理解为 *What comes in first goes out first.*\n\n阅读时，要看前文谈的是什么。如果谈的是库存，就可以译成“先入库的货先出库”。两处 *first* 对应的是同一批货，分别说明它入库和出库的顺序。",
+  "utc": "2026-11-28T12:57:36.155Z",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "answerSha256": "41c3d9f2ae8b5fd7c1291b995f5828de5ada20fa98675a0c53fa25ea0780cac7"
+}

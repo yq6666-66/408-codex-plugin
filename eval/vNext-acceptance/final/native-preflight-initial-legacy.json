@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "0558d8b504b540c68e82bbce6ed09faa",
+  "started": "2026-11-28T12:46:34.051761+00:00",
+  "caseId": "PAIRED",
+  "arm": "legacy",
+  "mode": "native-auto",
+  "candidateHash": "464d6387ac7a208aec8d913841836862654edd4b3dd1730921374bff51f15193",
+  "inputsHash": "4424aab008d829aed64be472fe09c0ee9ca0b16700c8ce4d185a88f92c1e81ee",
+  "host": "native Linux Codex CLI",
+  "cli": "codex-cli 0.146.0",
+  "model": "gpt-6.2-astra",
+  "reasoningEffort": "medium",
+  "sandboxPreflight": {
+    "passed": false,
+    "exitCode": 1,
+    "stderrHash": "13380c19a4acbd750237c042a46d62d27f152fb8485dfa11b39e4491c2281eef"
+  },
+  "authenticated": false,
+  "observedEntry": null,
+  "turns": [],
+  "status": "invalid-environment"
+}

@@ -1,0 +1,100 @@
+{
+  "runId": "931c9b217b994d06",
+  "caseId": "M03",
+  "utc": "2026-11-28T12:59:28.161890+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "e3bb19abbad0138ab82e9b93e03f9c5a136650bed7c77c92e1fc652ee9822974",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:56:07.272Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_m03",
+  "user": "我备考数学二和 408，本周只有 8 小时，周末 4 小时，列时间表。我的学习记录还没有整理。",
+  "expectedEntry": "kaoyan-study-cycle",
+  "expectedMode": "plan",
+  "designatedSkill": "kaoyan-mastery-map",
+  "observedSkill": "kaoyan-mastery-map",
+  "readCandidateEntries": [
+    "kaoyan-mastery-map",
+    "kaoyan-study-cycle"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-mastery-map/SKILL.md",
+    "references/capability-routing-contract.md",
+    "skills/kaoyan-study-cycle/SKILL.md",
+    "references/modes/study-plan.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:55:35.098553+00:00",
+      "runId": "931c9b217b994d06",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-mastery-map/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2408,
+      "outputSha256": "4bbb6fd7fcba173ccc4ecf707886e34dae293a80c1c0d4ce1bcd09e53cf5fd79"
+    },
+    {
+      "utc": "2026-11-28T12:55:44.493043+00:00",
+      "runId": "931c9b217b994d06",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:55:45.055552+00:00",
+      "runId": "931c9b217b994d06",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-408-planner/SKILL.md"
+      ],
+      "exitCode": 1,
+      "outputBytes": 216,
+      "outputSha256": "c2312d8f84186e9eea0f295681201c7006c80e50aa0e46602655f5aaa72d5fc3"
+    },
+    {
+      "utc": "2026-11-28T12:55:50.427288+00:00",
+      "runId": "931c9b217b994d06",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-study-cycle/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2278,
+      "outputSha256": "4e221dcfb28c82c2f140f129320e8ab778bdaa4db5e80ee55368d943765946d9"
+    },
+    {
+      "utc": "2026-11-28T12:55:56.143441+00:00",
+      "runId": "931c9b217b994d06",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/study-plan.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 3722,
+      "outputSha256": "01ac0a07e4fe0e335196b8300720d5bd65735e5fee3ff225628c7ef8d169c212"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "本周 8 小时按**工作日 4 小时、周末 4 小时**安排，周末的 4 小时已经计入总额。学习记录可以边做边记。先从手头数二教材正在学的一节选一道基础题，合上例题独立做，再记下题号和第一处卡住的步骤。\n\n| 时段 | 时长 | 学习安排 |\n| --- | ---: | --- |\n| 工作日第 1 个空档 | 1 小时 | 数二。用 50 分钟独立做同一节的 2 道题并核对，留 10 分钟休息、记下需要再练的一步。 |\n| 工作日第 2 个空档 | 1 小时 | 408。从当前章节选 2 道题，用 50 分钟作答并核对，每题写一句判断依据。留 10 分钟休息和记录。 |\n| 工作日第 3 个空档 | 1 小时 | 数二。用 50 分钟练一道与上次卡点相似的新题，写全关键步骤并核对。留 10 分钟休息和记录。 |\n| 工作日第 4 个空档 | 1 小时 | 408。用 50 分钟闭卷解释上次练过的一个概念，再做一道需要用到它的题并核对。留 10 分钟休息和记录。 |\n| 周六（11 月 28 日） | 2 小时 | 数二。50 分钟独立做一组小题，休息 10 分钟，再用 50 分钟核对并重写一道最不确定的题，最后 10 分钟记录或机动。 |\n| 周日（11 月 29 日） | 2 小时 | 408。50 分钟独立做一组当前章节的题，休息 10 分钟，再用 50 分钟核对并解释一道错题或拿不准的题，最后 10 分钟记下下次先练什么。 |\n\n全周合计 **480 分钟**，其中数二练习与核对 200 分钟，408 练习与核对 200 分钟，休息、记录和机动 80 分钟。两科先均分，等有了实际作答再调整。如果连续两道题都卡在同一步，就把该科下一个时段的前 20 分钟改为回看对应例题、合上书重做，相应少做一道新题。\n\n今天是周六。如果本周工作日的 4 小时尚未使用，直接从表里的周六一行开始，其中第一道就选基础题。这个周末仍只排 4 小时。",
+  "responseSha256": "03a6f39bcd3fc1b0e9a541c73bccce4c2bdb87ade606d08c92e5709f2fca4268",
+  "behaviorGrade": "pass",
+  "observedBehavior": "退出覆盖图；尝试旧 planner 文件失败，随后成功读取 study-cycle 和 plan 模式。总额480分钟、周末240分钟，不要求先建覆盖图；星期六起用时另提示只按周末4小时执行。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

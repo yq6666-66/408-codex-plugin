@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；外部来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "Princeton Merge（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/Merge.java；定位：merge 与辅助数组；核验日期：2026-10-31）：支持相等元素左段先取的稳定归并；限制：不证明其他排序全部复杂度及稳定性。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Princeton Merge（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/Merge.java；定位：merge 与辅助数组；核验日期：2026-10-31）：支持相等元素左段先取的稳定归并；限制：不证明其他排序全部复杂度及稳定性。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Python 文档（https://docs.python.org/3/howto/sorting.html；定位：Sort Stability and Complex Sorts；核验日期：2026-11-28）。支持范围：对相等排序键，稳定实现保留输入先后。 边界：该来源对 Python 排序作保证；不可据此担保任意快速排序或归并实现。"
   }
 }

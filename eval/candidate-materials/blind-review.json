@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0",
+  "currentQuestionsSha256": "6b83b220f851ea8e6ac3573dc199f9e99664840143053741307a6aec0d9482a6",
+  "initialQuestionsSha256": "cfec80a4ccfdc71625b155bd626e361bb2acc8847b17a131eda7ff5d37004336",
+  "initialChangedPrompt": "用 5 位补码计算 6−9。写出 9 的 5 位编码、送入加法器与 6 相加的第二个操作数、保留的和与有符号溢出判断。",
+  "initialFinding": "按两个完整加数解释，条件充分。若指采用独立最低位进位的加减法器，则 B 端输入 1010，Cin=1。",
+  "independence": "两个独立 Codex 子代理只接收题面。首轮整批冻结，第二位仅复核重新明确进位输入的练习与卡片自测。评分侧在两次作答固定后对照项目答案。",
+  "questions": [
+    {
+      "questionId": "EX-DS-EXT-001",
+      "promptSha256": "480a1aacd632ed8d91b7bbf935668315707929c24e3d2ac848c55887045ab7b6",
+      "solver": "blind-initial",
+      "blindAnswer": "1，5。",
+      "basis": "下标 0 的值为 2，下标 1 首次达到 4。最大值 9 小于 10，返回长度 5。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-DS-EXT-002",
+      "promptSha256": "c32c6c52d9f3cb050777da75330a21d499b6f7ff3b64ff903813198fec99e86e",
+      "solver": "blind-initial",
+      "blindAnswer": "标签依次为 B、D、A、C。单看数值序列不能证明算法稳定。",
+      "basis": "同键记录保留输入次序，1 的标签为 B、D，2 的为 A、C。只看键会丢失标签顺序，而且一个样例不能证明算法对所有输入都稳定。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-DS-EXT-003",
+      "promptSha256": "3a3b0d368efd25f771dd26c5075e51e7dba886bd8d842e3742905ee15de64cd9",
+      "solver": "blind-initial",
+      "blindAnswer": "叶子为 5 个，共 12 个结点。",
+      "basis": "非空二叉树的叶子数等于双孩子结点数加一，故有 5 个叶子。另按每条边对应一个孩子计，边数为 4×2+3=11，因此共有 12 个结点，12−4−3=5。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-DS-EXT-004",
+      "promptSha256": "e24baabfc0b1e507edb8343a49214498400804e0f86f1dbadaf86538f731c569",
+      "solver": "blind-initial",
+      "blindAnswer": "原图的拓扑序为 A、B、C、D。新增 D→B 后不能排出全部顶点。",
+      "basis": "最初 A、B 的入度为零，按字母序删除。新增边后，删除 A 会留下 B→C→D→B 环。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CO-EXT-001",
+      "promptSha256": "adb4e4da0089f30eb4acbdcc2ee727fd4246f65ecaa4cc198e4a4668d272f5f8",
+      "solver": "blind-revision",
+      "blindAnswer": "9 的编码为 01001。与 6 直接相加的数是 10111。00110 + 10111 = 11101，保留的 5 位表示 −3，无有符号溢出。",
+      "basis": "01001 按位取反得 10110，加 1 得 10111，即 −9 的 5 位补码。6 + (−9) 的两个加数符号相反，结果 −3 也在 5 位补码范围 [−16, 15] 内。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CO-EXT-002",
+      "promptSha256": "ce8f4bf13571278f7d563e4ba7113207273fcfbda05d31997e6fc07d00de4f55",
+      "solver": "blind-initial",
+      "blindAnswer": "失、命中、失、失。地址 34 替换主存块 0（字节地址 0 至 7）。",
+      "basis": "地址对应块号为 0、0、4、0。按块号模 4 取行，块 0 和 4 都映到行 0。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CO-EXT-003",
+      "promptSha256": "7d45a15d63646a40339557f77acc3f79cabb80f8bc1281cee56707d7bc9096ac",
+      "solver": "blind-initial",
+      "blindAnswer": "平均 CPI 为 3，执行时间为 6 μs。",
+      "basis": "总周期为 300×2+100×6=1200，共 400 条指令。1200/400=3，1200/(200×10⁶) s=6 μs。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CO-EXT-004",
+      "promptSha256": "792ba4f7d91a72a10063f6287eeb9995f67f5caa93465817a934a9fad7d9c6ae",
+      "solver": "blind-initial",
+      "blindAnswer": "9 拍，共 27 ns。",
+      "basis": "第一条经 4 拍完成，余下 5 条每拍完成一条，(4+5)×3 ns=27 ns。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-OS-EXT-001",
+      "promptSha256": "c9653f58119aa87441992af226221e4d8ca1b4ec6979bd7540670d405b2b8347",
+      "solver": "blind-initial",
+      "blindAnswer": "FIFO 缺页 3 次，精确 LRU 缺页 4 次。第 4 次访问 C 时首次淘汰不同页面，FIFO 淘汰 A，LRU 淘汰 B。",
+      "basis": "FIFO 在访问编号 1、2、4 缺页。第 3 次重访 A 更新其最近使用时间，故 LRU 在第 4 次淘汰 B，在第 5 次又访问 B 时再次缺页。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-OS-EXT-002",
+      "promptSha256": "a5a80fa9cdb88c2883b28bc57ad7a22b73b4ecd1cb41966d385617698e5e5c09",
+      "solver": "blind-initial",
+      "blindAnswer": "B 的首次响应时间为 3，周转时间为 5，等待时间为 3。",
+      "basis": "A 占用 CPU 至时刻 5，B 于 5 开始、7 结束。响应为 5−2，周转为 7−2。B 只执行一次且无抢占，所有等待都发生在首次运行前。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-OS-EXT-003",
+      "promptSha256": "34db3b78ffad98fe1f44a9670a827e84d65998f1ae8f2a77908f8306f88c59f1",
+      "solver": "blind-initial",
+      "blindAnswer": "虚拟页号为 2，页内偏移为 5 字节，物理地址为 6149。",
+      "basis": "2053=2×1024+5，物理地址为 6×1024+5。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-OS-EXT-004",
+      "promptSha256": "f6fb1a4b442a7b1367788c878fb085e2ba30de63a9a7cea93e80519568437ba0",
+      "solver": "blind-initial",
+      "blindAnswer": "选 X 时无需写回。选 Y 时必须在复用页框前保存 Y 的改动。",
+      "basis": "X 的内容与后备副本一致。Y 自副本上次同步后已被修改，直接覆盖会丢失尚未保存的内容。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CN-EXT-001",
+      "promptSha256": "1ce9a4e899fa84836562927c71c12a7fb97ab548b06b59c54f5403f1b22c77a0",
+      "solver": "blind-initial",
+      "blindAnswer": "520、520、540。",
+      "basis": "累计确认号是下一个尚未连续收到的字节序号。第二段在缺口之后，最后一段补齐 520 至 529，使连续接收延伸到 539。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CN-EXT-002",
+      "promptSha256": "b820010014274bcde5ef24c1eb4d6e199a9329e671162d7b656ff41a40154bd0",
+      "solver": "blind-initial",
+      "blindAnswer": "10.4.9.1 选 C，10.5.9.1 选 B。",
+      "basis": "按最长匹配前缀选择。第一地址最长匹配 10.4.0.0/16，第二地址最长匹配 10.0.0.0/8。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CN-EXT-003",
+      "promptSha256": "8422e06073c44e32abcf9f25b9cc0bdd567a1d5057621d6c4904327bcfc103d5",
+      "solver": "blind-initial",
+      "blindAnswer": "6 ms。",
+      "basis": "每条链路发送 8000 bit 需 1 ms。存储转发需完整接收分组后再转发，两跳合计 2×(1+2)=6 ms。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-CN-EXT-004",
+      "promptSha256": "23f58b3f311eb56ce5b7f75da144fa661c962192c64b73234d74b8301f3d4792",
+      "solver": "blind-initial",
+      "blindAnswer": "1500 字节。",
+      "basis": "在途上限取 min(5000,4000)=4000 字节，再扣除已有的 2500 字节。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-MA-EXT-001",
+      "promptSha256": "a13e7193b8f6ce8745557fc32d0b27ba3ea6650e26ed00fd0f628f9f1928cd97",
+      "solver": "blind-initial",
+      "blindAnswer": "唯一的 ξ 为 2。函数须在 [1,3] 连续且在 (1,3) 可导。",
+      "basis": "多项式满足条件。区间割线斜率为 (12−2)/(3−1)=5，解 2ξ+1=5 得 ξ=2，处于开区间内。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-MA-EXT-002",
+      "promptSha256": "e98b7c07fa624025ce33dabecdb974069184f4e08e1e259587ecb1ad339bb3d7",
+      "solver": "blind-initial",
+      "blindAnswer": "全部解为 (x,y)=(t,3−t)，其中 t∈ℝ。改为 7 后无解。",
+      "basis": "原第二式是第一式的两倍。改后第二式减去第一式的两倍，得到矛盾 0=1。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-MA-EXT-003",
+      "promptSha256": "57314df04dbb016b61b3ae4e9fec74bc182576fcdbc8e132e35d5bb2bb9c5cf3",
+      "solver": "blind-initial",
+      "blindAnswer": "新下限为 1，上限为 2，积分为 ln 2。",
+      "basis": "du=2x dx，代入后为 ∫₁² du/u=ln 2−ln 1。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-EN-EXT-001",
+      "promptSha256": "b40cc59e021cc9b3c37208aba17c11d0b93d9d57a637782efd20d5848aa23aa2",
+      "solver": "blind-initial",
+      "blindAnswer": "让步信息为试调查只收到 12 份回复。保留问卷的直接理由是访谈没有发现表意不清的题项。",
+      "basis": "Although 引出让步，because 引出保留这份问卷的原因。",
+      "grade": "pass",
+      "decision": "核心论点与参考解一致；表达可等价。"
+    },
+    {
+      "questionId": "EX-EN-EXT-002",
+      "promptSha256": "5438d293e32fd2414134ff06851155b7a94c2862dcdbb1ec26153323820b7483",
+      "solver": "blind-initial",
+      "blindAnswer": "Cycling to work is associated with lower self-reported stress among the participants.",
+      "basis": "通勤方式未由研究者分配，记录支持通勤方式与自报压力之间存在关联，因果结论缺乏依据。",
+      "grade": "pass",
+      "decision": "核心论点与参考解一致；表达可等价。"
+    },
+    {
+      "questionId": "EX-EN-EXT-003",
+      "promptSha256": "861ab1fb403b5757ce8c8cd2553548e170f9a02bd65f37e3d0df9450d7d7be0a",
+      "solver": "blind-initial",
+      "blindAnswer": "Could you please send me your feedback on the project by Friday?",
+      "basis": "Could you please 礼貌请求对方采取行动，on the project 说明反馈对象，by Friday 保留原句的截止时间。",
+      "grade": "pass",
+      "decision": "核心论点与参考解一致；表达可等价。"
+    },
+    {
+      "questionId": "EX-PO-EXT-001",
+      "promptSha256": "3078ab7b751d84d2b4e341f0bc19c6d9c6489ed40af0c3686f4ceab253060192",
+      "solver": "blind-initial",
+      "blindAnswer": "甲正确，乙错误。全国人大闭会期间，常委会对全国人大制定的法律只能作部分补充、修改，并须遵守该法的基本原则。",
+      "basis": "宪法第六十二条第三项列明全国人大制定、修改基本法律的职权，第六十七条第三项规定常委会在闭会期间行使补充、修改权的范围和界限。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    },
+    {
+      "questionId": "EX-PO-EXT-002",
+      "promptSha256": "d72dd54d7a10338c7da4c14399bf9dbb667dc5b29e65146b31e275cf710191a6",
+      "solver": "blind-initial",
+      "blindAnswer": "590 人未达到代表联名提议门槛，还差 10 人。有效提议进入表决后，至少须有 2000 名代表赞成。",
+      "basis": "宪法第六十四条规定代表提议至少须达代表总数的 1/5，本题为 600 人。通过修宪须达全体代表的 2/3，本题为 2000 人，均含本数。",
+      "grade": "pass",
+      "decision": "结论、条件与必要推导和参考解相符。"
+    }
+  ],
+  "supplementalSelfCheck": {
+    "id": "CO-ALU-001",
+    "field": "selfCheck.question",
+    "prompt": "【原创自测】4 位补码，A=0010、B=0101。把 A−B 改写为两个 4 位数直接相加（加法器的进位输入固定为 0）。写出与 A 直接相加的完整 4 位数、结果的低 4 位，并判断是否有符号溢出。",
+    "sha256": "790105e0e0be4fbcda367739c32cc1cdd9cdcb97da3f3cc1786055c80afd4275",
+    "answer": "与 A 直接相加的数是 1011。0010 + 1011 = 1101，低 4 位表示 −3，无有符号溢出。",
+    "reasoning": "B 的 4 位编码 0101 按位取反得 1010，加 1 得 1011，即 −5 的补码。2 + (−5) 的两个加数符号相反，结果 −3 也在 4 位补码范围 [−8, 7] 内。",
+    "uniqueness": "进位输入固定为 0，第二加数必须与 −5 模 16 同余。0 至 15 中唯一符合的是 11，对应 1011，和的低 4 位也因此唯一。"
+  }
+}

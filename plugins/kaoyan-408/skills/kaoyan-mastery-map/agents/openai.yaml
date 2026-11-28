@@ -1,0 +1,4 @@
+interface:
+  display_name: "考点覆盖与掌握证据"
+  short_description: "对比有版本的主题树和学习记录，列出覆盖状态、独立证据与补学顺序"
+  default_prompt: "使用 $kaoyan-mastery-map 根据我给出的考点范围和三条复习记录，列出各主题证据及下一步。"

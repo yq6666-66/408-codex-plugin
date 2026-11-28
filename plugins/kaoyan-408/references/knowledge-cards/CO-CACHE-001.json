@@ -29,7 +29,7 @@
   ],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；外部来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "Cornell Caches（https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html；定位：Larger Blocks；核验日期：2026-10-31）：支持缓存地址的标记、索引及块内偏移结构；限制：具体写缓冲完成时刻依实现。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Cornell Caches（https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html；定位：Larger Blocks；核验日期：2026-10-31）：支持缓存地址的标记、索引及块内偏移结构；限制：具体写缓冲完成时刻依实现。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Cornell CS 3410（https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/caches.html；定位：Direct-Mapped Cache；核验日期：2026-11-28）。支持范围：直接映射每组一行；块偏移、组定位和标记用途不同。 边界：该算式假定位数按二的幂划分、单字节寻址；不将直接映射位数推广到任意相联度。"
   }
 }

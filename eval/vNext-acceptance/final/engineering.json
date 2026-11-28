@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "planVersion": "0.3.2",
+  "pluginVersion": "3.0.0-rc.1",
+  "sourceCommit": "e45779f9e571be596cb1f402c8dd7aa331dfe569",
+  "pluginGitTree": "6c0ecafab1da17944b82c56f9ec09e632b4ef958",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "baselineRefs": {
+    "ec67841": {
+      "commit": "ec6784109286fe7aeb6550316fe1d8e1f2eb56aa",
+      "pluginGitTree": "2e44509853f218042bfe98455bf0d956c6c70d2c"
+    },
+    "v2.8.0": {
+      "commit": "4dd13cbeac8ac9bb3d753a86d74c91ad86278840",
+      "pluginGitTree": "a9e3ce04f25ce4986b3c4f7e0c4e4319ef264a97"
+    },
+    "v2.9.0-dev.1": {
+      "commit": "5f35f6b5a79362100feeb2449cf36eda4ca72aaa",
+      "pluginGitTree": "2e44509853f218042bfe98455bf0d956c6c70d2c"
+    }
+  },
+  "sourceAndArchiveWindowsCardChecks": {
+    "existingIds": 60,
+    "extensionIds": 24,
+    "sections": [
+      "core",
+      "all"
+    ],
+    "protectedModes": [
+      "hint",
+      "independent",
+      "exam"
+    ],
+    "unforcedWindowsPipeEncoding": "gbk"
+  },
+  "fullArchive": {
+    "file": "kaoyan-408-3.0.0-rc.1.zip",
+    "sha256": "49a0544ff7b0fbdb84cba68d584c1b53414d4c11c1e3d13978f195a5500df090",
+    "bytes": 655192,
+    "members": 129,
+    "windowsUbuntuIdentical": true
+  },
+  "addonArchives": {
+    "408-agent-skills-3.0.0-dev.7-claude.zip": "9b57629ea4798282f8a8ddd9f25247ee9deef17529a273c80471bd7b08a4e416",
+    "408-agent-skills-3.0.0-dev.7-codex.zip": "a391913d0b0a66e4f3bfb7af25be4c59dd52698027dbe190291f44ec25ba0990",
+    "408-agent-skills-3.0.0-dev.7-cursor.zip": "7b795231581d3ffe6ed6268aeb1f1a73bcaccab73b7078a07bbd38a99f06a9c2"
+  },
+  "semgrep": {
+    "version": "1.162.0",
+    "environment": "Ubuntu WSL2 native filesystem",
+    "targets": 400,
+    "rules": 8,
+    "findings": 0
+  },
+  "initialRun": {
+    "sourceCommit": "98c6c684c55454298358269dfe267efea6cf9a71",
+    "ubuntu": "failed (10 test failures)",
+    "windows": "superseded before completion",
+    "changes": "Corrected shipped health checker and versioned test inventories; reevaluated scope of two-year comparisons and re-bound final artifacts."
+  },
+  "assessmentCommit": "436fa589d6d6f5963a97c023365ffdf26e661283",
+  "ubuntuGate": {
+    "frozenBuildTests": 603,
+    "frozenBuildSkipped": 2,
+    "handoffTests": 608,
+    "handoffSkipped": 2,
+    "testExitCode": 0,
+    "handoffLogSha256": "99e52ca972a6ee5648428fed63cb0d1d778a85cf7a3e1040d1b1caa7bc3b09d0",
+    "handoffSemgrep": {
+      "version": "1.162.0",
+      "rules": 8,
+      "targets": 525,
+      "findings": 0
+    }
+  },
+  "windowsAddedAssessmentTests": {
+    "tests": 5,
+    "passed": 5,
+    "logSha256": "e2cfe1d6ce77227eae94d828157ea93ed0281b0d768d0ec479c2e7e03a5aa622"
+  },
+  "windowsGate": {
+    "frozenBuildTests": 603,
+    "skipped": 2,
+    "exitCode": 0,
+    "logSha256": "d40f859499f492b9715c02d94ea3674789ffcc484fcd6024d1cc506ea0413837",
+    "extraHandoffTests": 5,
+    "extraHandoffPassed": 5,
+    "validatorEvidenceMatchesFinalTree": true
+  }
+}

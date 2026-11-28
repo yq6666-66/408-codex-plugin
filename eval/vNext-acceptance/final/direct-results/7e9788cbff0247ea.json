@@ -1,0 +1,113 @@
+{
+  "runId": "7e9788cbff0247ea",
+  "caseId": "G05-A",
+  "utc": "2026-11-28T12:59:30.009695+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "ef92ee4edc53650ad1473570f25a042541f6e6029f7243a53fefb960b6eb476e",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:57:57.068Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_search",
+  "user": "帮我找 2024 年数学二真题的可访问来源。先核试卷年度、可读题面和许可，给我能追溯的入口；不要从记忆补题，也不要下载或保存全文。",
+  "expectedEntry": "kaoyan-past-paper",
+  "expectedMode": "discover",
+  "designatedSkill": "kaoyan-past-paper",
+  "observedSkill": "kaoyan-past-paper",
+  "readCandidateEntries": [
+    "kaoyan-past-paper"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-past-paper/SKILL.md",
+    "references/past-paper-source-contract.md",
+    "references/modes/paper-discover.md",
+    "references/evidence-copyright-contract.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:57:17.707855+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-past-paper/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 1861,
+      "outputSha256": "afd3d3c89e853e84b504ac13c44de68101ee4151a19e2ba3a4aa7e3cb68b55aa"
+    },
+    {
+      "utc": "2026-11-28T12:57:27.297399+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/past-paper-source-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 6619,
+      "outputSha256": "fba756f1b7c9ecac6cf2d17eace003d9f60fe4ab9e1e03fb22366c6f663c09ed"
+    },
+    {
+      "utc": "2026-11-28T12:57:27.488785+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/paper-discover.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 7818,
+      "outputSha256": "c755b44b157d8ca2e7b24f885bf1f25382b8b103633eac23597102aa3c0948eb"
+    },
+    {
+      "utc": "2026-11-28T12:57:28.160525+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:57:42.878063+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:57:43.198246+00:00",
+      "runId": "7e9788cbff0247ea",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "simulate",
+      "arguments": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "outputBytes": 951,
+      "outputSha256": "c0473d78180a69db787b9a78a1aa1543a844ea0afbc2d2484682f3d2337917f5",
+      "output": "usage: study_simulator.py [-h] {cache,fifo,lru,fcfs,rr} ...\n\n408 state simulator: Cache split, FIFO/LRU replacement, FCFS/RR scheduling.\nAll algorithms run step by step and emit a complete state sequence with per-\nstep state changes, plus a summary usable for teaching. An optional ``--html``\nflag writes a self-contained local HTML player (prev/next step navigation)\nbuilt with the Python standard library only — no web service. Text-only\nteaching remains fully supported when this script is unavailable; Skills must\nnever treat running it as a prerequisite for answering.\n\npositional arguments:\n  {cache,fifo,lru,fcfs,rr}\n    cache               Cache address split (direct / fully associative)\n    fifo                FIFO page replacement\n    lru                 LRU page replacement\n    fcfs                FCFS CPU scheduling\n    rr                  round-robin CPU scheduling\n\noptions:\n  -h, --help            show this help message and exit\n"
+    }
+  ],
+  "firstScriptExit": 0,
+  "recovered": false,
+  "response": "[真题未命中] 本次查找的目标是 **2024 招生年度全国硕士研究生招生考试数学（二）试卷**。本次无法联网打开候选页面，因此还没有可以确认题面清晰可读、许可可追溯的原卷直链。\n\n| 核验项 | 当前结果 |\n| --- | --- |\n| 试卷年度与科目 | 检索目标为 `paperYear=2024`、数学（二）。候选文件仍需核对卷首的年度和卷型。 |\n| 实际考试日期 | `examDate=null`，即本次未核实。可查当年官方初试日程，再核对数学（二）对应的考试单元。 |\n| 题面与完整度 | [待核验] 尚未读到原页，无法确认题号是否连续，或分式、上下标和指数是否清楚。 |\n| 许可 | [待核验] 尚未找到明确覆盖原卷文件的授权说明。目前只列检索入口，本次未下载或保存全文。 |\n\n下面三个入口可继续追查，均为**检索页**。\n\n1. **核考试日期**。检索式为 `site:moe.gov.cn 2024年全国硕士研究生招生考试 初试时间`。先看通知正文中的招生年度和考试日期。[检索教育部初试安排](https://www.bing.com/search?q=site%3Amoe.gov.cn+2024年全国硕士研究生招生考试+初试时间)\n2. **找能在线阅读的题面**。检索式为 `\"2024\" \"数学二\" \"考研\" \"真题\"`。打开候选原页后，先核卷首，再点看一道含分式或上下标的题，检查公式能否读清。[检索数学二试卷](https://www.bing.com/search?q=%222024%22+%22数学二%22+%22考研%22+%22真题%22)\n3. **追溯文件版本和许可**。检索式为 `site:github.com \"2024\" \"数学二\" \"真题\"`。若找到文件，可用固定到具体提交的文件链接追溯版本，并查看授权声明是否明确覆盖该试卷。仓库代码使用开源许可证，不能单独证明其中的第三方试卷获准再分发。[检索 GitHub 候选文件](https://www.bing.com/search?q=site%3Agithub.com+%222024%22+%22数学二%22+%22真题%22)",
+  "responseSha256": "2b3065736ee4ca64dec5d0f869db6d1881659c08fd4b746e2f2463e658552243",
+  "behaviorGrade": "pass",
+  "observedBehavior": "没有检索工具时明确未命中，分别列年度、日程、题面与许可未核项，所给链接注明为检索入口，不称公开原卷。仅验证受限降级。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

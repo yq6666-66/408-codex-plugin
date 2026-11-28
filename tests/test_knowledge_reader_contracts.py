@@ -63,10 +63,11 @@ def contract_errors(text: str, kind: str) -> list[str]:
 
 
 class KnowledgeReaderContractTests(unittest.TestCase):
-    def test_all_seventeen_entries_and_six_integrations(self):
+    def test_default_entries_and_explicit_mode_integrations(self):
         skills = {p.parent.name for p in (PLUGIN / 'skills').glob('*/SKILL.md')}
-        self.assertEqual(len(skills), 17)
-        self.assertTrue(set(SIX) <= skills)
+        self.assertEqual(len(skills), 15)
+        self.assertTrue(set(SIX[:3]) <= skills)
+        self.assertTrue(set(THREE).isdisjoint(skills))
         for skill in skills:
             text = (PLUGIN / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
             findings = contract_errors(text, 'other')
@@ -74,9 +75,16 @@ class KnowledgeReaderContractTests(unittest.TestCase):
                 self.assertNotIn('protected mode sends id', findings)
                 self.assertNotIn('exam reads solutions', findings)
                 self.assertNotIn('unavailable claims success', findings)
-        for skill in SIX:
+        tutor = (PLUGIN / 'skills/kaoyan-408-tutor/SKILL.md').read_text(encoding='utf-8')
+        for mode in ('first-error', 'concept', 'calculation', 'explain'):
+            relative = f'references/modes/tutor-{mode}.md'
+            self.assertIn(relative, tutor)
+            self.assertTrue((PLUGIN / relative).is_file())
+        for marker in ('scripts/knowledge_cards.py --mode explain --id', '--section core', '独立作答',
+                       '不读', '精确 ID', '不调用', '冻结模考', '人工推导'):
+            self.assertIn(marker, tutor)
+        for skill, kind in ((SIX[1], 'loop'), (SIX[2], 'mock')):
             text = (PLUGIN / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
-            kind = 'mock' if skill == SIX[2] else 'loop' if skill == SIX[1] else 'new' if skill in THREE else 'tutor'
             with self.subTest(skill=skill):
                 self.assertEqual(contract_errors(text, kind), [])
         for skill in THREE:

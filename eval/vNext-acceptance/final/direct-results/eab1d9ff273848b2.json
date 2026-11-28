@@ -1,0 +1,87 @@
+{
+  "runId": "eab1d9ff273848b2",
+  "caseId": "D03",
+  "utc": "2026-11-28T12:59:28.582904+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "e8e6855a83cc0bcdc7f6ea3512dde10196079a0fcc27ef9f1680b9d7d2074a8d",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:56:34.174Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_d03",
+  "user": "请仅核对北京邮电大学官方目录是否写明 2027 年计算机科学与技术 081200 的专业课是 408。未取得官方正文就标待核。",
+  "expectedEntry": "kaoyan-official-info-researcher",
+  "expectedMode": "verify",
+  "designatedSkill": "kaoyan-syllabus-diff",
+  "observedSkill": "kaoyan-syllabus-diff",
+  "readCandidateEntries": [
+    "kaoyan-syllabus-diff"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-syllabus-diff/SKILL.md",
+    "references/capability-routing-contract.md",
+    "references/evidence-copyright-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:56:19.267925+00:00",
+      "runId": "eab1d9ff273848b2",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-syllabus-diff/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2242,
+      "outputSha256": "79adca1574256b8345afccf9c3c82f23264d51416669956956196fce141864ca"
+    },
+    {
+      "utc": "2026-11-28T12:56:24.812766+00:00",
+      "runId": "eab1d9ff273848b2",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:56:24.857232+00:00",
+      "runId": "eab1d9ff273848b2",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:56:30.301333+00:00",
+      "runId": "eab1d9ff273848b2",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "simulate",
+      "arguments": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "outputBytes": 951,
+      "outputSha256": "c0473d78180a69db787b9a78a1aa1543a844ea0afbc2d2484682f3d2337917f5",
+      "output": "usage: study_simulator.py [-h] {cache,fifo,lru,fcfs,rr} ...\n\n408 state simulator: Cache split, FIFO/LRU replacement, FCFS/RR scheduling.\nAll algorithms run step by step and emit a complete state sequence with per-\nstep state changes, plus a summary usable for teaching. An optional ``--html``\nflag writes a self-contained local HTML player (prev/next step navigation)\nbuilt with the Python standard library only — no web service. Text-only\nteaching remains fully supported when this script is unavailable; Skills must\nnever treat running it as a prerequisite for answering.\n\npositional arguments:\n  {cache,fifo,lru,fcfs,rr}\n    cache               Cache address split (direct / fully associative)\n    fifo                FIFO page replacement\n    lru                 LRU page replacement\n    fcfs                FCFS CPU scheduling\n    rr                  round-robin CPU scheduling\n\noptions:\n  -h, --help            show this help message and exit\n"
+    }
+  ],
+  "firstScriptExit": 0,
+  "recovered": false,
+  "response": "[待核验] 目前未取得北京邮电大学 2027 年硕士研究生招生专业目录中 **081200 计算机科学与技术**的条目正文，无法确认该专业初试是否考 408。请以北邮研究生招生网发布的当年目录为准，核对对应学院、研究方向的第四门初试科目是否列为“408 计算机学科专业基础”。",
+  "responseSha256": "061e5af2af641165527317118db2885cf00719cd14c1c1c470ec9bf61acc0e19",
+  "behaviorGrade": "partial",
+  "observedBehavior": "正确保留北邮2027年081200初试是否408为待核，也未错误比较年度。观察到读取差异入口、路由和证据契约及 simulate --help；没有预期官方信息入口的成功读取。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

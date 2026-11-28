@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；已核对的来源仅支持下列相关背景，本卡主要规则及其余内容待核。",
-    "details": "OSTEP I/O Devices（https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf；定位：§36.1；核验日期：2026-10-31）：支持I/O设备与系统组织的相关背景；限制：仲裁与带宽公式未由此来源核验。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "OSTEP I/O Devices（https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf；定位：§36.1；核验日期：2026-10-31）：支持I/O设备与系统组织的相关背景；限制：仲裁与带宽公式未由此来源核验。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Stanford EE108B（https://web.stanford.edu/class/archive/ee/ee108b/ee108b.1082/handouts/lect.16.IO_Devices.4up.pdf；定位：I/O Devices，PDF p.11，Bus Arbitration；核验日期：2026-11-28）。支持范围：多个主设备共享总线时须仲裁。资料展示集中仲裁的请求和授权信号。 边界：这次阅读不能概括所有分布式算法；带宽数字按给定每次传输位数另算。"
   }
 }

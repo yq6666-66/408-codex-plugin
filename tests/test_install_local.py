@@ -28,6 +28,7 @@ from install_local import (  # noqa: E402
     verify_release_bundle,
 )
 from release_payload import ALLOWED_RELEASE_FILES  # noqa: E402
+from build_release import build_archive  # noqa: E402
 
 
 def completed(command: list[str], code: int = 0, stdout: str = "", stderr: str = "") -> subprocess.CompletedProcess[str]:
@@ -310,15 +311,11 @@ class ConsumerVerificationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
         self.fixture_repo = copy_as_committed_repo(self.root / "repo")
-        sys.path.insert(0, str(self.fixture_repo / "scripts"))
 
     def tearDown(self) -> None:
-        sys.path.remove(str(self.fixture_repo / "scripts"))
         self.temporary.cleanup()
 
     def build_archive(self, name: str) -> tuple[Path, str, str]:
-        from build_release import build_archive
-
         artifact = build_archive(self.fixture_repo, self.root / name)
         return artifact.archive, artifact.digest, artifact.version
 
@@ -359,6 +356,55 @@ class ConsumerVerificationTests(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_release_knowledge_cards_use_utf8_without_environment_overrides(self) -> None:
+        archive, _, _ = self.build_archive("knowledge-runtime.zip")
+        import zipfile
+
+        extracted = self.root / "knowledge-runtime"
+        with zipfile.ZipFile(archive) as bundle:
+            bundle.extractall(extracted)
+        env = os.environ.copy()
+        env.pop("PYTHONUTF8", None)
+        env.pop("PYTHONIOENCODING", None)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        references = extracted / "references"
+        entries = json.loads((references / "study-materials/entries.json").read_text(encoding="utf-8"))["entries"]
+        extensions = {entry["topicId"]: entry for entry in entries}
+        point_ids = sorted(path.stem for path in (references / "knowledge-cards").glob("*.json"))
+        cases = [(mode, None, "all") for mode in ("hint", "independent", "exam")]
+        cases.extend(("explain", point_id, section) for point_id in point_ids + list(extensions)
+                     for section in ("core", "all"))
+        for mode, point_id, section in cases:
+            with self.subTest(mode=mode, point_id=point_id, section=section):
+                command = [sys.executable, "-B", str(extracted / "scripts/knowledge_cards.py"),
+                           "--mode", mode, "--section", section]
+                if point_id is not None:
+                    command.extend(("--id", point_id))
+                result = subprocess.run(
+                    command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    env=env, check=False, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, repr(result.stderr))
+                self.assertEqual(result.stderr, b"")
+                data = json.loads(result.stdout.decode("utf-8", errors="strict"))
+                if point_id is None:
+                    self.assertEqual(data, {
+                        "mode": mode, "status": "details-deferred", "message": "详细依据留到讲评。",
+                    })
+                elif point_id in extensions:
+                    self.assertEqual(data["topicId"], point_id)
+                    self.assertEqual(data["rule"], extensions[point_id]["rule"])
+                    self.assertNotIn("answer", data)
+                else:
+                    original = json.loads((extracted / "references/knowledge-cards" / (point_id + ".json")).read_text(encoding="utf-8"))
+                    self.assertEqual(data["id"], point_id)
+                    self.assertEqual(data["concept"], original["concept"])
+                    if section == "core":
+                        self.assertNotIn("workedExample", data)
+                        self.assertNotIn("selfCheck", data)
+                    else:
+                        self.assertEqual(data["workedExample"], original["workedExample"])
 
     def test_verification_is_independent_of_publication_age(self) -> None:
         """31 days and one year after publication a hash-correct pinned version still verifies."""

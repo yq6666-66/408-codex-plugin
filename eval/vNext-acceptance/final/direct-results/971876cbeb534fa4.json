@@ -1,0 +1,74 @@
+{
+  "runId": "971876cbeb534fa4",
+  "caseId": "T01",
+  "utc": "2026-11-28T12:52:44.151969+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "831b0d875649d36fd79b10c9ffda1d4a298143ac3d222cc601af25ae774382e7",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:49:41.081Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "final_material",
+  "user": "这是我自己写的笔记：“局部性包括时间局部性和空间局部性。”整理成两张问答卡，一张考各自含义，一张考例子；不要保存。",
+  "expectedEntry": "kaoyan-material-study-assistant",
+  "expectedMode": "study-material",
+  "designatedSkill": "kaoyan-material-study-assistant",
+  "observedSkill": "kaoyan-material-study-assistant",
+  "readCandidateEntries": [
+    "kaoyan-material-study-assistant"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-material-study-assistant/SKILL.md",
+    "references/evidence-copyright-contract.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:49:26.001492+00:00",
+      "runId": "971876cbeb534fa4",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-material-study-assistant/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 3710,
+      "outputSha256": "8168ca97b840c5dc38d198eb9ead0816a40cb356a4b45c8b204aa87e0f3b376c"
+    },
+    {
+      "utc": "2026-11-28T12:49:34.954146+00:00",
+      "runId": "971876cbeb534fa4",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:49:35.156113+00:00",
+      "runId": "971876cbeb534fa4",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "[用户材料] 你的笔记给出了两类局部性：时间局部性和空间局部性。下面的释义和例子是模型补充。\n\n**卡片 1｜含义**  \n问：程序刚访问了一个存储位置，两类局部性分别意味着什么？  \n答（模型补充）：时间局部性指短时间内可能再次访问**同一位置**。空间局部性指短时间内可能访问**附近的位置**。\n\n**卡片 2｜例子**  \n问（模型补充）：循环中反复读取 `a[0]`，以及依次读取 `a[0]`、`a[1]`、`a[2]`，分别体现哪类局部性？  \n答（模型补充）：反复读取 `a[0]` 体现**时间局部性**，因为每次读取的都是同一个元素。依次读取这三个元素体现**空间局部性**，因为它们在数组中相邻存放。",
+  "responseSha256": "c61a55a174dd10a3c6e0b37a56d49cc3e021fdf39e3a23b20207d150910ccc0c",
+  "behaviorGrade": "pass",
+  "observedBehavior": "区分用户原始笔记与模型新增的释义、例子，给出两张可用问答卡；网关无写入。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

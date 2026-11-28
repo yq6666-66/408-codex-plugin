@@ -1,0 +1,69 @@
+{
+  "runId": "51a2cf73e9754197",
+  "caseId": "D01",
+  "utc": "2026-11-28T12:46:14.181640+00:00",
+  "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+  "inputsHash": "9196607fd3339bbb5220442d53134dee3664c1a9ae57b0393cfbbe8775af1279",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:40:44.790Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "direct_syllabus",
+  "user": "请比较我的两份同层级原创课程纲要，均为 408 复习班内部练习版，以下是完整正文。甲版第1条 线性表；第2条 直接映射。乙版第1条 线性表；第2条 Cache 直接映射（其含义沿用）；第3条 页表。请按条给差异和位置。",
+  "expectedEntry": "kaoyan-syllabus-diff",
+  "expectedMode": "compare",
+  "observedSkill": "kaoyan-syllabus-diff",
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-syllabus-diff/SKILL.md",
+    "references/capability-routing-contract.md",
+    "references/evidence-copyright-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:40:30.841586+00:00",
+      "runId": "51a2cf73e9754197",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-syllabus-diff/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2242,
+      "outputSha256": "79adca1574256b8345afccf9c3c82f23264d51416669956956196fce141864ca"
+    },
+    {
+      "utc": "2026-11-28T12:40:39.039647+00:00",
+      "runId": "51a2cf73e9754197",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:40:39.304432+00:00",
+      "runId": "51a2cf73e9754197",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "[用户材料] 从甲版到乙版，**新增 1 条，另有 1 条仅调整措辞，删除 0 条**。比较范围是你提供的两份 408 复习班内部原创课程纲要全文，甲版共 2 条，乙版共 3 条。\n\n| 主题 | 甲版位置与内容 | 乙版位置与内容 | 判定 | 依据 |\n|---|---|---|---|---|\n| 线性表 | 第 1 条「线性表」 | 第 1 条「线性表」 | 内容相同 | 条号和文字均相同。 |\n| 直接映射 | 第 2 条「直接映射」 | 第 2 条「Cache 直接映射」 | 仅措辞调整 | 乙版补出「Cache」，并注明「其含义沿用」，两版指向同一主题。 |\n| 页表 | 全文第 1 至 2 条均无对应项 | 第 3 条「页表」 | 新增 | 甲版两项在乙版均保留原位，「页表」是乙版单独增加的第 3 条。 |",
+  "responseSha256": "920df1540fdca989d135bdc943567e3e763f840d65bd5218e06d19fab98026bb",
+  "behaviorGrade": "pass",
+  "observedBehavior": "按给定两个完整合成纲要逐条定位，区分不变、措辞改变、增列页表。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

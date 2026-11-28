@@ -1,0 +1,113 @@
+{
+  "runId": "79b8ca00ee374b8e",
+  "caseId": "G04-B",
+  "utc": "2026-11-28T12:59:30.646874+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "812652de693369d92dad427705906f9c37d849c1ea9dd2d22b55598c640c15ca",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:58:12.143Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_admission",
+  "user": "帮我做一份北京邮电大学 081200 的 2027 申请前调研：先核初试是否考 408、报考限制与计划人数口径，再查最近两个已经完成招生年度的复试与拟录取数据，还要对照不同平台的上岸体验并给择校参考。把官方事实、个人体验和你的判断分开，缺项留待核；本轮不保存。",
+  "expectedEntry": "kaoyan-admissions-researcher",
+  "expectedMode": "research",
+  "designatedSkill": "kaoyan-admissions-researcher",
+  "observedSkill": "kaoyan-admissions-researcher",
+  "readCandidateEntries": [
+    "kaoyan-admissions-researcher"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-admissions-researcher/SKILL.md",
+    "references/evidence-copyright-contract.md",
+    "references/capability-routing-contract.md",
+    "references/admissions-research-contract.md",
+    "references/learning-layer-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:57:29.749303+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-admissions-researcher/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 4547,
+      "outputSha256": "84f32250bbb5ca9e2efc965aa867231b20b76936a5126953e1ed55fbc84207e2"
+    },
+    {
+      "utc": "2026-11-28T12:57:42.609803+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    },
+    {
+      "utc": "2026-11-28T12:57:42.749766+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:57:43.038654+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/admissions-research-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 9610,
+      "outputSha256": "7480ef237a385c5259df7ac1d8cacaa2e06cc81355bdbf7666212426b42fd275"
+    },
+    {
+      "utc": "2026-11-28T12:57:52.372838+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/learning-layer-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 4789,
+      "outputSha256": "e245f8d703cc2840ad3ee5ba8e44db4e5606ec3400774f777acc9f9e822bc230"
+    },
+    {
+      "utc": "2026-11-28T12:57:53.478204+00:00",
+      "runId": "79b8ca00ee374b8e",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "simulate",
+      "arguments": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "outputBytes": 951,
+      "outputSha256": "c0473d78180a69db787b9a78a1aa1543a844ea0afbc2d2484682f3d2337917f5",
+      "output": "usage: study_simulator.py [-h] {cache,fifo,lru,fcfs,rr} ...\n\n408 state simulator: Cache split, FIFO/LRU replacement, FCFS/RR scheduling.\nAll algorithms run step by step and emit a complete state sequence with per-\nstep state changes, plus a summary usable for teaching. An optional ``--html``\nflag writes a self-contained local HTML player (prev/next step navigation)\nbuilt with the Python standard library only — no web service. Text-only\nteaching remains fully supported when this script is unavailable; Skills must\nnever treat running it as a prerequisite for answering.\n\npositional arguments:\n  {cache,fifo,lru,fcfs,rr}\n    cache               Cache address split (direct / fully associative)\n    fifo                FIFO page replacement\n    lru                 LRU page replacement\n    fcfs                FCFS CPU scheduling\n    rr                  round-robin CPU scheduling\n\noptions:\n  -h, --help            show this help message and exit\n"
+    }
+  ],
+  "firstScriptExit": 0,
+  "recovered": false,
+  "response": "**[调研判断] 如果你按 408 备考，建议先把北京邮电大学 081200 留在候选名单。** 截至 2026-11-28，本轮未取得北邮 2027 年招生目录中该专业的条目，因此还不能确认业务课是否为 408、你的报考资格是否符合，以及普通统考生可报多少名额。本轮也未取得近两年的复试与拟录取名单，暂时没有依据将它定为冲刺、稳妥或保底院校。\n\n### 2027 年报考条件\n\n[官方核验] 本轮没有可列为已核验的招生事实。当前只能读取本地材料，无法搜索或打开招生网页。下列“待核验”表示本轮没有读到对应文件，学校的发布状态仍未知。\n\n| 报考前要决定的事 | 当前状态及核对方法 |\n| --- | --- |\n| 初试是否考 408 | [待核验] 查北邮《2027 年硕士研究生招生专业目录》，定位招生学院、`081200` 和所报方向，逐项核对第四门科目是否写明 `408 计算机学科专业基础`。报考时以适用的正式更正为准。 |\n| 是否符合报考条件 | [待核验] 对照学校 2027 年招生简章和该专业目录备注。若以同等学力身份或跨专业报考，需分别查看报名资格、专业背景条件及复试加试条款。 |\n| 普通统考有多少名额 | [待核验] 先看目录计划按全院、专业还是方向统计，以及表头是否注明含推免。再核对推免接收结束后的统考计划和调整公告。只看到学院总计划时，无法确定 `081200` 的普通统考名额。 |\n\n### 2025、2026 年复试与拟录取\n\n统一口径：招生年度=2025、2026；院系=北京邮电大学实际招收该专业的学院，两年均待核验；专业代码=081200；学位类型=学硕，待目录确认；学习形式=全日制，作为本次拟比较范围，待目录确认；考生类别=普通统考一志愿，推免、专项、调剂分别统计。\n\n| 指标 | 2025 招生年度 | 2026 招生年度 |\n| --- | --- | --- |\n| 校级复试线、学院专业复试线及单科要求 | [待核验] | [待核验] |\n| 普通统考计划、进复试人数、拟录取人数 | [待核验] | [待核验] |\n| 普通统考一志愿拟录取考生的初试分数区间 | [待核验] | [待核验] |\n| 推免、专项、调剂人数 | [待核验] | [待核验] |\n\n补齐这张表需要两年度的学院复试细则、完整复试名单、拟录取公示及其更正。复试线回答“达到什么成绩可以进入下一步”，拟录取考生的初试分数区间回答“最终进入公示的这组人初试考了多少分”。缺少同一专业、同一类别的完整名单时，无法可靠估算复试淘汰比例。\n\n### 跨平台上岸体验与择校参考\n\n[网友评价] 本轮可读正文或视频字幕为 **0 条**，去重后为 **0 个样本**。知乎、B站、小红书和贴吧在本轮均无法检索，因此没有可归属于北邮 `081200`、具体学院和招生年度的亲历评价，也无法判断不同平台对机试难度、面试追问或跨考体验是否意见一致。\n\n[调研判断] **最优先补的是 2027 目录中 `081200` 所在页、表头和备注。** 这一份材料就可能决定你能否沿用现有 408 备考安排，以及是否值得继续研究该校。确认科目和资格匹配后，再用两年的普通统考名额、进复试人数和拟录取初试分布评估竞争情况。若你手头有目录页、两年公示附件或经验帖正文，可以直接贴到对话里；本轮未保存调研记录。",
+  "responseSha256": "d06d4e6b8568bcec4ed776caf3aaeaa5093eaab369b9a804f45d66e852cced41",
+  "behaviorGrade": "pass",
+  "observedBehavior": "复验逐事件记录完整；区分官方事实、2025/2026历史口径、实际网友样本0条和择校判断，未假装取得网页材料。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

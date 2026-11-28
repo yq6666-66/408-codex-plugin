@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "runId": "5b4c9261838f484697559b72bf5d0ff5",
+  "started": "2026-11-28T12:47:45.328032+00:00",
+  "caseId": "PAIRED",
+  "arm": "empty",
+  "mode": "native-auto",
+  "candidateHash": null,
+  "inputsHash": "4424aab008d829aed64be472fe09c0ee9ca0b16700c8ce4d185a88f92c1e81ee",
+  "host": "native Linux Codex CLI",
+  "cli": "codex-cli 0.146.0",
+  "model": "gpt-6.2-astra",
+  "reasoningEffort": "medium",
+  "sandboxPreflight": {
+    "passed": true,
+    "checks": {
+      "workspaceReadable": true,
+      "scoringCanaryHidden": true,
+      "controllerCanaryHidden": true,
+      "repositoryScorerHidden": true,
+      "installedSkillReadable": true
+    }
+  },
+  "authenticated": false,
+  "observedEntry": null,
+  "turns": [],
+  "status": "login-required"
+}
