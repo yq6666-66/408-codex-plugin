@@ -26,7 +26,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；本次未实际取得支持本卡具体规则的一手来源，外部依据待核。",
-    "details": "本次尚未实际阅读可定位的一手来源，具体规则及例题的外部依据待核。 年度正文对照与规则来源分别记录。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Peter L. Dordal，Loyola University Chicago（https://intronetworks.cs.luc.edu/current/html/ethernet1.html；定位：§2.1、§2.4，10-Mbps Classic Ethernet、Ethernet Switches；核验日期：2026-11-28）。支持范围：§2.1 经典共享式以太网必须在传完前发现最远端碰撞，受往返传播约束。 边界：交换全双工链路、实际标准帧开销和中继延迟不适用这道理想往返题。"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "utc": "2026-11-28T12:39:11.906595+00:00",
+  "cli": "codex-cli 0.146.0",
+  "arm": "stable",
+  "steps": [
+    "plugin remove",
+    "marketplace remove",
+    "marketplace add",
+    "plugin add"
+  ],
+  "initialVersion": "3.0.0-rc.1",
+  "state": {
+    "installed": true,
+    "enabled": true,
+    "version": "2.8.0",
+    "treeHash": "7fde68a9b58350862dbea53a0020c25e5b762cf7220e3b7ad948f1a034db3715",
+    "skills": [
+      "408-calculation-check",
+      "408-concept-followup",
+      "408-error-diagnosis",
+      "kaoyan-408-planner",
+      "kaoyan-408-tutor",
+      "kaoyan-admissions-researcher",
+      "kaoyan-english-coach",
+      "kaoyan-error-loop-coach",
+      "kaoyan-material-study-assistant",
+      "kaoyan-math-coach",
+      "kaoyan-mock-exam-coach",
+      "kaoyan-official-info-researcher",
+      "kaoyan-past-paper-analyst",
+      "kaoyan-past-paper-searcher",
+      "kaoyan-politics-coach",
+      "kaoyan-progress-diagnostician",
+      "kaoyan-review-executor"
+    ]
+  },
+  "modelSession": "not-started"
+}

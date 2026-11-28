@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "runs": [
+    {
+      "runId": "e1ed2bdb81bd4150",
+      "caseId": "N17-04-B",
+      "skillId": "kaoyan-408-tutor",
+      "turn": 1,
+      "turnCount": 2,
+      "userInputSha256": "d1a3f57e32f2423f395146103638238f196b76e75ca418997047a6d609f74f07",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "74181ff5e9e6440b",
+      "caseId": "MULTI-STUDY",
+      "skillId": "kaoyan-study-cycle",
+      "turn": 1,
+      "turnCount": 3,
+      "userInputSha256": "f0baab85b7f104fb844bd76df32ec8a9aa2ff443361ae8fa5aa14cbf23a30ac7",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "fe3486961a8c4cfa",
+      "caseId": "MULTI-PAPER",
+      "skillId": "kaoyan-past-paper",
+      "turn": 1,
+      "turnCount": 2,
+      "userInputSha256": "08cae9b0eeafe7a7262508c9569632c7825b676a1ab15a2e9a6bf9c41d131ea5",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "mode": "direct-subagent"
+    }
+  ]
+}

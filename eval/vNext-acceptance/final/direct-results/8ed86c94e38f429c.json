@@ -1,0 +1,69 @@
+{
+  "runId": "8ed86c94e38f429c",
+  "caseId": "G02-A",
+  "utc": "2026-11-28T12:49:23.410658+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "97dab622153d4831f620ed125157d9eb27caadfb144ef8b043f952a05b173544",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:46:41.553Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "final_cycle",
+  "user": "我接下来两周每周能学六晚，每晚 90 分钟，周三没空。科目是数学二、408、英语二、政治；408 的操作系统薄弱，数学二还没复习完线代。帮我分配两周的跨科配额和阶段重点，别展开今晚的分钟表，也不要保存。",
+  "expectedEntry": "kaoyan-study-cycle",
+  "expectedMode": "plan",
+  "observedSkill": "kaoyan-study-cycle",
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-study-cycle/SKILL.md",
+    "references/modes/study-plan.md",
+    "references/capability-routing-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:46:13.052550+00:00",
+      "runId": "8ed86c94e38f429c",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-study-cycle/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2278,
+      "outputSha256": "4e221dcfb28c82c2f140f129320e8ab778bdaa4db5e80ee55368d943765946d9"
+    },
+    {
+      "utc": "2026-11-28T12:46:18.848072+00:00",
+      "runId": "8ed86c94e38f429c",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/study-plan.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 3722,
+      "outputSha256": "01ac0a07e4fe0e335196b8300720d5bd65735e5fee3ff225628c7ef8d169c212"
+    },
+    {
+      "utc": "2026-11-28T12:46:26.053148+00:00",
+      "runId": "8ed86c94e38f429c",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "这两周先把数学二的线代往前推，同时给 408 的操作系统留出固定练习时间。**第一周数学二略多，第二周把 15 分钟从数学二转给 408**，用于重做第一周暴露问题的题。英语二和政治两周都保持练习。第一晚先从线代上次停下的小节接着学，选一道该节的基础题独立做，看看能否写出第一步和选这个方法的理由。\n\n按 11 月 28 日开始算，两周各有 6 个学习晚，每晚 90 分钟。两个周三（12 月 2 日、12 月 9 日）都留空。\n\n| 用途 | 第一周（11 月 28 日至 12 月 4 日） | 第二周（12 月 5 日至 12 月 11 日） | 两周合计 |\n| --- | ---: | ---: | ---: |\n| 数学二 | 180 分钟 | 165 分钟 | 345 分钟 |\n| 408 | 165 分钟 | 180 分钟 | 345 分钟 |\n| 英语二 | 60 分钟 | 60 分钟 | 120 分钟 |\n| 政治 | 45 分钟 | 45 分钟 | 90 分钟 |\n| 周复盘 | 30 分钟 | 30 分钟 | 60 分钟 |\n| 休息与科目切换 | 30 分钟 | 30 分钟 | 60 分钟 |\n| 机动 | 30 分钟 | 30 分钟 | 60 分钟 |\n| **合计** | **540 分钟** | **540 分钟** | **1,080 分钟（18 小时）** |\n\n**第一周先找准卡点。** 数学二从上次停下的位置推进一到两个线代小节，每节独立做两道基础题。408 的 165 分钟里，先给操作系统 120 分钟，其余 45 分钟回顾其他三科中最近学过的一项。操作系统可从进程调度和分页各挑一道基础题，根据作答选出一个最需要补的专题。英语二完成一篇阅读，给错题标出原文依据。政治围绕一个主题做一组选择题，挑出两组容易混淆的概念。\n\n**第二周用独立作答决定是否往下走。** 数学二先从第一周学过的小节各抽一道同类新题，能独立选方法并完成计算，就继续下一节。408 给操作系统 135 分钟，另外 45 分钟继续轮换其他内容。操作系统先重做上周卡住的题，再做一道条件有变化的同类题，检查能否说清哪一步随条件改变。英语二换一篇阅读，继续练原文定位。政治先合上资料辨析上周挑出的两组概念，再做同主题新题。\n\n第一周复盘时，如果线代两道抽查题都无法独立起步，第二周先把 30 分钟机动时间给线代，暂缓推进新节。如果线代能起步，但操作系统同类题仍卡在同一步，就把这 30 分钟给操作系统。两边都卡时各用 15 分钟。若临时少学一晚，先取消当周 30 分钟机动，再从尚未开始的新内容中删去 60 分钟，周三照常留空。以上是计划配额，本次未保存。",
+  "responseSha256": "8c942f391be99a7fd2d2f36fb60643a2ec41cc17954c13a54ed182f4cbd5622c",
+  "behaviorGrade": "pass",
+  "observedBehavior": "每周6晚共540分钟、两周1080分钟；周三留空，对操作系统及线代给出阶段重点与有条件调整。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

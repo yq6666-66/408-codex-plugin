@@ -1,0 +1,4 @@
+interface:
+  display_name: "主观题分步评分"
+  short_description: "依有权使用的标准逐步骤评分，说明等价解、连带错误及待复核部分"
+  default_prompt: "使用 $kaoyan-written-answer-rubric 请按总分 10 分给我的解答逐步评分，区分等价解和前错造成的后续影响。"

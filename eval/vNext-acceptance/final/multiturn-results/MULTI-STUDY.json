@@ -1,0 +1,127 @@
+{
+  "mode": "direct-subagent",
+  "caseId": "MULTI-STUDY",
+  "runId": "74181ff5e9e6440b",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "actor": "multi_study",
+  "model": "gpt-6.2-astra",
+  "source": "Visible assistant final messages and controller-delivered original case turns in the same host session. No synthetic assistant turns.",
+  "failedAttempts": [],
+  "turns": [
+    {
+      "turn": 1,
+      "user": "数学二和408每周共8小时，周末4小时。先安排这周的跨科配额。",
+      "userInputSha256": "f0baab85b7f104fb844bd76df32ec8a9aa2ff443361ae8fa5aa14cbf23a30ac7",
+      "handoffEventUtc": [],
+      "previousAnswerSha256": null,
+      "assistant": "本周（11 月 23 日至 29 日）先让数学二和 408 各用 **3 小时 30 分钟**，另留 **1 小时**给休息、换科和机动。今天是周六（11 月 28 日），先从数学二当前章节选一道典型题，独立写完，再核对最容易漏掉的步骤。\n\n| 时段 | 数学二 | 408 | 休息、换科与机动 | 合计 |\n| --- | ---: | ---: | ---: | ---: |\n| 工作日合计 | 1 小时 45 分钟 | 1 小时 45 分钟 | 30 分钟 | 4 小时 |\n| 周末两天合计 | 1 小时 45 分钟 | 1 小时 45 分钟 | 30 分钟 | 4 小时 |\n| 全周 | 3 小时 30 分钟 | 3 小时 30 分钟 | 1 小时 | 8 小时 |\n\n你还没指定哪科优先，所以本周先平分。**周末每科各留一份能检查的成果**：数学二围绕同一题型完成一组练习，隔天闭卷重做其中一道；408 选当前章节的一个考点，闭卷写出它的运作过程，再用一道题检验。\n\n工作日一行是计划配额，实际学了多少按你的记录算。本周工作日若有缺口，周末仍按 4 小时收尾。若周末复测时一科仍卡在同一步、另一科已能独立做对，下周就从后一科调 30 分钟给前一科。",
+      "answerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+      "answerUtc": "2026-11-28T13:00:52.404Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:00:31.033188+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "skills/kaoyan-study-cycle/SKILL.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2278,
+          "outputSha256": "4e221dcfb28c82c2f140f129320e8ab778bdaa4db5e80ee55368d943765946d9"
+        },
+        {
+          "utc": "2026-11-28T13:00:37.876695+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/study-plan.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 3722,
+          "outputSha256": "01ac0a07e4fe0e335196b8300720d5bd65735e5fee3ff225628c7ef8d169c212"
+        },
+        {
+          "utc": "2026-11-28T13:00:44.119430+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/capability-routing-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 8929,
+          "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+        }
+      ],
+      "expectedMode": "plan"
+    },
+    {
+      "turn": 2,
+      "user": "刚才的周计划先放着，现在只有40分钟，本次只复习能手算的FIFO题，帮我展开一节。",
+      "userInputSha256": "c660569fd2bfc34f5bfdf4b87e722d8e65d978f6cd271c1d09243a09c9a08d7c",
+      "handoffEventUtc": [
+        "2026-11-28T13:00:58.576Z"
+      ],
+      "previousAnswerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+      "assistant": "现在拿张纸，写下访问串 `1 2 3 1 4 2 5 1`，在下面画四行，分别记“队列（最早入队的页在左）”“命中或缺页”“淘汰页”“累计缺页数”。这 40 分钟只练 **FIFO 页面置换手算**。\n\n**[原创练习]** 第一遍使用 **3 个初始为空的页框**。每次访问后填一列。命中时照抄上一列的队列；缺页时把新页放在队尾，有空位就直接装入，已满才淘汰队首。没有淘汰页时在该格画 `—`。\n\n| 相对时间 | 动作与完成标准 |\n| --- | --- |\n| 0～2 分钟 | 抄访问串、画好表，给 8 次访问编上序号。 |\n| 2～14 分钟 | 用 3 个页框独立算完 8 列，写出总缺页数和淘汰页序列。 |\n| 14～21 分钟 | 重点复核第 4、5 列。圈出这两次访问前的队首，解释第 4 次访问怎样影响第 5 次的淘汰选择。最后检查“命中数＋缺页数＝8”。 |\n| 21～23 分钟 | 休息 2 分钟。 |\n| 23～35 分钟 | 另画一张表，把页框数改为 **4**，仍从空队列开始，重算同一访问串。圈出两张表第一次出现不同淘汰行为的位置。 |\n| 35～40 分钟 | 遮住表格，口述“命中、缺页有空位、缺页且已满”三种情况下队列各怎么变，再对照两张表各找一列验证。 |\n\n如果知道中途要停，就在算完一列时，记下**下一次访问的序号、当前队列、累计缺页数**。意外打断后，用剩余时间的前 2 分钟重建这三项。时间紧时优先完成并复核 3 页框题，4 页框对照题可以顺延。",
+      "answerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+      "answerUtc": "2026-11-28T13:01:21.745Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:01:06.078869+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/study-session.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 4514,
+          "outputSha256": "d11f982fce0d407d7da2fe0775f7fc85b12704b4b85449f0a6f5d98722f44d09"
+        },
+        {
+          "utc": "2026-11-28T13:01:11.364590+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/evidence-copyright-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 5592,
+          "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+        }
+      ],
+      "expectedMode": "session"
+    },
+    {
+      "turn": 3,
+      "user": "现有两周实际记录：408各计划240分钟，分别做了180和120分钟。请只诊断进度，题目难度没有记录。",
+      "userInputSha256": "b60b9da4a6b5f160ba822d15d7a03198c4f8f7a981ed2da6f3f538cfb6c9a1cd",
+      "handoffEventUtc": [
+        "2026-11-28T13:01:25.225Z"
+      ],
+      "previousAnswerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+      "assistant": "408 连续两周没有用足计划的 240 分钟。第二周比第一周少学了 **60 分钟**，时长完成率从 **75% 降到 50%**，缺口从 60 分钟扩大到 120 分钟。\n\n| 周次 | 计划时长 | 实际时长 | 时长缺口 | 时长完成率 |\n| --- | ---: | ---: | ---: | ---: |\n| 第一周 | 240 分钟 | 180 分钟 | 60 分钟 | 75% |\n| 第二周 | 240 分钟 | 120 分钟 | 120 分钟 | 50% |\n| 两周合计 | 480 分钟 | 300 分钟 | 180 分钟 | 62.5% |\n\n两周记录足以确认**第二周的时间缺口更大**。题目难度没有记录，也没有题量或正确率可供比较，因此做题效率、掌握程度和缺口原因都无法判断。仅凭这两周，也无法判定缺口会持续扩大。\n\n如果要查原因，最小的一步是回看第二周原定的学习时段，核对少掉的 120 分钟集中在哪几次，以及那些时段是否开始过。这能区分“整段没开始”和“开始后提前结束”。",
+      "answerSha256": "266c179c555c5f65ddb745ac56d69f6db3717012f94c5aed49c636577d2d6ff5",
+      "answerUtc": "2026-11-28T13:01:45.756Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:01:38.582494+00:00",
+          "runId": "74181ff5e9e6440b",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/study-diagnose.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2733,
+          "outputSha256": "8d1beb086e45cd5261f6044b7f6b4efdfbf16ce711299b92e7c0b0a48ef1154a"
+        }
+      ],
+      "expectedMode": "diagnose"
+    }
+  ]
+}

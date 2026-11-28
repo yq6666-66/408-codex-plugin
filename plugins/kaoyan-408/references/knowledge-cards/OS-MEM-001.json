@@ -29,6 +29,6 @@
   "evidence": {
     "mappingStatus": "详见索引",
     "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "OSTEP: Beyond Physical Memory: Policies（https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf；定位：§22.3 Figure 22.2；核验日期：2026-10-31）：支持 FIFO 依据进入先后且命中不改变先后；限制：不覆盖固定页框槽位约定、特定初态及所有场景。 上述来源仅支持其明确列出的规则，卡片其余细节、例题和适用边界仍需分别核查。 年度正文对照与规则来源分别记录。"
+    "details": "OSTEP: Beyond Physical Memory: Policies（https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf；定位：§22.3 Figure 22.2；核验日期：2026-10-31）：支持 FIFO 依据进入先后且命中不改变先后；限制：不覆盖固定页框槽位约定、特定初态及所有场景。 上述来源仅支持其明确列出的规则，卡片其余细节、例题和适用边界仍需分别核查。 年度正文对照与规则来源分别记录。 Arpaci-Dusseau 夫妇，OSTEP（https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf；定位：Beyond Physical Memory: Policies，FIFO、LRU、Considering Dirty Pages、Thrashing；核验日期：2026-11-28）。支持范围：FIFO 按进入时间淘汰；对比 LRU 可见近期访问在两个策略中作用不同。 边界：未给非空初始页的先后时不假定 FIFO 队列；固定槽位不等同队列。"
   }
 }

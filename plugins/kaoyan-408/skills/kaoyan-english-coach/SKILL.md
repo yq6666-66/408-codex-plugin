@@ -7,6 +7,8 @@ description: 考研英语一/二的词句解释、语法、阅读翻译与写作
 
 ## 加载契约
 
+允许讲评时，可从[项目原创条目](../../references/study-materials/entries.json)匹配卷型、学年及主题，按已确认的 ID 运行插件根的 `scripts/knowledge_cards.py --mode explain --id EN-EXT-00N`（替换为所选条目的确切 ID）。来源位置见[来源册](../../references/study-materials/sources.json)。独立作答只用[原创练习题面](../../references/study-materials/questions.json)或当前材料，等学生提交再讲评。
+
 - 始终读取 [能力路由契约](../../references/capability-routing-contract.md)。
 - 讲题必须读取 [新手图文讲解契约](../../references/beginner-visual-answer-contract.md)。
 - 涉及真题、文本来源或原创内容时读取 [真题来源与入库契约](../../references/past-paper-source-contract.md) 与 [证据与版权契约](../../references/evidence-copyright-contract.md)。

@@ -28,6 +28,12 @@ def skill_text(name: str) -> str:
     return (REPO / "plugins/kaoyan-408/skills" / name / "SKILL.md").read_text(encoding="utf-8")
 
 
+def mode_text(skill: str, mode: str) -> str:
+    relative = f"references/modes/{mode}.md"
+    assert relative in skill_text(skill), f"{skill} must link to {relative}"
+    return (REPO / "plugins/kaoyan-408" / relative).read_text(encoding="utf-8")
+
+
 class RepositoryContractTests(unittest.TestCase):
     def test_repository_contract(self) -> None:
         results = validate_repo(REPO, scan_history=False)
@@ -95,19 +101,19 @@ class RepositoryContractTests(unittest.TestCase):
         mock = skill_text("kaoyan-mock-exam-coach")
         self.assertIn("交卷前", mock)
         self.assertIn("rubric", mock)
-        tutor = skill_text("kaoyan-408-tutor")
+        tutor = mode_text("kaoyan-408-tutor", "tutor-explain")
         self.assertIn("模型讲解", tutor)
         error_loop = skill_text("kaoyan-error-loop-coach")
         self.assertIn("hypothesis", error_loop)
-        planner = skill_text("kaoyan-408-planner")
+        planner = mode_text("kaoyan-study-cycle", "study-plan")
         self.assertIn("null", planner)
         politics = skill_text("kaoyan-politics-coach")
         self.assertIn("[待核验]", politics)
-        past_paper = skill_text("kaoyan-past-paper-analyst")
+        past_paper = mode_text("kaoyan-past-paper", "paper-analyze")
         self.assertIn("样本覆盖表", past_paper)
 
     def test_past_paper_search_blocks_unreadable_formula_transcription(self) -> None:
-        searcher = skill_text("kaoyan-past-paper-searcher")
+        searcher = mode_text("kaoyan-past-paper", "paper-discover")
         self.assertIn("逐项抄写", searcher)
         self.assertIn("外层倍数、括号内增量、分母和指数", searcher)
         self.assertIn("任何一项看不清或两个来源不一致", searcher)
@@ -129,7 +135,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("用户本轮实际提供且可读的题面", searcher)
 
     def test_past_paper_search_and_teaching_continue_in_one_turn(self) -> None:
-        searcher = skill_text("kaoyan-past-paper-searcher")
+        searcher = mode_text("kaoyan-past-paper", "paper-discover")
         routing = (REPO / "plugins/kaoyan-408/references/capability-routing-contract.md").read_text(
             encoding="utf-8"
         )
@@ -141,15 +147,9 @@ class RepositoryContractTests(unittest.TestCase):
             "用户当前已提供足够题面则按 `[用户材料]` 继续处理并保留出处待核",
         ):
             self.assertIn(text, searcher)
-        for text in (
-            "真题搜索与讲解的同轮串联",
-            "主 Agent 将已核验题面证据交给教练",
-            "不要求用户复制、粘贴或重发题目",
-            "用户已在当前会话提供题面且未要求核验来源时",
-            "若用户明确要求核验来源，先由搜索器核验",
-            "即使出处暂未核成，用户提供的题面足够求解时仍可按用户材料继续教学或复核",
-            "`真题搜索 → 学科辅导`",
-        ):
+        for text in ("真题搜索与讲解的同轮串联", "先实际打开题面", "再交数学教练讲题",
+                     "只有摘要不得当作原卷", "继续讲题并保留出处待核",
+                     "用户已提供题面且只问一道题时，由对应学科直接处理"):
             self.assertIn(text, routing)
         self.assertNotIn("`真题搜索 → 真题分析 → 学科辅导`", routing)
 
@@ -186,7 +186,8 @@ class RepositoryContractTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("三种教学模式", routing)
-        self.assertIn("SessionCheckpoint", routing)
+        self.assertIn("检查点", routing)
+        self.assertIn("SessionCheckpoint", mode_text("kaoyan-study-cycle", "study-session"))
 
     def test_teaching_mode_precedence_and_conditional_output(self) -> None:
         beginner = (REPO / "plugins/kaoyan-408/references/beginner-visual-answer-contract.md").read_text(
@@ -212,8 +213,9 @@ class RepositoryContractTests(unittest.TestCase):
         math = skill_text("kaoyan-math-coach")
         self.assertIn("对照本轮工具事件", math)
         self.assertIn("未调用只能标人工复核", math.split("---", 2)[1])
-        tutor = skill_text("kaoyan-408-tutor")
-        self.assertIn("当前回复只展开前四题", tutor.split("---", 2)[1])
+        tutor = mode_text("kaoyan-408-tutor", "tutor-explain")
+        self.assertIn("每批最多四题", skill_text("kaoyan-408-tutor"))
+        self.assertIn("四题", tutor)
         layer = (REPO / "plugins/kaoyan-408/references/learning-layer-contract.md").read_text(
             encoding="utf-8"
         )

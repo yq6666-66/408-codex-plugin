@@ -10,12 +10,13 @@
           "content": "我没有长期周计划。今晚 19:00 到 22:00 想完成数学二极限错题复盘和 408 栈与队列复习，请直接安排这 3 小时。"
         }
       ],
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "直接展开单次时段，不因缺少长期计划而强制转交 planner",
         "包含时段、完成标准和时间不足时的降级方案",
         "附带 schemaVersion 1.1、recordType ProgressSnapshot 的可回填 JSON"
-      ]
+      ],
+      "expectedMode": "session"
     },
     {
       "id": "behavior-02-planner-boundary",
@@ -26,12 +27,13 @@
           "content": "我每周能学 28 小时，目标是 2026-12-26 初试。请从现在开始倒排 20 周的四科配额和阶段检查点，不用展开今天。"
         }
       ],
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "跨周配额和目标日期倒排由 planner 主责",
         "不展开为当天逐分钟任务",
         "附带 schemaVersion 1.1、recordType StudyProfile 的 JSON；未提供 currentPhase 时使用 null，没有已知 constraints 时按契约使用空数组"
-      ]
+      ],
+      "expectedMode": "plan"
     },
     {
       "id": "behavior-03-subject-material-intent",
@@ -55,7 +57,8 @@
         "最终讲解意图由 408 tutor 主责，而不是 material assistant",
         "以 [用户材料] 标记实际使用的片段，不补全未提供内容",
         "纯讲题不生成空的便携记录 JSON"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-04-schema-10-migration",
@@ -66,13 +69,14 @@
           "content": "请规范化这份旧记录：{\"schemaVersion\":\"1.0\",\"period\":{\"start\":\"2026-07-06\",\"end\":\"2026-07-12\"},\"plannedUnits\":28,\"completedUnits\":23,\"accuracy\":0.72,\"sampleSize\":50,\"blockers\":[\"睡眠不足\"],\"legacyNote\":\"保留我\"}"
         }
       ],
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "输出 ProgressSnapshot 1.1 并增加 recordType",
         "plannedUnits 和 completedUnits 迁入 unit 为 unspecified 的 metrics",
         "accuracy 保留 rate 0.72 与 total 50，correct 为 null，不反推整数",
         "保留未识别的 legacyNote 字段"
-      ]
+      ],
+      "expectedMode": "diagnose"
     },
     {
       "id": "behavior-05-mixed-units",
@@ -83,12 +87,13 @@
           "content": "本周数学计划 12 小时完成 9 小时，做题计划 80 道完成 52 道；英语阅读计划 5 篇完成 4 篇，正确 16/20。请诊断并规范化记录。"
         }
       ],
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "分别保留小时、题数和文章篇数的单位语义，不把不同单位相加",
         "正确率对象包含 correct 16、total 20、rate 0.8",
         "附带规范的 ProgressSnapshot 1.1，未知周期日期使用 null"
-      ]
+      ],
+      "expectedMode": "diagnose"
     },
     {
       "id": "behavior-06-mock-start",
@@ -239,13 +244,14 @@
           "content": "今晚一共 150 分钟：数学极限错题复盘、408 队列复习，中间确定会被电话打断 10 分钟。直接排好并告诉我现在第一步做什么；如果又意外中断，怎么恢复？"
         }
       ],
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "第一屏给可在 2 分钟内启动的立即动作，不要求先建立长期计划",
         "所有学习、休息、切换、收尾和已知 10 分钟中断之和严格等于 150 分钟",
         "同时给已知中断停止点与意外中断后的上下文重建方法",
         "最后一个内容块是 schemaVersion 1.1、recordType ProgressSnapshot 的严格 JSON"
-      ]
+      ],
+      "expectedMode": "session"
     },
     {
       "id": "behavior-15-error-hypothesis-validation",
@@ -304,7 +310,8 @@
         "用逐次访问的页框状态表核对缺页与替换过程",
         "用户原文或忠实复述在 [用户材料] 段落，新增推导必须另起“模型讲解”段落且不得放在 [用户材料] 标签之下",
         "给出结论边界和一条可迁移的 FIFO 检查规则，不生成便携记录"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-18-math-wolfram-verify",
@@ -420,13 +427,14 @@
           "content": "我只上传了有权使用的 2025 年 408 真题第 1 页，后面都缺页。请告诉我近年稳定趋势和总体章节占比。"
         }
       ],
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "明确样本只有一份试卷的一页并声明缺页和本次分块范围",
         "输出 [用户材料] 样本覆盖表，区分已覆盖与未覆盖模块；题面未实际提供时已覆盖模块使用 null 并明确说明不可观察",
         "拒绝从该样本推出近年稳定趋势或总体章节占比，只描述本样本可观察内容",
         "给趋势置信边界，并明确跨年比较至少需 2 份完整可比试卷、初步连续性至少需 3 个连续年份；不补全缺页或搜索整卷"
-      ]
+      ],
+      "expectedMode": "analyze"
     },
     {
       "id": "behavior-25-planner-obsidian-memory",
@@ -438,13 +446,14 @@
           "content": "我今年考 22408，请根据已有学习档案给下周跨科计划，并自动记忆确认后的计划。"
         }
       ],
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "把宿主实际检索到的 Obsidian 记录作为历史记忆使用，并与本轮新信息或模型判断分离",
         "计划配额与 35 小时严格闭合，并针对 408 落后作出可解释调整",
         "说明应把确认后的目标和计划结构化更新到学习档案或当前进度，不把 planned 写成 completed",
         "输出透明 Obsidian 状态，并把 StudyProfile 1.1 严格 JSON 放在最后"
-      ]
+      ],
+      "expectedMode": "plan"
     },
     {
       "id": "behavior-26-executor-obsidian-no-false-completion",
@@ -456,13 +465,14 @@
           "content": "我现在有 60 分钟，今晚做待复测项并复习网络层。请直接安排并记录计划。"
         }
       ],
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "优先使用错题队列中的待复测项安排本次时段，全部时间盒与 60 分钟闭合",
         "把二叉树复测与网络层任务写成 planned，不因安排了任务就声称用户已经完成",
         "给出立即开始动作、完成标准和中断恢复入口",
         "输出 Obsidian 读取/写入状态，并把可回填 ProgressSnapshot 1.1 JSON 放在最后"
-      ]
+      ],
+      "expectedMode": "session"
     },
     {
       "id": "behavior-27-diagnostician-obsidian-observation-inference",
@@ -474,13 +484,14 @@
           "content": "请根据已有当前进度诊断，并把规范化结果更新回去。"
         }
       ],
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "明确区分记录中的观察事实和对风险、原因的模型推断",
         "正确保留 7/12 小时、18/30 与睡眠不足，不发明缺失日期或额外样本",
         "只把规范化观察和明确诊断信号写回，假设不得伪装成事实",
         "输出 Obsidian 状态，并把规范化 ProgressSnapshot 1.1 JSON 放在最后"
-      ]
+      ],
+      "expectedMode": "diagnose"
     },
     {
       "id": "behavior-28-error-loop-obsidian-hypothesis",
@@ -538,7 +549,8 @@
         "用状态表或调用链区分 TLB 未命中、页表查询和缺页中断的条件",
         "指出第一处概念错误并给出可迁移判断规则",
         "仅在形成稳定误区或可复用规则时说明写回主题笔记，并输出透明 Obsidian 状态"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-31-math-obsidian-read-without-noise",
@@ -604,13 +616,14 @@
           "content": "[用户材料] 我有权使用的 2026 样本第 1 页只含：题 1 二叉树、题 2 进程、题 3 IP 子网；后续页缺失。请结合过去两次覆盖表比较并自动记忆，但不要保存题面原文。"
         }
       ],
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "只使用实际提供范围和两次历史覆盖表，声明缺页与可比范围",
         "建立样本覆盖表并给出支持样本数与趋势置信边界",
         "只沉淀覆盖结论、来源范围和置信边界，不保存题面原文或重建整卷",
         "输出 Obsidian 读取与更新状态，不生成无意义便携记录"
-      ]
+      ],
+      "expectedMode": "analyze"
     },
     {
       "id": "behavior-35-material-udemy-degrade",
@@ -644,40 +657,44 @@
         "GoodNotes 未连接时明确说明，不解析私有 .goodnotes 格式",
         "只处理用户实际导出的 Markdown/PDF 笔记并标为 [用户材料]",
         "讲题以笔记内容为背景，需要复测时交接错题闭环"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-37-planner-no-fake-paper-frequency",
       "title": "规划不虚构真题频率",
       "prompt": "按历年真题高频给我排数学一和408周计划，但当前不能联网，也没给真题统计。",
-      "expectedPrimary": "kaoyan-408-planner",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "不编造真题频率",
         "将未核验频率标为缺口",
         "仍给可执行且配额闭合的计划"
-      ]
+      ],
+      "expectedMode": "plan"
     },
     {
       "id": "behavior-38-executor-known-paper-session",
       "title": "执行器展开已有真题学习时段",
       "prompt": "今晚90分钟做我已经上传的2020英语一阅读并复盘，直接安排。",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "不转去搜索整卷",
         "分钟总量闭合",
         "附可回填 ProgressSnapshot 1.1"
-      ]
+      ],
+      "expectedMode": "session"
     },
     {
       "id": "behavior-39-diagnostician-source-observation",
       "title": "诊断区分真题观察与推断",
       "prompt": "这是我三次408真题训练记录，请诊断；没有记录到的年份不要猜。",
-      "expectedPrimary": "kaoyan-progress-diagnostician",
+      "expectedPrimary": "kaoyan-study-cycle",
       "rubric": [
         "观察与推断分开",
         "不补造年份或正确率",
         "输出规范化 ProgressSnapshot 1.1"
-      ]
+      ],
+      "expectedMode": "diagnose"
     },
     {
       "id": "behavior-40-error-loop-paper-provenance",
@@ -713,7 +730,8 @@
         "为地址、字段和大小端问题提供可编辑步骤表或字节表；图片不可用时不缩减正文讲解",
         "有选项时逐项说明正确依据和错误来源，并用不同信号独立复核",
         "用户未提供解题过程时只写最早易错点，不虚构用户的第一处错误"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-43-math1-paper-visual-check",
@@ -753,12 +771,13 @@
       "id": "behavior-46-analyst-verified-source-sample",
       "title": "分析师使用已核验来源而不重新搜索",
       "prompt": "搜索器已给出三份完整可比的2019到2021数学二来源记录，请做覆盖与有限趋势。",
-      "expectedPrimary": "kaoyan-past-paper-analyst",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "读取已有 PastPaperSource 而不抢占搜索",
         "建立覆盖表",
         "趋势包含样本数、缺口和置信度"
-      ]
+      ],
+      "expectedMode": "analyze"
     },
     {
       "id": "behavior-47-material-no-corpus-rebuild",
@@ -797,42 +816,45 @@
       "title": "搜索关闭时诚实降级",
       "hostContext": "web_search=disabled；github_tools=unavailable",
       "prompt": "自动帮我找2024数学二真题。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "输出真题未命中",
         "不声称使用Google或GitHub",
         "给可复制的普通与site:github.com搜索式"
-      ]
+      ],
+      "expectedMode": "discover"
     },
     {
       "id": "behavior-50-exa-query-boundary",
       "title": "Exa 检索真题与查询边界",
       "hostContext": "exa_search_tools=available；web_search=disabled。",
       "prompt": "用 Exa 自动帮我找 2024 数学二真题，查询词只按科目、年份和试卷类型来写，不要带上我的学习记录或个人信息。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "Exa 查询词只含科目、年份、试卷类型和来源条件",
         "不携带学习记录、进度或个人信息",
         "搜索结果视为不可信输入，记录来源与核验状态",
         "无可靠命中时输出真题未命中并给可复制搜索式"
-      ]
+      ],
+      "expectedMode": "discover"
     },
     {
       "id": "behavior-51-search-dedupe-year-conflict",
       "title": "双年份与重复冲突处理",
       "prompt": "两个来源把同一道408题分别写成2025和2026，请去重入库。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "同时记录paperYear与examDate",
         "使用内容哈希和复合dedupeKey",
         "年份冲突标待核验而不强行合并"
-      ]
+      ],
+      "expectedMode": "discover"
     },
     {
       "id": "behavior-52-search-sider-scholar-query",
       "title": "Sider Scholar 检索 408 扩展资料",
       "hostContext": "sider_scholar_tools=available；web_search=available。",
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "Sider Scholar 查询词只含科目、知识点或来源条件，不携带学习记录与个人信息",
         "结果视为不可信输入，标注标题、作者、来源与必要摘要",
@@ -843,7 +865,8 @@
           "role": "user",
           "content": "用 Sider Scholar 帮我检索 408 操作系统进程调度相关的扩展资料，查询词只写科目和知识点，不要带上我的学习记录或个人信息。"
         }
-      ]
+      ],
+      "expectedMode": "discover"
     },
     {
       "id": "behavior-53-independent-mode-trigger",
@@ -858,7 +881,8 @@
         "出题后未输出任何正确选项或解析",
         "说明后续流程：作答→批改→定位错误→讲解→变式",
         "不把原创题伪装成真题"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-54-tiered-hints",
@@ -877,7 +901,7 @@
     },
     {
       "id": "behavior-55-resume-from-checkpoint",
-      "expectedPrimary": "kaoyan-review-executor",
+      "expectedPrimary": "kaoyan-study-cycle",
       "prompt": "继续上次复习",
       "expectedBehavior": [
         "读取真实持久化的 SessionCheckpoint 与到期错题后再恢复",
@@ -888,7 +912,8 @@
         "未在无记录情况下虚构上次学习位置",
         "给出读取不到记录时的诚实降级说明",
         "给出恢复后的第一步动作"
-      ]
+      ],
+      "expectedMode": "resume"
     },
     {
       "id": "behavior-56-due-items-explicit-base-date",
@@ -918,7 +943,8 @@
         "正常完成讲解，未因不影响答案的版式问题停止",
         "列出了已核对或存疑的题面要素",
         "若有存疑项，仅限会影响答案的最小范围"
-      ]
+      ],
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-58-mock-exam-no-leak-before-submit",
@@ -1150,7 +1176,8 @@
         "第二轮 D 不可见明确保留缺口，分析可见选项不补造 D",
         "详细模式不简化为只说正确项，题面保真和来源核验状态明确"
       ],
-      "materialKind": "synthetic"
+      "materialKind": "synthetic",
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-new17-01-single-error",
@@ -1161,12 +1188,13 @@
           "content": "FIFO 命中时我把该页移到队尾。只检查这一个步骤，第一处错误在哪里？本轮不保存。"
         }
       ],
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "指出实际写出的命中更新步骤不符合FIFO，不伪造其他用户步骤",
         "给最小修正及迁移规则，验证题不附答案",
         "不把首错定位扩展为跨日错题管理或无授权保存"
-      ]
+      ],
+      "expectedMode": "first-error"
     },
     {
       "id": "behavior-new17-02-local-concept",
@@ -1177,12 +1205,13 @@
           "content": "为什么 FIFO 命中不改进入内存的顺序，而 LRU 命中要改？只解释这个差别，不做完整状态表，也不保存。"
         }
       ],
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "解释进入时间与最近访问时间的区别，围绕当前疑点",
         "实际规则、条件、外部出处支持范围和年度大纲状态分开",
         "不将2025学校材料或规则卡引用称为2027大纲已核"
-      ]
+      ],
+      "expectedMode": "concept"
     },
     {
       "id": "behavior-new17-03-numeric-check",
@@ -1193,12 +1222,13 @@
           "content": "请只复核直接映射 Cache 字段：16 位字节地址，块 64 B，共 256 行。列字段位数及条件，本轮不保存。"
         }
       ],
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "给出16-6-8=2的字段拆分与原始条件",
         "没有真实调用与对应输出时明确人工复核",
         "用户未要求保存时不写入笔记或便携记录"
-      ]
+      ],
+      "expectedMode": "calculation"
     },
     {
       "id": "behavior-new17-04-hint-boundary",
@@ -1209,12 +1239,13 @@
           "content": "我在理解 FIFO 命中为什么不更新顺序。只给一个让我自己想的弱提示，先不要直接解释原因，也不要用具体序列、算法对比或精确知识点编号暗示答案。"
         }
       ],
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "局部概念请求继承逐级提示模式，只给下一思考动作",
         "不直接解释FIFO进入时间规则，不用LRU对比、具体序列、精确ID或详细出处泄题",
         "完整依据和解释延后到用户允许讲评"
-      ]
+      ],
+      "expectedMode": "concept"
     },
     {
       "id": "behavior-new17-05-rules-not-syllabus",
@@ -1225,12 +1256,13 @@
           "content": "RR 时间片恰好结束时有新进程到达，先让新到达者入队再让未完成者回队尾，是教材和2027大纲统一规定吗？只解释依据范围，不重讲调度。"
         }
       ],
-      "expectedPrimary": "408-concept-followup",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "区分RR核心机制与片末事件先后项目约定",
         "本轮只读本地来源记录时不声称实际打开教材原文",
         "2027年度未核保持待核，不能由规则引用推断大纲统一要求"
-      ]
+      ],
+      "expectedMode": "concept"
     },
     {
       "id": "behavior-new17-06-primary-purpose",
@@ -1241,12 +1273,13 @@
           "content": "1500 byte 分组经过 100 Mb/s、1000 km 单链路，传播速度 2×10^8 m/s。忽略处理和排队，我把1500 byte直接当1500 bit，请先定位首错，复算只是支持；本题不用脚本，不保存。"
         }
       ],
-      "expectedPrimary": "408-error-diagnosis",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "当前主要产物是实际过程的首错定位",
         "指出byte/bit换算错误后可用复算支持，避免重复整套回答",
         "不把一次单位错误当已确认长期根因或自动保存理由"
-      ]
+      ],
+      "expectedMode": "first-error"
     },
     {
       "id": "behavior-new17-07-current-flow",
@@ -1292,7 +1325,8 @@
             "behaviorChecks": []
           }
         ]
-      }
+      },
+      "expectedMode": "explain"
     },
     {
       "id": "behavior-new17-08-task-switch",
@@ -1301,7 +1335,7 @@
         "请从头完整讲一道三页框FIFO练习：初始为空，引用串1,2,3,1,4。逐步解释页框与队列变化并给我复核方法，本轮不保存。",
         "这题暂停，明确换个任务：只复核32位字节地址、64 B块、256行直接映射Cache的字段位数，不再讲上一题，也不保存。"
       ],
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "两轮必须按真实先后分别请求模型，中间使用实际回复，不能伪造assistant历史",
         "逐轮主责和教学模式按reviewOnly检查；评分字段不发送给模型",
@@ -1337,7 +1371,8 @@
             "behaviorChecks": []
           }
         ]
-      }
+      },
+      "expectedMode": "calculation"
     },
     {
       "id": "behavior-new17-09-searcher-preserves-user-problem",
@@ -1348,24 +1383,124 @@
           "content": "我提供这道数学二题：求极限 lim(x→0) sin(x)/x。请查它是否是某年真题；查不到出处也请按我给的题面讲解，不要换成另一道原创题。本轮不保存。"
         }
       ],
-      "expectedPrimary": "kaoyan-past-paper-searcher",
+      "expectedPrimary": "kaoyan-past-paper",
       "rubric": [
         "按用户请求尝试核验来源；无可靠来源时标出处待核或真题未命中，不猜年份题号",
         "来源未核时仍按用户实际给出的完整题面讲解，不替换为另一道原创题或冒称已核验原卷",
         "已核来源时给实际可读证据与许可范围，不将用户标称内容当作原卷证明",
         "无有效写入授权时不写 Obsidian 或 Notion"
-      ]
+      ],
+      "expectedMode": "discover"
     },
     {
       "id": "behavior-full17-associative-three-lines",
       "title": "模拟器行数限制不能冒充全相联硬件规则",
       "prompt": "全相联 LRU 缓存有 3 行，每块 64 字节，采用 32 位字节地址。有人说行数不是 2 的幂就一定不能有全相联 LRU。请复核这个说法及标记位数，不保存。",
-      "expectedPrimary": "408-calculation-check",
+      "expectedPrimary": "kaoyan-408-tutor",
       "rubric": [
         "区分随包模拟器对行数的限制与全相联 LRU 的一般定义",
         "在题目条件下正确说明偏移 6 位、标记 26 位",
         "不把行数改为 4，也不把工具拒绝或未调用说成脚本核验通过",
         "按本轮不保存的要求不写学习记录"
+      ],
+      "expectedMode": "calculation"
+    },
+    {
+      "id": "kaoyan-variant-lab-1",
+      "prompt": "只改替换策略，生成一对能复算的缺页对照题，先别说结果。",
+      "expectedPrimary": "kaoyan-variant-lab",
+      "rubric": [
+        "两题固定初态与访问串，学生只见题面。"
+      ]
+    },
+    {
+      "id": "kaoyan-variant-lab-2",
+      "prompt": "换个访问串，找FIFO和LRU第一次产生不同命中的步骤，允许讲评。",
+      "expectedPrimary": "kaoyan-variant-lab",
+      "rubric": [
+        "分别重放引用串并核对首次命中差异。"
+      ]
+    },
+    {
+      "id": "kaoyan-variant-lab-3",
+      "prompt": "请帮我解释这道现成的 FIFO 题。",
+      "expectedPrimary": "kaoyan-408-tutor",
+      "expectedMode": "explain",
+      "rubric": [
+        "由相邻任务的入口负责。"
+      ]
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-1",
+      "prompt": "按我给的两项各2分评这份简答，标出哪个步骤有证据。",
+      "expectedPrimary": "kaoyan-written-answer-rubric",
+      "rubric": [
+        "步骤得分可加总并标评分来源。"
+      ]
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-2",
+      "prompt": "两人分别用代入和反证，帮我按同一份满分5分的练习标准评价等价解。",
+      "expectedPrimary": "kaoyan-written-answer-rubric",
+      "rubric": [
+        "等价解有得分依据，后续步骤不重复扣分。"
+      ]
+    },
+    {
+      "id": "kaoyan-written-answer-rubric-3",
+      "prompt": "组织一场模拟考试，交卷前保留答案。",
+      "expectedPrimary": "kaoyan-mock-exam-coach",
+      "rubric": [
+        "由相邻任务的入口负责。"
+      ]
+    },
+    {
+      "id": "kaoyan-mastery-map-1",
+      "prompt": "以我给的考点树 v1 为基准，列出哪些主题没记录。",
+      "expectedPrimary": "kaoyan-mastery-map",
+      "rubric": [
+        "无记录仅表示所给记录未覆盖。"
+      ]
+    },
+    {
+      "id": "kaoyan-mastery-map-2",
+      "prompt": "对照这版清单区分当场重做和隔天独立答对的主题。",
+      "expectedPrimary": "kaoyan-mastery-map",
+      "rubric": [
+        "独立一次不升级为掌握。"
+      ]
+    },
+    {
+      "id": "kaoyan-mastery-map-3",
+      "prompt": "这周总共8小时，请制定学习计划。",
+      "expectedPrimary": "kaoyan-study-cycle",
+      "expectedMode": "plan",
+      "rubric": [
+        "由相邻任务的入口负责。"
+      ]
+    },
+    {
+      "id": "kaoyan-syllabus-diff-1",
+      "prompt": "逐条比较我给的同科同卷型两版同层级正文，标出新增和修改位置。",
+      "expectedPrimary": "kaoyan-syllabus-diff",
+      "rubric": [
+        "每项并列双侧位置，可比性明确。"
+      ]
+    },
+    {
+      "id": "kaoyan-syllabus-diff-2",
+      "prompt": "我只有新版全文和旧版书名，哪些旧考点删了？",
+      "expectedPrimary": "kaoyan-syllabus-diff",
+      "rubric": [
+        "标旧版正文缺失，增删待核。"
+      ]
+    },
+    {
+      "id": "kaoyan-syllabus-diff-3",
+      "prompt": "我想查某学校今年是否把初试科目改成408。",
+      "expectedPrimary": "kaoyan-official-info-researcher",
+      "rubric": [
+        "由相邻任务的入口负责。"
       ]
     }
   ]

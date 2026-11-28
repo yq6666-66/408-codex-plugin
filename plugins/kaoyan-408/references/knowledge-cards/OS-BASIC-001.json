@@ -26,7 +26,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；本次未实际取得支持本卡具体规则的一手来源，外部依据待核。",
-    "details": "本次尚未实际阅读可定位的一手来源，具体规则及例题的外部依据待核。 年度正文对照与规则来源分别记录。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Arpaci-Dusseau 夫妇，OSTEP（https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf；定位：Mechanism: Limited Direct Execution，Restricted Operations；核验日期：2026-11-28）。支持范围：用户程序通过陷入进入受限内核服务，完成后可回到原用户程序。 边界：处理器异常命名和优先级取决于具体架构；本卡按触发来源分类。"
   }
 }

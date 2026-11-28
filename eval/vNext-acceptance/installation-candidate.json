@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "utc": "2026-11-28T12:36:46.458810+00:00",
+  "cli": "codex-cli 0.146.0",
+  "arm": "candidate",
+  "steps": [
+    "marketplace add",
+    "plugin add"
+  ],
+  "initialVersion": null,
+  "state": {
+    "installed": true,
+    "enabled": true,
+    "version": "3.0.0-rc.1",
+    "treeHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+    "skills": [
+      "kaoyan-408-tutor",
+      "kaoyan-admissions-researcher",
+      "kaoyan-english-coach",
+      "kaoyan-error-loop-coach",
+      "kaoyan-mastery-map",
+      "kaoyan-material-study-assistant",
+      "kaoyan-math-coach",
+      "kaoyan-mock-exam-coach",
+      "kaoyan-official-info-researcher",
+      "kaoyan-past-paper",
+      "kaoyan-politics-coach",
+      "kaoyan-study-cycle",
+      "kaoyan-syllabus-diff",
+      "kaoyan-variant-lab",
+      "kaoyan-written-answer-rubric"
+    ]
+  },
+  "modelSession": "not-started"
+}

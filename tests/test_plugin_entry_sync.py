@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,7 +9,6 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("plugin_entry_sync_exporter", REPO / "tools/skills.py")
@@ -39,36 +37,34 @@ class PluginEntrySyncTests(unittest.TestCase):
         before = {p.relative_to(self.root) for p in self.root.rglob("*")}
         result = skills.sync_plugin_skills(self.root, check=True)
         self.assertFalse(result["valid"])
-        self.assertEqual(len(result["drift"]), 6)
+        self.assertEqual(len(result["drift"]), 3)
         self.assertEqual(before, {p.relative_to(self.root) for p in self.root.rglob("*")})
 
     def test_generated_entries_use_shared_contracts_and_standalone_export_stays_valid(self):
         result = skills.sync_plugin_skills(self.root)
         self.assertTrue(result["valid"])
-        self.assertEqual(len(result["updated"]), 6)
-        for name in skills.NAMES:
-            root = self.root / "plugins/kaoyan-408/skills" / name
-            content = (root / "SKILL.md").read_text(encoding="utf-8")
-            self.assertIn("../../references/capability-routing-contract.md", content)
-            self.assertIn("../../references/evidence-copyright-contract.md", content)
-            self.assertIn("../../references/knowledge-point-basis.md", content)
-            meta = yaml.safe_load((root / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
-            self.assertTrue(25 <= len(meta["short_description"]) <= 64)
-            self.assertIn("$" + name, meta["default_prompt"])
-        calculator = (self.root / "plugins/kaoyan-408/skills/408-calculation-check/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("插件根", calculator)
+        self.assertEqual(len(result["updated"]), 3)
+        for name, (mode, headings) in skills.PLUGIN_TUTOR_MODES.items():
+            path = self.root / f"plugins/kaoyan-408/references/modes/tutor-{mode}.md"
+            content = path.read_text(encoding="utf-8")
+            self.assertIn("../knowledge-point-basis-contract.md", content)
+            self.assertTrue(all("## " + heading in content for heading in headings))
+            self.assertFalse((self.root / "plugins/kaoyan-408/skills" / name).exists())
+        calculator = (self.root / "plugins/kaoyan-408/references/modes/tutor-calculation.md").read_text(encoding="utf-8")
+        self.assertIn("插件根目录", calculator)
         self.assertIn("[模拟器](../../scripts/study_simulator.py)", calculator)
         self.assertNotIn("从当前技能目录按相对路径运行", calculator)
-        self.assertNotIn("(scripts/", calculator)
         manifest, assembled = skills.load_source(self.root)
         self.assertEqual(set(assembled), skills.NAMES)
+        for payload in assembled.values():
+            self.assertFalse(any("study-materials/" in name for name in payload))
         self.assertEqual(manifest["name"], "408-agent-skills")
 
     def test_source_change_detected_and_existing_indexed_output_is_backed_up(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
         name = "408-concept-followup"
-        target = self.root / "plugins/kaoyan-408/skills" / name / "SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-concept.md"
         old = target.read_bytes()
         source = self.root / "src/skills" / name / "SKILL.md"
         source.write_bytes(source.read_bytes() + b"\nNew material.\n")
@@ -81,7 +77,7 @@ class PluginEntrySyncTests(unittest.TestCase):
     def test_untracked_or_modified_target_is_preserved(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.write_text("user edit\n", encoding="utf-8")
         with self.assertRaises(skills.SkillsError):
             skills.sync_plugin_skills(self.root)
@@ -90,7 +86,7 @@ class PluginEntrySyncTests(unittest.TestCase):
     def test_staged_user_edit_is_also_preserved(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.write_text("staged user edit\n", encoding="utf-8")
         subprocess.run(["git", "add", str(target)], cwd=self.root, check=True, capture_output=True)
         with self.assertRaises(skills.SkillsError):
@@ -98,18 +94,18 @@ class PluginEntrySyncTests(unittest.TestCase):
         self.assertEqual(target.read_text(encoding="utf-8"), "staged user edit\n")
 
     def test_untracked_unknown_target_is_not_overwritten(self):
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.parent.mkdir(parents=True)
         target.write_text("unknown file\n", encoding="utf-8")
         with self.assertRaises(skills.SkillsError):
             skills.sync_plugin_skills(self.root)
         self.assertEqual(target.read_text(encoding="utf-8"), "unknown file\n")
-        self.assertFalse((self.root / "plugins/kaoyan-408/skills/408-concept-followup").exists())
+        self.assertFalse((self.root / "plugins/kaoyan-408/references/modes/tutor-concept.md").exists())
 
     def test_tracked_deleted_target_is_reported_without_recreation(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.unlink()
         before = {p.relative_to(self.root) for p in self.root.rglob("*")}
         result = skills.sync_plugin_skills(self.root, check=True)
@@ -123,7 +119,7 @@ class PluginEntrySyncTests(unittest.TestCase):
     def test_staged_deletion_does_not_get_recreated(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
-        relative = "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        relative = "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target = self.root / relative
         target.unlink()
         subprocess.run(["git", "add", "-u", "--", relative], cwd=self.root, check=True, capture_output=True)
@@ -137,11 +133,11 @@ class PluginEntrySyncTests(unittest.TestCase):
         with patch.object(skills.subprocess, "run", side_effect=FileNotFoundError("git unavailable")):
             result = skills.sync_plugin_skills(self.root)
         self.assertTrue(result["valid"])
-        self.assertEqual(len(result["updated"]), 6)
+        self.assertEqual(len(result["updated"]), 3)
 
     def test_partial_plain_source_tree_preserves_deleted_entry(self):
         skills.sync_plugin_skills(self.root)
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.unlink()
         with self.assertRaises(skills.SkillsError):
             skills.sync_plugin_skills(self.root)
@@ -150,7 +146,7 @@ class PluginEntrySyncTests(unittest.TestCase):
     def test_no_git_with_repository_metadata_fails_closed(self):
         skills.sync_plugin_skills(self.root)
         self.stage_generated()
-        target = self.root / "plugins/kaoyan-408/skills/408-error-diagnosis/SKILL.md"
+        target = self.root / "plugins/kaoyan-408/references/modes/tutor-first-error.md"
         target.unlink()
         with patch.object(skills.subprocess, "run", side_effect=FileNotFoundError("git unavailable")):
             with self.assertRaises(skills.SkillsError):

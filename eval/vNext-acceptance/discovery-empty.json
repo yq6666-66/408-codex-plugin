@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "cli": "codex-cli 0.146.0",
+  "utc": "2026-11-28T12:34:07.677560+00:00",
+  "treeHash": null,
+  "version": null,
+  "promptSha256": "0f20cb929bb6b7ab0fa11c24246c1099bf357d7cf3c770c5dceb3243b064e96c",
+  "visible": [],
+  "matchesInstalled": true,
+  "mechanism": "codex debug prompt-input; observed developer skill catalog",
+  "modelSession": "not-started"
+}

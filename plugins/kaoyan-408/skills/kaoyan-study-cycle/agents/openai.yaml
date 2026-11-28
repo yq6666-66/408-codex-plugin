@@ -1,0 +1,4 @@
+interface:
+  display_name: "考研计划与学习执行"
+  short_description: "按可用时间制定计划、执行当次学习、恢复检查点或诊断进度偏差"
+  default_prompt: "使用 $kaoyan-study-cycle 我考数学二和 408，本周共 8 小时，其中周末 4 小时，帮我排一周。"

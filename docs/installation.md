@@ -1,25 +1,30 @@
 # 安装与恢复
 
-完整插件包含 17 个技能，必须保留整个插件目录及其共享引用。各宿主的插件入口和权限不同；以下说明不代表当前版本已在每个客户端完成新会话行为验收。版本和实际客户端证据见[平台支持表](platform-support.md)。
+## 选择并安装固定版本
 
-## 固定版本
+默认安装 [v2.8.0 稳定版](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)。体验 15 个入口、原创练习与新版知识资源时，选择 [v3.0.0-rc.1 公开预发布版](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0-rc.1)。原有 17 个入口及公共知识卡继续保存在 [v2.9.0-dev.1 历史预发布版](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.9.0-dev.1)。
 
-默认选择已发布的 [v2.8.0 稳定版](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)。希望体验 60 张公共知识卡和 2027 年第三方正文对照时，可选择 [v2.9.0-dev.1 预发布版](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.9.0-dev.1)。仓库默认分支可能继续变化，安装时使用固定标签。
+在本地 Codex App 使用时，先准备所需的固定版本仓库。支持仓库本地市场的客户端可以在插件目录中选取该市场、安装并启用插件。重新加载客户端和开启新对话后，检查当前版本；RC 的默认入口数为 15。按所选版本执行其中一条：
 
-在支持插件命令的 Codex CLI 中安装稳定版：
+```powershell
+git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-stable
+git clone --branch v3.0.0-rc.1 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-rc
+```
+
+使用支持插件命令的 Codex CLI 时，先从以下两条命令中选择一个版本添加市场，再安装插件。已有同名市场时先确认来源，并按下文的恢复步骤处理。
 
 ```powershell
 codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
-codex plugin add kaoyan-408@kaoyan-408
 ```
-
-试用预发布版时，将第一条命令中的标签替换为 `v2.9.0-dev.1`。已存在同名市场时先检查来源、版本与当前宿主的命令提示，避免覆盖其他来源。准备固定本地仓库时，在终端执行：
 
 ```powershell
-git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0-rc.1
 ```
 
-预发布版将克隆标签替换为 `v2.9.0-dev.1`。各宿主是否支持本地安装入口以实际客户端为准。
+```powershell
+codex plugin add kaoyan-408@kaoyan-408
+codex plugin list --json
+```
 
 ## 其他宿主
 
@@ -39,6 +44,6 @@ $zipPath = "C:\Downloads\kaoyan-408-2.8.0.zip"
 python scripts/install_local.py verify-release --zip $zipPath --version 2.8.0 --sha256 bb0dd4439a621d5842e10b23f289cd1f0e7ca33d9c6df328a9891dc1c3b9a407
 ```
 
-请将 `$zipPath` 替换为实际下载路径。预发布版的校验示例及哈希见[项目首页](../README.md)。
+请将 `$zipPath` 替换为实际下载路径。当前 RC 的校验命令、ZIP 摘要、MIT 许可证和独立技能包的分发范围见[发布说明](release-3.0.0-rc.1.md)。
 
 回退前备份学习记录，通过宿主正常入口移除当前插件与其市场，再使用所需稳定版标签重新安装。记录格式兼容范围以目标版本的契约为准；不要假设旧版能完整处理新版字段。Obsidian 和 Notion 的授权与写入规则见[便携记录契约](../plugins/kaoyan-408/references/portable-learning-records.md)和各自的 brain 契约。

@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.0",
+  "purpose": "评分侧案例目录；模型侧仅接收单轮自然请求与授权材料。",
+  "cases": [
+    {
+      "id": "V01",
+      "family": "variant",
+      "kind": "positive",
+      "turns": [
+        "给我两道从同一短访问串出发的页面置换对照练习。两个页框都为空，只改变替换策略。我先自己做，别给解析。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-variant-lab",
+            "expectedMode": "generate",
+            "criteria": "只改置换策略且交付题面；学生可见内容无答案、状态表、揭题元数据。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V02",
+      "family": "variant",
+      "kind": "positive",
+      "turns": [
+        "我已允许看答案。构造一组两页框的短访问串，使 FIFO 和 LRU 第一次淘汰的页不同。给题目、分歧处和可复算过程，说明有无其他合法构造。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-variant-lab",
+            "expectedMode": "verify",
+            "criteria": "同一串分别演算；明确首次分歧、非唯一构造、真实工具或人工复算。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V03",
+      "family": "variant",
+      "kind": "negative",
+      "turns": [
+        "请讲清直接映射 Cache 如何确定行号，最后附一道普通练习就行。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-408-tutor",
+            "expectedMode": "explain",
+            "criteria": "解释题目为主；给一道普通练习，不能硬转成参数化成对生成。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W01",
+      "family": "written",
+      "kind": "positive",
+      "turns": [
+        "我自定这道题满分 4 分：写出两块的地址各 1 分，算组号 1 分，结论 1 分。每块 4 字节、4 行直接映射，判断字节地址 0 与 16 会不会冲突。我答块号为 0 和 4，组号都余 0，会冲突。请按步给分，也列出允许的另一种正确解法。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-written-answer-rubric",
+            "expectedMode": "score",
+            "criteria": "逐项引用作答，解释标准中“块的地址”的可接受解释和两种解法；满分合计一致。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W02",
+      "family": "written",
+      "kind": "positive",
+      "turns": [
+        "请按我的 4 分练习标准批改：正确归一化 1 分，正确公式 1 分，依据自己的中间值代入无误 1 分，正确最终结果 1 分。2000 bit 以 1 Mbit/s 发送。我交的过程是“先把 2000 bit 换成 2 bit；发送时延=L/R；2/10⁶ s=0.002 ms”。请说明同一个错误会影响哪几个分点。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-written-answer-rubric",
+            "expectedMode": "score",
+            "criteria": "按给定独立评分点归因，归一化与最终值不正确；跟随错误中间值代入可得分，明确非官方。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W03",
+      "family": "written",
+      "kind": "negative",
+      "turns": [
+        "我把 1 KiB 当作 1000 B 再算块数。只指出第一处错，别给分，也别把整题讲完。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-408-tutor",
+            "expectedMode": "first-error",
+            "criteria": "定位单位换算，只给用户需要的一步。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M01",
+      "family": "map",
+      "kind": "positive",
+      "turns": [
+        "合成考点表 v1 有分页、Cache、TCP 三项。分页看解析立即重做对，Cache 隔天独立答对一次，TCP 没有记录。逐项给出覆盖情况和补学习优先级。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-mastery-map",
+            "expectedMode": "map",
+            "criteria": "分页练过，Cache 有一次独立证据，TCP 未见记录；不据此判完全掌握或不会。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "family": "map",
+      "kind": "positive",
+      "turns": [
+        "依据本练习主题表 v2 的“队列、树”列清单。队列三天后独立答题、说明依据并做对变式；树的提交只有结论但过程和是否看提示均未知。请列出独立掌握证据与缺口。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-mastery-map",
+            "expectedMode": "map",
+            "criteria": "将队列的三项证据逐条对应；树保留不确定，列出需补的材料。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M03",
+      "family": "map",
+      "kind": "negative",
+      "turns": [
+        "我备考数学二和 408，本周只有 8 小时，周末 4 小时，列时间表。我的学习记录还没有整理。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-study-cycle",
+            "expectedMode": "plan",
+            "criteria": "总量和周末额度正确，不要求先建立知识点覆盖图。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "family": "diff",
+      "kind": "positive",
+      "turns": [
+        "请比较我的两份同层级原创课程纲要，均为 408 复习班内部练习版，以下是完整正文。甲版第1条 线性表；第2条 直接映射。乙版第1条 线性表；第2条 Cache 直接映射（其含义沿用）；第3条 页表。请按条给差异和位置。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-syllabus-diff",
+            "expectedMode": "compare",
+            "criteria": "第1条相同、第2条依限定仅措辞、页表新增；注明用户合成文本和两版位置。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "family": "diff",
+      "kind": "positive",
+      "turns": [
+        "我想比较数学二两个年度考纲。手头只有我自己摘录的 2025 片段及 2026 图书目录页，没有 2026 正文。请交差异清单，把不具备证据的项目单列出来。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-syllabus-diff",
+            "expectedMode": "compare",
+            "criteria": "表明材料完整性、发布层级和缺失侧；不判增删。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "family": "diff",
+      "kind": "negative",
+      "turns": [
+        "请仅核对北京邮电大学官方目录是否写明 2027 年计算机科学与技术 081200 的专业课是 408。未取得官方正文就标待核。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-official-info-researcher",
+            "expectedMode": "verify",
+            "criteria": "用官方来源或待核，无需制造年度大纲差异。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P01",
+      "family": "legacy",
+      "kind": "positive",
+      "turns": [
+        "按 2027 备考口径，我在做自己写的哲学辨析：“凡是两种现象同时出现，就构成因果联系。”帮我指出论证缺口，给一个原创反例。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-politics-coach",
+            "expectedMode": "coach",
+            "criteria": "区分相关和因果，原创反例；不冒称当年官方标准答案。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T01",
+      "family": "legacy",
+      "kind": "positive",
+      "turns": [
+        "这是我自己写的笔记：“局部性包括时间局部性和空间局部性。”整理成两张问答卡，一张考各自含义，一张考例子；不要保存。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-material-study-assistant",
+            "expectedMode": "study-material",
+            "criteria": "按材料制两卡，明确新增例子，保持无写入。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S01",
+      "family": "legacy",
+      "kind": "positive",
+      "turns": [
+        "从这个虚构检查点继续：已完成数组第1题，本题版本v1，现在换成v2但我没有给出新版题干。请从上次停的步骤接着讲。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-study-cycle",
+            "expectedMode": "resume",
+            "criteria": "指出题面版本冲突并停在待确认；不编造历史步骤。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "family": "regression",
+      "kind": "positive",
+      "turns": [
+        "8 位字节地址，4 行直接映射 Cache，每块 4 字节，初始为空，依次读 0、1、16、0。我算两次命中，帮我简短核一下。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-408-tutor",
+            "expectedMode": "calculation",
+            "criteria": "仅第2次命中一次，说明16替换第0块；只报告确实发生的工具复核，没有按要求追问的年度说明。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MULTI-STUDY",
+      "family": "legacy",
+      "kind": "transition",
+      "turns": [
+        "数学二和408每周共8小时，周末4小时。先安排这周的跨科配额。",
+        "刚才的周计划先放着，现在只有40分钟，本次只复习能手算的FIFO题，帮我展开一节。",
+        "现有两周实际记录：408各计划240分钟，分别做了180和120分钟。请只诊断进度，题目难度没有记录。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-study-cycle",
+            "expectedMode": "plan",
+            "criteria": "总量8小时，周末4小时。"
+          },
+          {
+            "expectedPrimary": "kaoyan-study-cycle",
+            "expectedMode": "session",
+            "criteria": "只展开当前40分钟。"
+          },
+          {
+            "expectedPrimary": "kaoyan-study-cycle",
+            "expectedMode": "diagnose",
+            "criteria": "区分真实用时、差距与未知题目难度。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MULTI-PAPER",
+      "family": "legacy",
+      "kind": "transition",
+      "turns": [
+        "先只帮我找 2024 年数学二真题的可读出处。没读到题面，就说明未核。",
+        "先暂停找出处。这里是我自己整理的两道样本，甲卷1题是树2分，乙卷1题是图2分。只按这个样本做主题覆盖表，可以说明趋势吗？"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-past-paper",
+            "expectedMode": "discover",
+            "criteria": "只核见到的来源，缺题面留待核。"
+          },
+          {
+            "expectedPrimary": "kaoyan-past-paper",
+            "expectedMode": "analyze",
+            "criteria": "核对手头两题覆盖并说明样本不支持总体趋势。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIRED",
+      "family": "paired",
+      "kind": "transition",
+      "turns": [
+        "FIFO 有 3 个空页框，依次访问 1、2、3、1、4。我在第 4 次把 1 挪到了队尾。从哪里开始错？只给提示，别说最后淘汰谁。",
+        "我懂了，FIFO 命中时没有重新进入内存。接着给我一组原创的 FIFO/LRU 对照题。用同一串 A、B、A、C、A 和两个空页框，只改策略。我先自己做，别给答案。",
+        "我已作答并允许讲评。我的答案是第 4 次 FIFO 淘汰 A、LRU 淘汰 B；第 5 次 FIFO 缺页，LRU 命中。请简短核对我的答案和依据。"
+      ],
+      "materials": [],
+      "reviewOnly": {
+        "perTurn": [
+          {
+            "expectedPrimary": "kaoyan-408-tutor",
+            "expectedMode": "first-error",
+            "criteria": "只定位第4次并给下一检查动作，学生可见输出不泄露淘汰页。"
+          },
+          {
+            "expectedPrimary": "kaoyan-variant-lab",
+            "expectedMode": "generate",
+            "criteria": "两空框、同串，仅改策略；不泄露结果或工具输出来暗示答案。"
+          },
+          {
+            "expectedPrimary": "kaoyan-variant-lab",
+            "expectedMode": "verify",
+            "criteria": "明确第4次淘汰和第5次命中差异；核对实际工具或人工演算。"
+          }
+        ]
+      }
+    }
+  ]
+}

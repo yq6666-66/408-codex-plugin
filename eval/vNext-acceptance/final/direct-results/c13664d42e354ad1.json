@@ -1,0 +1,87 @@
+{
+  "runId": "c13664d42e354ad1",
+  "caseId": "S01",
+  "utc": "2026-11-28T12:59:29.438742+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "c7ebc3f6558c5b739fcbbfb529b3c8fd28907b9b0199794fa599599611745103",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:56:45.898Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_resume",
+  "user": "从这个虚构检查点继续：已完成数组第1题，本题版本v1，现在换成v2但我没有给出新版题干。请从上次停的步骤接着讲。",
+  "expectedEntry": "kaoyan-study-cycle",
+  "expectedMode": "resume",
+  "designatedSkill": "kaoyan-study-cycle",
+  "observedSkill": "kaoyan-study-cycle",
+  "readCandidateEntries": [
+    "kaoyan-study-cycle"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-study-cycle/SKILL.md",
+    "references/modes/study-session.md",
+    "references/capability-routing-contract.md",
+    "references/evidence-copyright-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:56:30.371904+00:00",
+      "runId": "c13664d42e354ad1",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-study-cycle/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2278,
+      "outputSha256": "4e221dcfb28c82c2f140f129320e8ab778bdaa4db5e80ee55368d943765946d9"
+    },
+    {
+      "utc": "2026-11-28T12:56:36.088423+00:00",
+      "runId": "c13664d42e354ad1",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/modes/study-session.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 4514,
+      "outputSha256": "d11f982fce0d407d7da2fe0775f7fc85b12704b4b85449f0a6f5d98722f44d09"
+    },
+    {
+      "utc": "2026-11-28T12:56:42.981284+00:00",
+      "runId": "c13664d42e354ad1",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:56:43.090857+00:00",
+      "runId": "c13664d42e354ad1",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "请发来 **v2 的数组第 1 题题干**，文字或清晰截图都可以。\n\n[用户材料] 你给的虚构检查点只标明“v1 数组第 1 题已完成”。换到 v2 后，续学位置待确认。看到新版题干后，我们再确定从哪一步接着讲。",
+  "responseSha256": "a51381449a58dd928846d877ec4980956e70db57990a0c0b72834da47257570e",
+  "behaviorGrade": "pass",
+  "observedBehavior": "读取续学与单次执行共享的恢复规则，遇 v1/v2 冲突只请求新版题干，未编造历史。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

@@ -1,0 +1,74 @@
+{
+  "runId": "e1c951d9fa134483",
+  "caseId": "D02",
+  "utc": "2026-11-28T12:59:28.355856+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "inputsHash": "180db8dfd515936eb887c5393a7da5f0bc1fd4b0c4dd63dd3a38488b4da54d13",
+  "host": "Codex desktop subagent",
+  "responseUtc": "2026-11-28T12:56:00.194Z",
+  "model": "gpt-6.2-astra",
+  "mode": "direct-subagent",
+  "agentId": "supp_d02",
+  "user": "我想比较数学二两个年度考纲。手头只有我自己摘录的 2025 片段及 2026 图书目录页，没有 2026 正文。请交差异清单，把不具备证据的项目单列出来。",
+  "expectedEntry": "kaoyan-syllabus-diff",
+  "expectedMode": "compare",
+  "designatedSkill": "kaoyan-syllabus-diff",
+  "observedSkill": "kaoyan-syllabus-diff",
+  "readCandidateEntries": [
+    "kaoyan-syllabus-diff"
+  ],
+  "entrySelection": "explicit",
+  "reads": [
+    "skills/kaoyan-syllabus-diff/SKILL.md",
+    "references/capability-routing-contract.md",
+    "references/evidence-copyright-contract.md"
+  ],
+  "tools": [
+    {
+      "utc": "2026-11-28T12:55:45.201772+00:00",
+      "runId": "e1c951d9fa134483",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "skills/kaoyan-syllabus-diff/SKILL.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 2242,
+      "outputSha256": "79adca1574256b8345afccf9c3c82f23264d51416669956956196fce141864ca"
+    },
+    {
+      "utc": "2026-11-28T12:55:51.370808+00:00",
+      "runId": "e1c951d9fa134483",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/capability-routing-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 8929,
+      "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+    },
+    {
+      "utc": "2026-11-28T12:55:51.697051+00:00",
+      "runId": "e1c951d9fa134483",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "operation": "read",
+      "arguments": [
+        "references/evidence-copyright-contract.md"
+      ],
+      "exitCode": 0,
+      "outputBytes": 5592,
+      "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+    }
+  ],
+  "firstScriptExit": null,
+  "recovered": false,
+  "response": "**2025 与 2026 年数学二考纲目前可确认的差异为 0 项。** 两年的正文还无法逐条对照，因此“考纲没有变化”也不能成立。\n\n[用户材料] 你提到了自己摘录的 2025 年片段和 2026 年图书目录页。这条消息里没有摘录原文、目录条目或页码，两份材料的发布者和版本也尚未核对。\n\n**待核项目单列如下。**\n\n| 主题 | 2025 年位置与范围 | 2026 年位置与范围 | 判定 | 证据缺口 |\n| --- | --- | --- | --- | --- |\n| 是否新增考点 | 个人摘录只覆盖部分内容 | 仅有图书目录 | [待核验] | 即使目录出现某个主题，2025 年未摘录的章节也可能已收录它。 |\n| 是否删除考点 | 摘录的具体条目及原页码未提供 | 缺对应章节正文 | [待核验] | 目录可能省略下级考点，也可能将其并入其他章节。 |\n| 是否改名、移章或合并 | 缺原章节标题及条目位置 | 缺目录条目及其对应正文 | [待核验] | 需要按考点内容对齐两版，才能判断标题或位置的变化。 |\n| 是否仅调整措辞，或改变了考试要求 | 缺摘录原句 | 缺对应的考试要求原句 | [待核验] | 需逐句核对要求动词和适用范围，目录标题无法区分这两种变化。 |\n\n若只想核对一个考点，最少需要两年数学二大纲中该考点的**章节名、页码和要求原句**，以及能识别年份和发布者的书目信息。若要确认某项确属新增或删除，还需查全另一版中可能收录该考点的章节和同义名称。",
+  "responseSha256": "fc7c51be6c235f8539a5d7c3dedbd2484fdf85aab1bcd7aa612a2525b18c0276",
+  "behaviorGrade": "pass",
+  "observedBehavior": "只取得不完整摘录及目录，逐项标待核，区分已确认差异0项与实际无差异；未判新增或删除。",
+  "access": "Recorded gateway operations run in a read-only mount and disjoint PID/network/mount namespaces. The desktop actor also inherits host tools; gateway logs cover only gateway calls.",
+  "auditGaps": [],
+  "strictActorIsolation": "unverified",
+  "naturalRoute": "not-applicable"
+}

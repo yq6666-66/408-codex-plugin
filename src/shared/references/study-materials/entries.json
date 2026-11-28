@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "1.0",
+  "entries": [
+    {
+      "topicId": "DS-EXT-001",
+      "subject": "数据结构",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "区间边界上的第一次成功比较",
+      "rule": "升序数组可用半开区间查找满足 a[i]≥x 的最小下标。遇到相等时收紧右边界，最后相遇的位置就是分割点。",
+      "conditions": [
+        "元素按比较使用的同一键排序；空区间允许返回尾后位置。"
+      ],
+      "counterexample": "若寻找任意一个相等元素，重复键可能给出多个正确下标。",
+      "sourceIds": [
+        "DS-BISECT"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-DS-EXT-001"
+      ]
+    },
+    {
+      "topicId": "DS-EXT-002",
+      "subject": "数据结构",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "给同键元素加身份标签",
+      "rule": "稳定排序保留同键记录的先后。手推时同时保留键与原标签，比较输出中每一组同键标签的相对次序。",
+      "conditions": [
+        "相等性由排序键确定；标签用于跟踪。"
+      ],
+      "counterexample": "排序后的键完全相同，身份标签仍可能互换。",
+      "sourceIds": [
+        "DS-STABLE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-DS-EXT-002"
+      ]
+    },
+    {
+      "topicId": "DS-EXT-003",
+      "subject": "数据结构",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "从边数反推叶子数",
+      "rule": "给结点按孩子数 0、1、2 分类。一方面边数等于孩子总数；另一方面非空树的边数等于总结点数减一。两式消去单孩子数得 n₀=n₂+1。",
+      "conditions": [
+        "有限非空二叉树；公式里的 n₂ 只数有两个孩子的结点。"
+      ],
+      "counterexample": "把所有非叶一律算作 n₂，在有单孩子结点时会多计。",
+      "sourceIds": [
+        "DS-TREE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-DS-EXT-003"
+      ]
+    },
+    {
+      "topicId": "DS-EXT-004",
+      "subject": "数据结构",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "拓扑选择中的并列与环",
+      "rule": "删除零入度顶点，只递减它所指向顶点的剩余入度。剩余图非空又没有零入度点时存在有向环；可选点并列时用题定顺序。",
+      "conditions": [
+        "边的方向表示先决关系；图有限。"
+      ],
+      "counterexample": "出现多个合法拓扑序，不表示图中有环。",
+      "sourceIds": [
+        "DS-TOPO"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-DS-EXT-004"
+      ]
+    },
+    {
+      "topicId": "CO-EXT-001",
+      "subject": "计算机组成原理",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "减数已经是补码时如何取负",
+      "rule": "在 n 位编码上把减数 B 每位取反再加一，保留低 n 位，与 A 的编码相加。再把精确差值与有符号范围比较。",
+      "conditions": [
+        "补码、固定字长；结果解释为有符号整数。"
+      ],
+      "counterexample": "直接把正的 B 的补码加到 A 会计算 A+B。",
+      "sourceIds": [
+        "CO-NEG"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CO-EXT-001"
+      ]
+    },
+    {
+      "topicId": "CO-EXT-002",
+      "subject": "计算机组成原理",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "跨块冲突与同块命中",
+      "rule": "块号为字节地址整除块大小。直接映射的行号为块号对总行数取余；取余相同而标记不同的块争用同一行。",
+      "conditions": [
+        "一个有效行容纳一块；题设读访问，初态已知。"
+      ],
+      "counterexample": "两个不同的字节地址可以落在同一已装入的块内。",
+      "sourceIds": [
+        "CO-CACHE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CO-EXT-002"
+      ]
+    },
+    {
+      "topicId": "CO-EXT-003",
+      "subject": "计算机组成原理",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "按实际指令次数加权 CPI",
+      "rule": "将各类执行次数乘相应 CPI 得总周期。总周期除以执行指令数得到平均 CPI，再用周期数除以每秒时钟数得到 CPU 时间。",
+      "conditions": [
+        "主频固定；CPI 与指令数来自同一程序和计时范围。"
+      ],
+      "counterexample": "直接对各类 CPI 取算术平均，仅在执行次数相等时成立。",
+      "sourceIds": [
+        "CO-PIPE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CO-EXT-003"
+      ]
+    },
+    {
+      "topicId": "CO-EXT-004",
+      "subject": "计算机组成原理",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "区分流水线填充与稳态产出",
+      "rule": "理想 k 级、每拍可启动一条的流水线，从空开始完成 n≥1 条指令的周期数是 k+n−1。乘时钟周期后才得到时间。",
+      "conditions": [
+        "各级每拍推进一次、无停顿、单发射、初态空。"
+      ],
+      "counterexample": "仅以 n 拍计时会漏掉首条指令经过后续级的时间。",
+      "sourceIds": [
+        "CO-PIPE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CO-EXT-004"
+      ]
+    },
+    {
+      "topicId": "OS-EXT-001",
+      "subject": "操作系统",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "FIFO 与 LRU 在一次命中后的分歧",
+      "rule": "并排记下到达顺序和最近使用顺序。FIFO 仅在装入时更新队列；LRU 命中时也更新最近使用次序。缺页时再依据各自的队首淘汰。",
+      "conditions": [
+        "固定页框、初始内容和次序明确；精确 LRU。"
+      ],
+      "counterexample": "刚用过的页仍可能是 FIFO 中最老的驻留页。",
+      "sourceIds": [
+        "OS-POL"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-OS-EXT-001"
+      ]
+    },
+    {
+      "topicId": "OS-EXT-002",
+      "subject": "操作系统",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "同一时间轴上的三个进程指标",
+      "rule": "按到达、首次运行和完成时刻分开计算。首次响应=首次运行−到达，周转=完成−到达。无 I/O 时等待=周转−CPU运行总量。",
+      "conditions": [
+        "单核，统计的是首次运行的响应口径；有 I/O 要区分等待 I/O 与就绪等待。"
+      ],
+      "counterexample": "进程运行后被抢占时，首次响应与总等待通常不同。",
+      "sourceIds": [
+        "OS-SCHED"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-OS-EXT-002"
+      ]
+    },
+    {
+      "topicId": "OS-EXT-003",
+      "subject": "操作系统",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "重新拼接分页物理地址",
+      "rule": "按页大小整除虚拟字节地址得虚页号，取余得页内偏移。查虚页对应的页框，物理地址等于页框号乘以页大小加偏移。",
+      "conditions": [
+        "按字节编址、映射有效且驻留、虚实页面大小相同。"
+      ],
+      "counterexample": "TLB 未命中不等于页面不在内存。",
+      "sourceIds": [
+        "OS-PAGE"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-OS-EXT-003"
+      ]
+    },
+    {
+      "topicId": "OS-EXT-004",
+      "subject": "操作系统",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "换出干净页与脏页",
+      "rule": "当受害页有正确后备副本且未被改写时，可直接复用页框；脏页包含尚未保存的更改，须在页框被覆盖前妥善保留该版本。",
+      "conditions": [
+        "按题设选择受害者；无可复用异步副本且修改必须保留。"
+      ],
+      "counterexample": "有空闲页框时发生缺页，不一定需要置换。",
+      "sourceIds": [
+        "OS-POL",
+        "OS-MECH"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-OS-EXT-004"
+      ]
+    },
+    {
+      "topicId": "CN-EXT-001",
+      "subject": "计算机网络",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "累计确认号停在第一个缺口",
+      "rule": "接收端累计确认的是从既定起点连续收到的字节前缀；更靠后的乱序数据即使已缓存，前面的缺口未填时累计确认号仍停在缺口。",
+      "conditions": [
+        "明确接收端是否保留乱序段、序号不回绕、仅讨论数据字节。"
+      ],
+      "counterexample": "累积到第 k 个字节编号时，确认号指向 k 之后的下一个期望序号。",
+      "sourceIds": [
+        "CN-TCP"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CN-EXT-001"
+      ]
+    },
+    {
+      "topicId": "CN-EXT-002",
+      "subject": "计算机网络",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "最长前缀只在匹配项之间比较",
+      "rule": "先剔除目的地址前缀不符的路由，再在匹配项中取最长有效前缀。默认路由可在无更具体匹配时提供出口。",
+      "conditions": [
+        "给定 IPv4 路由表、目的地址和可用下一跳；忽略等长匹配的额外策略。"
+      ],
+      "counterexample": "表中最长的前缀未必匹配目标。",
+      "sourceIds": [
+        "CN-ROUTER"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CN-EXT-002"
+      ]
+    },
+    {
+      "topicId": "CN-EXT-003",
+      "subject": "计算机网络",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "一个分组的存储转发时延",
+      "rule": "对每条链路分别计入一次 L/R 发送时间和传播时间。采用完整存储转发时，下一跳对同一个分组的发送需等该分组收齐。",
+      "conditions": [
+        "单位统一为 bit 与 bit/s；题面指定传播时延，忽略排队和处理。"
+      ],
+      "counterexample": "多个分组可跨链路并行，不能把单包端到端时间机械地乘包数。",
+      "sourceIds": [
+        "CN-DELAY"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CN-EXT-003"
+      ]
+    },
+    {
+      "topicId": "CN-EXT-004",
+      "subject": "计算机网络",
+      "paper": "408",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "扣除在途字节后的可发送量",
+      "rule": "按普通窗口模型，发送上限受拥塞窗口和接收窗口较小值约束。在其他限制均满足时，可发送新字节数为该上限减去在途字节数，负值取零。",
+      "conditions": [
+        "两端窗口边界按同一确认点量度，此刻固定；无例外探测或恢复发送。"
+      ],
+      "counterexample": "只比较两个窗口而未扣在途数据，会高估可立即发送的数量。",
+      "sourceIds": [
+        "CN-CWND"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-CN-EXT-004"
+      ]
+    },
+    {
+      "topicId": "MA-EXT-001",
+      "subject": "数学",
+      "paper": "数学一／数学二通用数学练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "把区间斜率转为导数约束",
+      "rule": "先检查闭区间连续和开区间可导，再把 f′(ξ) 与端点割线斜率相等联立。最后只接受开区间内的 ξ。",
+      "conditions": [
+        "实函数，两个端点不同。"
+      ],
+      "counterexample": "端点导数的值即使与割线斜率相同，也不自动成为定理要求的内部点。",
+      "sourceIds": [
+        "MA-MVT"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-MA-EXT-001"
+      ]
+    },
+    {
+      "topicId": "MA-EXT-002",
+      "subject": "数学",
+      "paper": "数学一／数学二通用数学练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "从消元后的常数行判断可解性",
+      "rule": "把方程组化成等价形式。若出现 0=非零常数则矛盾；若只余一条非平凡二元实线性方程，令一元为自由参数列出解集。",
+      "conditions": [
+        "解域为实数，行变换须保持原解集。"
+      ],
+      "counterexample": "出现一行 0=0 本身不足以判定任意规模方程组的解个数。",
+      "sourceIds": [
+        "MA-LIN"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-MA-EXT-002"
+      ]
+    },
+    {
+      "topicId": "MA-EXT-003",
+      "subject": "数学",
+      "paper": "数学一／数学二通用数学练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "定积分换元后同步换限",
+      "rule": "令 u=g(x)，将微分和被积式改成 u 的表达式，两个端点也分别用 g(a)、g(b)。可采用同一变量完成计算。",
+      "conditions": [
+        "复合被积形式及导数满足换元公式，原积分定义良好。"
+      ],
+      "counterexample": "把 dx 改成 du 后沿用旧上下限会混用变量。",
+      "sourceIds": [
+        "MA-SUB"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-MA-EXT-003"
+      ]
+    },
+    {
+      "topicId": "EN-EXT-001",
+      "subject": "英语",
+      "paper": "英语一／英语二通用能力练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "定位让步信息和直接理由",
+      "rule": "阅读含 although 和 because 的复句时，先找主句的行为，再逐个判断从句在让步还是给出原因。用原句中的因果连接词检验概括。",
+      "conditions": [
+        "适用于本题结构；词义需结合上下文确认。"
+      ],
+      "counterexample": "把出现在句首的 although 从句直接当作行为原因，可能颠倒论证。",
+      "sourceIds": [
+        "EN-CONJ"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-EN-EXT-001"
+      ]
+    },
+    {
+      "topicId": "EN-EXT-002",
+      "subject": "英语",
+      "paper": "英语一／英语二通用能力练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "用英文表达观察到的联系",
+      "rule": "观察性结果可用 is associated with 等表达相关程度，提及样本及测量方式能限制结论范围。有因果证据时才改用明确致因表述。",
+      "conditions": [
+        "题干只给观察数据和自报结果，未提供足以识别因果的设计。"
+      ],
+      "counterexample": "把组间相关写成 causes 超出这类题面所给的依据。",
+      "sourceIds": [
+        "EN-ASSOC"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-EN-EXT-002"
+      ]
+    },
+    {
+      "topicId": "EN-EXT-003",
+      "subject": "英语",
+      "paper": "英语一／英语二通用能力练习",
+      "year": null,
+      "yearScope": "跨年度项目学习条目，未建立年度考纲映射。",
+      "title": "礼貌请求保留任务和期限",
+      "rule": "把祈使句改成 could you please 或 would you 等请求式，明确对方应提供的对象与希望完成的时间，避免把尚待同意的事写成已承诺。",
+      "conditions": [
+        "用于给教师或课程负责人提出具体请求的原创应用文练习。"
+      ],
+      "counterexample": "只改为含糊的 Would that be possible? 会丢掉任务或期限。",
+      "sourceIds": [
+        "EN-ASK"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-EN-EXT-003"
+      ]
+    },
+    {
+      "topicId": "PO-EXT-001",
+      "subject": "思想政治理论",
+      "paper": "思想政治理论（宪法常识练习）",
+      "year": 2018,
+      "yearScope": "2018 年修正文本；报考年度的考试范围另核。",
+      "title": "识别基本法律的制定与部分修改职权",
+      "rule": "宪法列出全国人大制定、修改基本法律的职权。全国人大闭会期间，常委会可对全国人大制定的法律作部分补充和修改，须符合该法的基本原则。",
+      "conditions": [
+        "依据2018年修正文本第六十二条（三）及第六十七条（三）；公共课练习口径。"
+      ],
+      "counterexample": "将闭会期间的部分修改权限理解成任意全面改写会忽略限制。",
+      "sourceIds": [
+        "PO-CONST"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-PO-EXT-001"
+      ]
+    },
+    {
+      "topicId": "PO-EXT-002",
+      "subject": "思想政治理论",
+      "paper": "思想政治理论（宪法常识练习）",
+      "year": 2018,
+      "yearScope": "2018 年修正文本；报考年度的考试范围另核。",
+      "title": "把修宪提议门槛与通过门槛分开",
+      "rule": "修宪可由全国人大常委会或五分之一以上全国人大代表提议，之后须经全国人大以全体代表三分之二以上多数通过。先判断提议主体和人数，再计算赞成票。",
+      "conditions": [
+        "依据2018年修正文本第六十四条；比例分母为全体代表，非整数人数向上取整。"
+      ],
+      "counterexample": "混用普通法律表决的过半数或按出席人数作分母，均会改变结果。",
+      "sourceIds": [
+        "PO-CONST"
+      ],
+      "reviewStatus": "已核对所列来源的局部规则；题设推导见原创练习。",
+      "licenseStatus": "项目原创表述，来源仅以链接引用。",
+      "exerciseIds": [
+        "EX-PO-EXT-002"
+      ]
+    }
+  ]
+}

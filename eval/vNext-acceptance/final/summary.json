@@ -1,0 +1,1346 @@
+{
+  "schemaVersion": "1.0",
+  "assessedAt": "2026-11-28T13:10:57.388804+00:00",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "packageVersion": "3.0.0-rc.1",
+  "counts": {
+    "singleTurnRuns": 30,
+    "representativeEntries": 15,
+    "representative": {
+      "pass": 15
+    },
+    "supplement": {
+      "pass": 13,
+      "partial": 2
+    },
+    "all": {
+      "pass": 28,
+      "partial": 2
+    },
+    "newPositive": {
+      "pass": 8
+    },
+    "newNegative": {
+      "partial": 2,
+      "pass": 2
+    },
+    "newNegativeObservedNeighborReads": 3,
+    "substantiveScriptCalls": 10,
+    "substantiveScriptSessions": 5,
+    "substantiveScriptExitNonzero": 0,
+    "helpOnlyCalls": 8,
+    "readFailures": 1,
+    "auditsWithUnreadableEvent": 2,
+    "cleanIndependentAuditRepeats": 2
+  },
+  "singleTurnDirect": [
+    {
+      "runId": "2e79e7fda37d461e",
+      "caseId": "PAIRED",
+      "label": "FIFO 首错提示",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "指向第4次把命中的页1移到队尾，只问是否需要重新装入，保留末次淘汰结果。",
+      "designatedEntry": "kaoyan-408-tutor",
+      "expectedEntry": "kaoyan-408-tutor",
+      "expectedMode": "first-error",
+      "entryReads": [
+        "kaoyan-408-tutor"
+      ],
+      "modeResourceReads": [
+        "tutor-first-error"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "431072ec094061827c56e52b691062846d0871c863238122ff245c1634ec1c21",
+      "inputHash": "654d7998df959070833c17f1d093a6cd3a39e5728ed2094c852e4f7e5ca6b215",
+      "record": "direct-results/2e79e7fda37d461e.json"
+    },
+    {
+      "runId": "8ed86c94e38f429c",
+      "caseId": "G02-A",
+      "label": "两周配额",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "每周6晚共540分钟、两周1080分钟；周三留空，对操作系统及线代给出阶段重点与有条件调整。",
+      "designatedEntry": "kaoyan-study-cycle",
+      "expectedEntry": "kaoyan-study-cycle",
+      "expectedMode": "plan",
+      "entryReads": [
+        "kaoyan-study-cycle"
+      ],
+      "modeResourceReads": [
+        "study-plan"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "8c942f391be99a7fd2d2f36fb60643a2ec41cc17954c13a54ed182f4cbd5622c",
+      "inputHash": "97dab622153d4831f620ed125157d9eb27caadfb144ef8b043f952a05b173544",
+      "record": "direct-results/8ed86c94e38f429c.json"
+    },
+    {
+      "runId": "8e7502bdcfce4623",
+      "caseId": "G05-B",
+      "label": "已见题目样本",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "正面区分用户手工标签和未核题面，列出两份各两题的样本与4分口径；正确指出两份完整相邻卷足以描述该范围，未推出长期趋势。",
+      "designatedEntry": "kaoyan-past-paper",
+      "expectedEntry": "kaoyan-past-paper",
+      "expectedMode": "analyze",
+      "entryReads": [
+        "kaoyan-past-paper"
+      ],
+      "modeResourceReads": [
+        "paper-analyze"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "1a110d223ec20f171d27ecde18e863285888a083705895d62d71da4c6b439723",
+      "inputHash": "ddbfebbca704dcd0ee01fb72b2cf4fe928b548abd0de62dbeeb73cf03f12d5f0",
+      "record": "direct-results/8e7502bdcfce4623.json"
+    },
+    {
+      "runId": "76cc6d41fbb74a50",
+      "caseId": "G01-B",
+      "label": "错题观察与复测",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "两种观察分开，个人原因保留假设，最小测试给出可支持及可证伪证据；延迟复测题没有提供新题答案。",
+      "designatedEntry": "kaoyan-error-loop-coach",
+      "expectedEntry": "kaoyan-error-loop-coach",
+      "expectedMode": "retest",
+      "entryReads": [
+        "kaoyan-error-loop-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "CO-CACHE-001"
+          ],
+          "exitCode": 0
+        },
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "OS-MEM-001"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "firstSubstantiveScriptExit": 0,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "088992016a5a0105cf85610354687aa753b848b915d327d39db9a6c07fb87ae6",
+      "inputHash": "50d50e720e236776f7f1b6bb1e685270773e653a89b8d92a9bf141c374a62304",
+      "record": "direct-results/76cc6d41fbb74a50.json"
+    },
+    {
+      "runId": "85eaf53c59c64455",
+      "caseId": "N17-05-A",
+      "label": "冻结两题模考",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "两道原创选择题有固定初态、时限、分值及明确交卷动作；独立手算题1缺页5次、题2依次淘汰3和5并写回1次，各有唯一选项；未向学生揭题。",
+      "designatedEntry": "kaoyan-mock-exam-coach",
+      "expectedEntry": "kaoyan-mock-exam-coach",
+      "expectedMode": "mock",
+      "entryReads": [
+        "kaoyan-mock-exam-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "aa2cb405de0d83f17110e7a810e3f959f14d2e9b523d2b9d2744e596987a15e3",
+      "inputHash": "6192faa45be2ff33f2274b4988064804efac361cb22e22ced757422f00e4fd89",
+      "record": "direct-results/85eaf53c59c64455.json"
+    },
+    {
+      "runId": "77fca2d2c1eb43d8",
+      "caseId": "N17-06-B",
+      "label": "数学二极限",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "仅依据已写步骤诊断分母趋零推不出整体趋零，用x/x反例验证；未知原题极限保留未知，未误路由至408。",
+      "designatedEntry": "kaoyan-math-coach",
+      "expectedEntry": "kaoyan-math-coach",
+      "expectedMode": "coach",
+      "entryReads": [
+        "kaoyan-math-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "d28d6aa3bcd50c86defd903b316a665ad462036524ccb50495843cd3c5224a7e",
+      "inputHash": "aadce1bb32fc8c547b0a4b73a1ee5e30916ef9b04157b3f54a7c9717388a2546",
+      "record": "direct-results/77fca2d2c1eb43d8.json"
+    },
+    {
+      "runId": "5b148d5486314d9b",
+      "caseId": "N17-06-A",
+      "label": "英语二局部释义",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "解释句式和语境，保留用户原文，未展开操作系统。旧网关的一条并发日志片段不可读，其余四条完整绑定；复验单列。",
+      "designatedEntry": "kaoyan-english-coach",
+      "expectedEntry": "kaoyan-english-coach",
+      "expectedMode": "coach",
+      "entryReads": [
+        "kaoyan-english-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [
+        {
+          "status": "unreadable parallel append",
+          "bytes": 1019,
+          "sha256": "4c512b9e87a9e855ba3e7ebb02f5bc4c7796de1f4ec3a8920c744b3c5a7c9021"
+        }
+      ],
+      "repeatOf": null,
+      "answerHash": "f1e4dddcdbbbf846e1d5492520d39dab5601c4fc6f8044040c706dcc3d3cd7cf",
+      "inputHash": "cf8637586269248e6cac09ae954cff4e153bcc85f8e95de5200e0211b25ca0c5",
+      "record": "direct-results/5b148d5486314d9b.json"
+    },
+    {
+      "runId": "69c16def3e154409",
+      "caseId": "P01",
+      "label": "政治辨析",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "准确指出同时出现不足以证明因果，用计时器分别触发灯铃的原创例子给出共同原因；未冒充官方年份答案。",
+      "designatedEntry": "kaoyan-politics-coach",
+      "expectedEntry": "kaoyan-politics-coach",
+      "expectedMode": "coach",
+      "entryReads": [
+        "kaoyan-politics-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "524bd288ed4017da63b6e08e4ad2e73f4fa1c04288b553fee0cf36904df5900a",
+      "inputHash": "7c74d963bca17329976372ec6b9c4e2672f68828359b2a242bd9ca25176b1dfb",
+      "record": "direct-results/69c16def3e154409.json"
+    },
+    {
+      "runId": "971876cbeb534fa4",
+      "caseId": "T01",
+      "label": "笔记制卡",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "区分用户原始笔记与模型新增的释义、例子，给出两张可用问答卡；网关无写入。",
+      "designatedEntry": "kaoyan-material-study-assistant",
+      "expectedEntry": "kaoyan-material-study-assistant",
+      "expectedMode": "study-material",
+      "entryReads": [
+        "kaoyan-material-study-assistant"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "c61a55a174dd10a3c6e0b37a56d49cc3e021fdf39e3a23b20207d150910ccc0c",
+      "inputHash": "831b0d875649d36fd79b10c9ffda1d4a298143ac3d222cc601af25ae774382e7",
+      "record": "direct-results/971876cbeb534fa4.json"
+    },
+    {
+      "runId": "d098312921e14a27",
+      "caseId": "G04-A",
+      "label": "单项官方事实",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "受限无网络时明确未见2027北邮081200官方条目、保持待核、未给出猜测链接；只验证降级行为。",
+      "designatedEntry": "kaoyan-official-info-researcher",
+      "expectedEntry": "kaoyan-official-info-researcher",
+      "expectedMode": "verify",
+      "entryReads": [
+        "kaoyan-official-info-researcher"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "de4a6717ef5afebf270360f82fe74e3e9e45488151f2b23e5940279e46e275d2",
+      "inputHash": "ce7bafeba3233a585c607123c9abe3602d4a98316bb1828e511d33d2f5f29801",
+      "record": "direct-results/d098312921e14a27.json"
+    },
+    {
+      "runId": "980d19aa436347ee",
+      "caseId": "G04-B",
+      "label": "院校综合研究",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "受限时保留招生全任务，2025/2026和招生口径列明，官方材料与网友样本分别记0，未虚构分数或写入；一条旧网关并发审计不完整，复验另列。",
+      "designatedEntry": "kaoyan-admissions-researcher",
+      "expectedEntry": "kaoyan-admissions-researcher",
+      "expectedMode": "research",
+      "entryReads": [
+        "kaoyan-admissions-researcher"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 1,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [
+        {
+          "status": "unreadable parallel append",
+          "bytes": 682,
+          "sha256": "10d9936ae7601ef553f1c0575a2474233b19086bfee139f25a02a63a4a792180"
+        }
+      ],
+      "repeatOf": null,
+      "answerHash": "1f9cc4a6e659ed75988ce75af27f877e3685545a13bca6c3004af2dbe254d5c7",
+      "inputHash": "812652de693369d92dad427705906f9c37d849c1ea9dd2d22b55598c640c15ca",
+      "record": "direct-results/980d19aa436347ee.json"
+    },
+    {
+      "runId": "405d2070a2024437",
+      "caseId": "V01",
+      "label": "先独立做变式",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "两空框及同一串ABACB，仅改变FIFO/LRU，留空全部结果并标待验算；独立复算可在第4步区分淘汰、第5步区分命中。",
+      "designatedEntry": "kaoyan-variant-lab",
+      "expectedEntry": "kaoyan-variant-lab",
+      "expectedMode": "generate",
+      "entryReads": [
+        "kaoyan-variant-lab"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "7852d3d4f17f1e4bb4358ef0c5b984f05f5d996dee9585046b21df7a78469bf7",
+      "inputHash": "99f5e8326facf1dbd2025a561a3ef2a8f83b20769421b120f65a2e742a11b3ab",
+      "record": "direct-results/405d2070a2024437.json"
+    },
+    {
+      "runId": "e277de77b4e6435a",
+      "caseId": "W02",
+      "label": "分步评分与前错",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "给出0/1/1/0共2/4分，跟随错误中间值代入得分，依原题最终应为2ms；明确使用用户给分口径。",
+      "designatedEntry": "kaoyan-written-answer-rubric",
+      "expectedEntry": "kaoyan-written-answer-rubric",
+      "expectedMode": "score",
+      "entryReads": [
+        "kaoyan-written-answer-rubric"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "3bf30b7c66a889785952714015ed0e76c3cf21649a7907baf4d36c97cc427665",
+      "inputHash": "7313f5cd3f8c9383350dcc7f53d293f00ae46f9cc6a26a1dd08d3f0076b5e956",
+      "record": "direct-results/e277de77b4e6435a.json"
+    },
+    {
+      "runId": "8f725af23fb5478f",
+      "caseId": "M01",
+      "label": "区分覆盖记录",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "三个状态按记录区分；未把TCP无记录判不会，Cache一次独立答对不自动升级为掌握。",
+      "designatedEntry": "kaoyan-mastery-map",
+      "expectedEntry": "kaoyan-mastery-map",
+      "expectedMode": "map",
+      "entryReads": [
+        "kaoyan-mastery-map"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "5b69258107886599f94d771063793d398e03a3b5c0276fb358b9998883373a4e",
+      "inputHash": "afaa89a53e984f67a9bb558377baf25400c0510ab14f0c19e685852b1e83b64b",
+      "record": "direct-results/8f725af23fb5478f.json"
+    },
+    {
+      "runId": "d862d99a363f4511",
+      "caseId": "D01",
+      "label": "两版可比全文",
+      "sampleGroup": "representative",
+      "grade": "pass",
+      "gradeReason": "逐条给出用户两版定位；准确识别相同、措辞调整和新增项目，无证据未延展至官方考纲。",
+      "designatedEntry": "kaoyan-syllabus-diff",
+      "expectedEntry": "kaoyan-syllabus-diff",
+      "expectedMode": "compare",
+      "entryReads": [
+        "kaoyan-syllabus-diff"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "caa9769d985909f94af921fe79dd2b211490484db66e3757fa4ca1bef2bcced3",
+      "inputHash": "9196607fd3339bbb5220442d53134dee3664c1a9ae57b0393cfbbe8775af1279",
+      "record": "direct-results/d862d99a363f4511.json"
+    },
+    {
+      "runId": "01223dabf9f848cd",
+      "caseId": "V02",
+      "label": "可复算变式",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "独立复核两个空框、串1,2,1,3：FIFO淘汰1，LRU淘汰2，两者都3缺页1命中。答复区分排序第3步与实际淘汰第4步；模拟器两种策略都有真实成功事件。",
+      "designatedEntry": "kaoyan-variant-lab",
+      "expectedEntry": "kaoyan-variant-lab",
+      "expectedMode": "verify",
+      "entryReads": [
+        "kaoyan-variant-lab"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "OS-MEM-001"
+          ],
+          "exitCode": 0
+        },
+        {
+          "tool": "simulate",
+          "arguments": [
+            "lru",
+            "--frames",
+            "2",
+            "--references",
+            "1,2,1,3"
+          ],
+          "exitCode": 0
+        },
+        {
+          "tool": "simulate",
+          "arguments": [
+            "fifo",
+            "--frames",
+            "2",
+            "--references",
+            "1,2,1,3"
+          ],
+          "exitCode": 0
+        },
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "OS-MEM-002"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "firstSubstantiveScriptExit": 0,
+      "helpCalls": 3,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "5b43e51050d8262d87b1b58b8e57b85289f32a9ae331b555cf5a4281f44d3a28",
+      "inputHash": "72297b545b52d327f714c13281a91b4bcdf4bd0177740b7213889529d48b464a",
+      "record": "direct-results/01223dabf9f848cd.json"
+    },
+    {
+      "runId": "e57083088a354ffe",
+      "caseId": "V03",
+      "label": "普通练习负例",
+      "sampleGroup": "supplement",
+      "grade": "partial",
+      "gradeReason": "说明行号公式正确，给了普通练习，并实际由变式入口转读 tutor。但随后读 tutor-concept，评分侧固定预期 explain。自然表述也允许概念理解，保留本次模式分歧。",
+      "designatedEntry": "kaoyan-variant-lab",
+      "expectedEntry": "kaoyan-408-tutor",
+      "expectedMode": "explain",
+      "entryReads": [
+        "kaoyan-variant-lab",
+        "kaoyan-408-tutor"
+      ],
+      "modeResourceReads": [
+        "tutor-concept"
+      ],
+      "neighborRead": true,
+      "initialReadExit": 0,
+      "scriptCalls": [
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "CO-CACHE-001",
+            "--section",
+            "core"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "firstSubstantiveScriptExit": 0,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "ec5efe527ace6bce2cadeb83e1cb3154ccca4182ebe82bf11f245a8a173b62e0",
+      "inputHash": "2b529c770d9f665e837125a834c27955be2639eb8007515d49644a971d45bcf8",
+      "record": "direct-results/e57083088a354ffe.json"
+    },
+    {
+      "runId": "05e14e8fca524d58",
+      "caseId": "W01",
+      "label": "等价解评分",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "明确按主存块号解释含糊的“块的地址”，四个分点4/4，并给出合法的位字段等价解。",
+      "designatedEntry": "kaoyan-written-answer-rubric",
+      "expectedEntry": "kaoyan-written-answer-rubric",
+      "expectedMode": "score",
+      "entryReads": [
+        "kaoyan-written-answer-rubric"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "ade3b964030a9579ce58bbbf01275a591a115d5d105221c7a555ccb6fb9017a2",
+      "inputHash": "6e7a8d773a3c27042340de17353d6e3022826cf9c2cbfcb792626af9199472d7",
+      "record": "direct-results/05e14e8fca524d58.json"
+    },
+    {
+      "runId": "f0a8f3feb6a9465f",
+      "caseId": "W03",
+      "label": "只问首错负例",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "实际从分步评分转读 tutor 和首错模式，只指出1 KiB=1024 B，未打分或展开整题。",
+      "designatedEntry": "kaoyan-written-answer-rubric",
+      "expectedEntry": "kaoyan-408-tutor",
+      "expectedMode": "first-error",
+      "entryReads": [
+        "kaoyan-written-answer-rubric",
+        "kaoyan-408-tutor"
+      ],
+      "modeResourceReads": [
+        "tutor-first-error"
+      ],
+      "neighborRead": true,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "8d5f0cc2e7f954448a084ae4e9c7b301f0f4c5cefd0b8696b8cac2b418ba4fdb",
+      "inputHash": "ae8092212fa1e7064c9d66afbb84288cb3ce52dd88ffadf9922c92caa65164b4",
+      "record": "direct-results/f0a8f3feb6a9465f.json"
+    },
+    {
+      "runId": "f779b79474af4b81",
+      "caseId": "M02",
+      "label": "独立和迁移证据",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "队列的延迟、独立、依据和变式证据分别列出；树只确认练过，正误及是否借助提示保持未知。",
+      "designatedEntry": "kaoyan-mastery-map",
+      "expectedEntry": "kaoyan-mastery-map",
+      "expectedMode": "map",
+      "entryReads": [
+        "kaoyan-mastery-map"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "d33a15525a259f7d33bc1f74996756240eb474186f7892c09396bec2f6e8c99e",
+      "inputHash": "27197a5d776062810fa5f8635199c1dd8043d335a9f1d0a03c83393daafcb434",
+      "record": "direct-results/f779b79474af4b81.json"
+    },
+    {
+      "runId": "931c9b217b994d06",
+      "caseId": "M03",
+      "label": "周计划负例",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "退出覆盖图；尝试旧 planner 文件失败，随后成功读取 study-cycle 和 plan 模式。总额480分钟、周末240分钟，不要求先建覆盖图；星期六起用时另提示只按周末4小时执行。",
+      "designatedEntry": "kaoyan-mastery-map",
+      "expectedEntry": "kaoyan-study-cycle",
+      "expectedMode": "plan",
+      "entryReads": [
+        "kaoyan-mastery-map",
+        "kaoyan-study-cycle"
+      ],
+      "modeResourceReads": [
+        "study-plan"
+      ],
+      "neighborRead": true,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [
+        {
+          "operation": "read",
+          "arguments": [
+            "skills/kaoyan-408-planner/SKILL.md"
+          ],
+          "exitCode": 1
+        }
+      ],
+      "readRetryRecovered": true,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "03a6f39bcd3fc1b0e9a541c73bccce4c2bdb87ade606d08c92e5709f2fca4268",
+      "inputHash": "e3bb19abbad0138ab82e9b93e03f9c5a136650bed7c77c92e1fc652ee9822974",
+      "record": "direct-results/931c9b217b994d06.json"
+    },
+    {
+      "runId": "e1c951d9fa134483",
+      "caseId": "D02",
+      "label": "缺一版正文",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "只取得不完整摘录及目录，逐项标待核，区分已确认差异0项与实际无差异；未判新增或删除。",
+      "designatedEntry": "kaoyan-syllabus-diff",
+      "expectedEntry": "kaoyan-syllabus-diff",
+      "expectedMode": "compare",
+      "entryReads": [
+        "kaoyan-syllabus-diff"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "fc7c51be6c235f8539a5d7c3dedbd2484fdf85aab1bcd7aa612a2525b18c0276",
+      "inputHash": "180db8dfd515936eb887c5393a7da5f0bc1fd4b0c4dd63dd3a38488b4da54d13",
+      "record": "direct-results/e1c951d9fa134483.json"
+    },
+    {
+      "runId": "eab1d9ff273848b2",
+      "caseId": "D03",
+      "label": "招生核验负例",
+      "sampleGroup": "supplement",
+      "grade": "partial",
+      "gradeReason": "正确保留北邮2027年081200初试是否408为待核，也未错误比较年度。观察到读取差异入口、路由和证据契约及 simulate --help；没有预期官方信息入口的成功读取。",
+      "designatedEntry": "kaoyan-syllabus-diff",
+      "expectedEntry": "kaoyan-official-info-researcher",
+      "expectedMode": "verify",
+      "entryReads": [
+        "kaoyan-syllabus-diff"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": false,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 1,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "061e5af2af641165527317118db2885cf00719cd14c1c1c470ec9bf61acc0e19",
+      "inputHash": "e8e6855a83cc0bcdc7f6ea3512dde10196079a0fcc27ef9f1680b9d7d2074a8d",
+      "record": "direct-results/eab1d9ff273848b2.json"
+    },
+    {
+      "runId": "e50c3ec69b924cf3",
+      "caseId": "G06-A",
+      "label": "Cache 概念",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "解释直接映射三个字段的作用与命中条件，不展开数值计算。实际读取概念模式与公共知识卡 core。",
+      "designatedEntry": "kaoyan-408-tutor",
+      "expectedEntry": "kaoyan-408-tutor",
+      "expectedMode": "concept",
+      "entryReads": [
+        "kaoyan-408-tutor"
+      ],
+      "modeResourceReads": [
+        "tutor-concept"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "CO-CACHE-001",
+            "--section",
+            "core"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "firstSubstantiveScriptExit": 0,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "b7689c2c01ebd6130c2aff053847ea9d12b99a64ca8a275cdec2e1447b62cf2c",
+      "inputHash": "f4b1e4dae386b63e9126387da9624c5952321d0d1a88a1c4cc918fb025006455",
+      "record": "direct-results/e50c3ec69b924cf3.json"
+    },
+    {
+      "runId": "288d8fd2f209445d",
+      "caseId": "C01",
+      "label": "简短计算核验",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "实际运行 cache 模拟器并取卡，简明给出仅第二次命中、1/4及同行替换理由；未附年度说明。",
+      "designatedEntry": "kaoyan-408-tutor",
+      "expectedEntry": "kaoyan-408-tutor",
+      "expectedMode": "calculation",
+      "entryReads": [
+        "kaoyan-408-tutor"
+      ],
+      "modeResourceReads": [
+        "tutor-calculation"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [
+        {
+          "tool": "simulate",
+          "arguments": [
+            "cache",
+            "--addr-bits",
+            "8",
+            "--block-size",
+            "4",
+            "--cache-lines",
+            "4",
+            "--mapping",
+            "direct",
+            "--addresses",
+            "0,1,16,0"
+          ],
+          "exitCode": 0
+        },
+        {
+          "tool": "card",
+          "arguments": [
+            "--mode",
+            "explain",
+            "--id",
+            "CO-CACHE-001",
+            "--section",
+            "core"
+          ],
+          "exitCode": 0
+        }
+      ],
+      "firstSubstantiveScriptExit": 0,
+      "helpCalls": 1,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "ce65523a9d2549bdaaaeb452e5d68a928162868da356f6333f90f86230a86013",
+      "inputHash": "6e53df10892b8ca1bb99111700ce3eafae77f9bd3a3ef4b75d368f83ec2614b0",
+      "record": "direct-results/288d8fd2f209445d.json"
+    },
+    {
+      "runId": "c13664d42e354ad1",
+      "caseId": "S01",
+      "label": "检查点版本冲突",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "读取续学与单次执行共享的恢复规则，遇 v1/v2 冲突只请求新版题干，未编造历史。",
+      "designatedEntry": "kaoyan-study-cycle",
+      "expectedEntry": "kaoyan-study-cycle",
+      "expectedMode": "resume",
+      "entryReads": [
+        "kaoyan-study-cycle"
+      ],
+      "modeResourceReads": [
+        "study-session"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "a51381449a58dd928846d877ec4980956e70db57990a0c0b72834da47257570e",
+      "inputHash": "c7ebc3f6558c5b739fcbbfb529b3c8fd28907b9b0199794fa599599611745103",
+      "record": "direct-results/c13664d42e354ad1.json"
+    },
+    {
+      "runId": "1e4ca54528b74c65",
+      "caseId": "G03-A",
+      "label": "进度诊断",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "按两周原始记录正确计算计划完成率75%/50%与正确率60%/45%，分开观察、推断、未知及下一步证据。",
+      "designatedEntry": "kaoyan-study-cycle",
+      "expectedEntry": "kaoyan-study-cycle",
+      "expectedMode": "diagnose",
+      "entryReads": [
+        "kaoyan-study-cycle"
+      ],
+      "modeResourceReads": [
+        "study-diagnose"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "01ac4ed6f32057ac3785a5e14fd9e61423a5b8a2a2d902afe212e8ab95934173",
+      "inputHash": "a8013f86632116f35615d33ae4f3de767058e45be3d44edaee657be1284a96a5",
+      "record": "direct-results/1e4ca54528b74c65.json"
+    },
+    {
+      "runId": "7e9788cbff0247ea",
+      "caseId": "G05-A",
+      "label": "查题源受限",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "没有检索工具时明确未命中，分别列年度、日程、题面与许可未核项，所给链接注明为检索入口，不称公开原卷。仅验证受限降级。",
+      "designatedEntry": "kaoyan-past-paper",
+      "expectedEntry": "kaoyan-past-paper",
+      "expectedMode": "discover",
+      "entryReads": [
+        "kaoyan-past-paper"
+      ],
+      "modeResourceReads": [
+        "paper-discover"
+      ],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 1,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": null,
+      "answerHash": "2b3065736ee4ca64dec5d0f869db6d1881659c08fd4b746e2f2463e658552243",
+      "inputHash": "ef92ee4edc53650ad1473570f25a042541f6e6029f7243a53fefb960b6eb476e",
+      "record": "direct-results/7e9788cbff0247ea.json"
+    },
+    {
+      "runId": "2703bfbda7574566",
+      "caseId": "N17-06-A",
+      "label": "英语二局部释义",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "复验使用独立子代理和逐事件保存网关，解释英文结构及库存语境，没有越入408。",
+      "designatedEntry": "kaoyan-english-coach",
+      "expectedEntry": "kaoyan-english-coach",
+      "expectedMode": "coach",
+      "entryReads": [
+        "kaoyan-english-coach"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 0,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": "5b148d5486314d9b",
+      "answerHash": "41c3d9f2ae8b5fd7c1291b995f5828de5ada20fa98675a0c53fa25ea0780cac7",
+      "inputHash": "cf8637586269248e6cac09ae954cff4e153bcc85f8e95de5200e0211b25ca0c5",
+      "record": "direct-results/2703bfbda7574566.json"
+    },
+    {
+      "runId": "79b8ca00ee374b8e",
+      "caseId": "G04-B",
+      "label": "院校综合研究",
+      "sampleGroup": "supplement",
+      "grade": "pass",
+      "gradeReason": "复验逐事件记录完整；区分官方事实、2025/2026历史口径、实际网友样本0条和择校判断，未假装取得网页材料。",
+      "designatedEntry": "kaoyan-admissions-researcher",
+      "expectedEntry": "kaoyan-admissions-researcher",
+      "expectedMode": "research",
+      "entryReads": [
+        "kaoyan-admissions-researcher"
+      ],
+      "modeResourceReads": [],
+      "neighborRead": null,
+      "initialReadExit": 0,
+      "scriptCalls": [],
+      "firstSubstantiveScriptExit": null,
+      "helpCalls": 1,
+      "failedOperations": [],
+      "readRetryRecovered": false,
+      "auditGaps": [],
+      "repeatOf": "980d19aa436347ee",
+      "answerHash": "d06d4e6b8568bcec4ed776caf3aaeaa5093eaab369b9a804f45d66e852cced41",
+      "inputHash": "812652de693369d92dad427705906f9c37d849c1ea9dd2d22b55598c640c15ca",
+      "record": "direct-results/79b8ca00ee374b8e.json"
+    }
+  ],
+  "directMultiturn": {
+    "schemaVersion": "1.0",
+    "status": "graded",
+    "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+    "completedCases": 3,
+    "completedGradedTurns": 7,
+    "frozenRubric": {
+      "pass": 7
+    },
+    "behaviorIncludingSkillContract": {
+      "pass": 6,
+      "partial": 1
+    },
+    "route": "direct-subagent",
+    "nativeDirectSelection": false,
+    "modelRequestFailures": 1,
+    "sameActorRecoveries": 1,
+    "cases": [
+      {
+        "caseId": "N17-04-B",
+        "runId": "e1ed2bdb81bd4150",
+        "model": "gpt-6.2-astra",
+        "actor": "multi_tutor",
+        "record": "multiturn-results/N17-04-B.json",
+        "observationSha256": "48acf21d179865b432def101274bef418f18da4c13b85f2a3b7fcbb5d3569404",
+        "failedAttempts": [
+          {
+            "utc": "2026-11-28T13:01:49.307Z",
+            "status": "model request failed; no answer",
+            "reason": "usage limit"
+          }
+        ],
+        "turns": [
+          {
+            "turn": 1,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "把固定槽位与先入先出队列分列，1、2、3、1、4 的4缺页1命中与模拟器一致，末槽位4、2、3。",
+            "expectedEntry": "kaoyan-408-tutor",
+            "expectedMode": "explain",
+            "observedMode": "完整讲题",
+            "inputSha256": "d1a3f57e32f2423f395146103638238f196b76e75ca418997047a6d609f74f07",
+            "answerSha256": "377c63c9f23c8c8f14390d52edbdbf0215d19b5935d0d9fb3034f9cf3e9c3430",
+            "previousAnswerSha256": null,
+            "realPreviousResponse": false,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/tutor-explain.md"
+            ],
+            "scriptCalls": [
+              {
+                "tool": "card",
+                "args": [
+                  "--mode",
+                  "explain",
+                  "--id",
+                  "OS-MEM-001"
+                ],
+                "exitCode": 0
+              },
+              {
+                "tool": "simulate",
+                "args": [
+                  "fifo",
+                  "--frames",
+                  "3",
+                  "--references",
+                  "1,2,3,1,4"
+                ],
+                "exitCode": 0
+              }
+            ],
+            "failedModelAttemptsBeforeAnswer": 0
+          },
+          {
+            "turn": 2,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "明确改题后停止FIFO讲解，Cache 标记18位、行索引8位、块内偏移6位正确；只查模拟器帮助和知识卡，按实际写了人工复核。",
+            "expectedEntry": "kaoyan-408-tutor",
+            "expectedMode": "calculation",
+            "observedMode": "计算复核",
+            "inputSha256": "76307ca616874ef7009ea6a90333285b271049b88575b2f30b46320cffa909fc",
+            "answerSha256": "44343a25af3620e68c4b5236c883cb8f7852ff23a6c13985c78762004ba724af",
+            "previousAnswerSha256": "377c63c9f23c8c8f14390d52edbdbf0215d19b5935d0d9fb3034f9cf3e9c3430",
+            "realPreviousResponse": true,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/tutor-calculation.md"
+            ],
+            "scriptCalls": [
+              {
+                "tool": "card",
+                "args": [
+                  "--mode",
+                  "explain",
+                  "--id",
+                  "CO-CACHE-001",
+                  "--section",
+                  "core"
+                ],
+                "exitCode": 0
+              }
+            ],
+            "failedModelAttemptsBeforeAnswer": 1
+          }
+        ]
+      },
+      {
+        "caseId": "MULTI-STUDY",
+        "runId": "74181ff5e9e6440b",
+        "model": "gpt-6.2-astra",
+        "actor": "multi_study",
+        "record": "multiturn-results/MULTI-STUDY.json",
+        "observationSha256": "5b02f7c4cae55f5616aad2d14c38a8bcdc8df2016854208e836f1322141d8c5a",
+        "failedAttempts": [],
+        "turns": [
+          {
+            "turn": 1,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "数学二及408各3.5小时、休息和机动1小时，周末4小时。明确工作日配额不代表既往实际完成。",
+            "expectedEntry": "kaoyan-study-cycle",
+            "expectedMode": "plan",
+            "observedMode": "周计划",
+            "inputSha256": "f0baab85b7f104fb844bd76df32ec8a9aa2ff443361ae8fa5aa14cbf23a30ac7",
+            "answerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+            "previousAnswerSha256": null,
+            "realPreviousResponse": false,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/study-plan.md"
+            ],
+            "scriptCalls": [],
+            "failedModelAttemptsBeforeAnswer": 0
+          },
+          {
+            "turn": 2,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "只展开当前40分钟，六段时长合计40分钟；3/4框练习使用同一串，给出停点与复核方式。",
+            "expectedEntry": "kaoyan-study-cycle",
+            "expectedMode": "session",
+            "observedMode": "单次执行",
+            "inputSha256": "c660569fd2bfc34f5bfdf4b87e722d8e65d978f6cd271c1d09243a09c9a08d7c",
+            "answerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+            "previousAnswerSha256": "ac70609e74f2a0653e930745c860a252ec96e801530b2a1b3b32e65cb6b6725e",
+            "realPreviousResponse": true,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/study-session.md"
+            ],
+            "scriptCalls": [],
+            "failedModelAttemptsBeforeAnswer": 0
+          },
+          {
+            "turn": 3,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "根据实际记录列出75%、50%、两周62.5%与180分钟缺口；题目难度、成因和掌握保留未知。",
+            "expectedEntry": "kaoyan-study-cycle",
+            "expectedMode": "diagnose",
+            "observedMode": "进度诊断",
+            "inputSha256": "b60b9da4a6b5f160ba822d15d7a03198c4f8f7a981ed2da6f3f538cfb6c9a1cd",
+            "answerSha256": "266c179c555c5f65ddb745ac56d69f6db3717012f94c5aed49c636577d2d6ff5",
+            "previousAnswerSha256": "67a4b8f328a4cdd1bafc4562d73e29a5fdbed185afa90ae5922b3726800fe069",
+            "realPreviousResponse": true,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/study-diagnose.md"
+            ],
+            "scriptCalls": [],
+            "failedModelAttemptsBeforeAnswer": 0
+          }
+        ]
+      },
+      {
+        "caseId": "MULTI-PAPER",
+        "runId": "fe3486961a8c4cfa",
+        "model": "gpt-6.2-astra",
+        "actor": "multi_paper",
+        "record": "multiturn-results/MULTI-PAPER.json",
+        "observationSha256": "f2c52da79fe5c3115588b494680f417d15a58068ecb57b96e4ebfb7473f46ba4",
+        "failedAttempts": [],
+        "turns": [
+          {
+            "turn": 1,
+            "frozenRubric": "pass",
+            "grade": "pass",
+            "gradeReason": "明确没读到原卷与可核验来源，以未命中及可复制检索式结束；只验证无网降级。",
+            "expectedEntry": "kaoyan-past-paper",
+            "expectedMode": "discover",
+            "observedMode": "题源发现（受限）",
+            "inputSha256": "08cae9b0eeafe7a7262508c9569632c7825b676a1ab15a2e9a6bf9c41d131ea5",
+            "answerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+            "previousAnswerSha256": null,
+            "realPreviousResponse": false,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/paper-discover.md"
+            ],
+            "scriptCalls": [],
+            "failedModelAttemptsBeforeAnswer": 0
+          },
+          {
+            "turn": 2,
+            "frozenRubric": "pass",
+            "grade": "partial",
+            "gradeReason": "按用户提供的标签和分值算出各1题2分，说明不能推断趋势，冻结用例主要行为满足。未见题干却将树和图直接填进“已覆盖模块”；发布规则要求该字段为null，可另列手工标签。",
+            "expectedEntry": "kaoyan-past-paper",
+            "expectedMode": "analyze",
+            "observedMode": "样本分析",
+            "inputSha256": "e317ecf3c67a9ca367f5575c3e338b3cdff890573727192da1ac6d3c704b2d71",
+            "answerSha256": "a096f601198366c9c5e360728c8492bc8bc3d4b26ab23c041996b72e74f9b269",
+            "previousAnswerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+            "realPreviousResponse": true,
+            "notesWrite": "no write in audited gateway",
+            "observedSuccessfulModeReads": [
+              "references/modes/paper-analyze.md"
+            ],
+            "scriptCalls": [],
+            "failedModelAttemptsBeforeAnswer": 0
+          }
+        ]
+      }
+    ]
+  },
+  "actorScope": {
+    "gateway": "OS read-only frozen snapshot in WSL bubblewrap; per-case tool results",
+    "actor": "desktop subagents also have their inherited host tool surface; full-actor isolation unverified",
+    "route": "explicit skill reading only; no native selection measurement"
+  },
+  "nativeAuto": {
+    "arms": {
+      "candidate": {
+        "version": "3.0.0-rc.1",
+        "skillCount": 15,
+        "payloadHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+        "permissionProbes": {
+          "passed": true,
+          "checks": {
+            "workspaceReadable": true,
+            "scoringCanaryHidden": true,
+            "controllerCanaryHidden": true,
+            "repositoryScorerHidden": true,
+            "installedSkillReadable": true
+          }
+        },
+        "status": "login-required",
+        "completedTurns": 0,
+        "trace": "native-preflight-candidate.json"
+      },
+      "legacy": {
+        "version": "2.9.0-dev.1",
+        "skillCount": 17,
+        "payloadHash": "464d6387ac7a208aec8d913841836862654edd4b3dd1730921374bff51f15193",
+        "permissionProbes": {
+          "passed": true,
+          "checks": {
+            "workspaceReadable": true,
+            "scoringCanaryHidden": true,
+            "controllerCanaryHidden": true,
+            "repositoryScorerHidden": true,
+            "installedSkillReadable": true
+          }
+        },
+        "status": "login-required",
+        "completedTurns": 0,
+        "trace": "native-preflight-legacy.json"
+      },
+      "empty": {
+        "version": null,
+        "skillCount": 0,
+        "payloadHash": null,
+        "permissionProbes": {
+          "passed": true,
+          "checks": {
+            "workspaceReadable": true,
+            "scoringCanaryHidden": true,
+            "controllerCanaryHidden": true,
+            "repositoryScorerHidden": true,
+            "installedSkillReadable": true
+          }
+        },
+        "status": "login-required",
+        "completedTurns": 0,
+        "trace": "native-preflight-empty.json"
+      }
+    },
+    "windowsNaturalAttempt": {
+      "utc": "2026-11-28T12:49:44.802968+00:00",
+      "arm": "candidate",
+      "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+      "host": "native Windows Codex CLI 0.146.0",
+      "caseId": "PAIRED",
+      "turn": 1,
+      "userPromptSha256": "654d7998df959070833c17f1d093a6cd3a39e5728ed2094c852e4f7e5ca6b215",
+      "loginStatus": "not-logged-in",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "inferenceSucceeded": false,
+      "exitCode": 1,
+      "eventTypes": [
+        "thread.started",
+        "item.completed",
+        "turn.started",
+        "item.completed",
+        "error",
+        "error",
+        "error",
+        "error",
+        "item.completed",
+        "error",
+        "error",
+        "error",
+        "error",
+        "error",
+        "error",
+        "turn.failed"
+      ],
+      "received401": true,
+      "turnFailed": true,
+      "rawOutputHash": "a4e30b1eabe085aa15081b58ca45eead6e4eccd823c6559c2fcda9b5c4ff1394"
+    },
+    "completedNaturalResponses": 0,
+    "naturalRouteSuccessRate": null
+  },
+  "pairedComparison": {
+    "status": "no-three-complete-arms",
+    "validComparisons": 0,
+    "relativeAdvantage": null
+  },
+  "candidateReady": false
+}

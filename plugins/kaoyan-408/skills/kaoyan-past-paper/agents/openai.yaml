@@ -1,0 +1,4 @@
+interface:
+  display_name: "考研真题查找与分析"
+  short_description: "核对真题来源、题面和许可，按实际可比样本分析试卷结构与变化"
+  default_prompt: "使用 $kaoyan-past-paper 帮我核实这两份试卷的来源，只对可比的可读部分分析覆盖。"

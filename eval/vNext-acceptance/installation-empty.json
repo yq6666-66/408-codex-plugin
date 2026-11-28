@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "utc": "2026-11-28T12:32:32.699805+00:00",
+  "cli": "codex-cli 0.146.0",
+  "arm": "empty",
+  "steps": [],
+  "initialVersion": null,
+  "state": {
+    "installed": false,
+    "enabled": false,
+    "version": null,
+    "skills": [],
+    "treeHash": null
+  },
+  "modelSession": "not-started"
+}

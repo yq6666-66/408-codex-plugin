@@ -16,7 +16,7 @@ from zipfile import ZipInfo
 
 PLUGIN_RELATIVE_PATH = PurePosixPath("plugins/kaoyan-408")
 
-EXPECTED_SKILLS = {
+PUBLISHED_29_SKILLS = {
     "408-error-diagnosis",
     "408-concept-followup",
     "408-calculation-check",
@@ -34,6 +34,23 @@ EXPECTED_SKILLS = {
     "kaoyan-material-study-assistant",
     "kaoyan-official-info-researcher",
     "kaoyan-admissions-researcher",
+}
+
+RETIRED_SKILL_IDS = {
+    "408-error-diagnosis", "408-concept-followup", "408-calculation-check",
+    "kaoyan-408-planner", "kaoyan-review-executor", "kaoyan-progress-diagnostician",
+    "kaoyan-past-paper-searcher", "kaoyan-past-paper-analyst",
+}
+EXPECTED_SKILLS = (PUBLISHED_29_SKILLS - RETIRED_SKILL_IDS) | {
+    "kaoyan-study-cycle", "kaoyan-past-paper", "kaoyan-variant-lab",
+    "kaoyan-written-answer-rubric", "kaoyan-mastery-map", "kaoyan-syllabus-diff",
+}
+CANDIDATE_RESOURCES = {
+    "modes/tutor-explain.md", "modes/tutor-first-error.md",
+    "modes/tutor-concept.md", "modes/tutor-calculation.md",
+    "modes/study-plan.md", "modes/study-session.md", "modes/study-diagnose.md",
+    "modes/paper-discover.md", "modes/paper-analyze.md",
+    "study-materials/entries.json", "study-materials/questions.json", "study-materials/sources.json",
 }
 
 EXPECTED_REFERENCES = {
@@ -101,26 +118,27 @@ def read_utf8_text(path: Path, *, require_lf: bool = True) -> str:
         raise ValidationError(f"file is not valid UTF-8: {path}: {exc}") from exc
 
 
-def expected_release_files() -> frozenset[str]:
+def expected_release_files(skills=EXPECTED_SKILLS, extra_references=CANDIDATE_RESOURCES) -> frozenset[str]:
     names = {
         CODEX_MANIFEST_RELATIVE,
         ZCODE_MANIFEST_RELATIVE,
         CODEBUDDY_MANIFEST_RELATIVE,
         CLAUDE_MANIFEST_RELATIVE,
         "assets/kaoyan-408.svg",
-        *(f"references/{name}" for name in EXPECTED_REFERENCES),
+        *(f"references/{name}" for name in EXPECTED_REFERENCES | extra_references),
         *(f"references/knowledge-cards/{point_id}.json" for point_id in KNOWLEDGE_CARD_IDS),
         *(f"scripts/{name}" for name in EXPECTED_RUNTIME_SCRIPTS),
     }
-    for skill in EXPECTED_SKILLS:
+    for skill in skills:
         names.add(f"skills/{skill}/SKILL.md")
         names.add(f"skills/{skill}/agents/openai.yaml")
     return frozenset(names)
 
 
 ALLOWED_RELEASE_FILES = expected_release_files()
+LEGACY_29_RELEASE_FILES = expected_release_files(PUBLISHED_29_SKILLS, set())
 LEGACY_28_RELEASE_FILES = frozenset(
-    name for name in ALLOWED_RELEASE_FILES
+    name for name in LEGACY_29_RELEASE_FILES
     if not name.startswith("references/knowledge-cards/") and name != "scripts/knowledge_cards.py"
 )
 
@@ -129,6 +147,8 @@ def release_files_for_version(version: str) -> frozenset[str]:
     """The published 2.8 family retains its original 60-file layout."""
     if version.startswith("2.8."):
         return LEGACY_28_RELEASE_FILES
+    if version.startswith("2.9."):
+        return LEGACY_29_RELEASE_FILES
     return ALLOWED_RELEASE_FILES
 
 

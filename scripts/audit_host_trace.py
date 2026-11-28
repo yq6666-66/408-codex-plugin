@@ -19,10 +19,10 @@ class TraceError(ValueError):
     """The input cannot be interpreted as a ZCode parts trace."""
 
 
-def audit_trace(path: Path, mode: str) -> dict:
+def audit_trace(path: Path, mode: str, skills_root: Path | None = None) -> dict:
     if mode not in {"ordinary", "explicit", "tool-directed"}:
         raise TraceError("unsupported request mode")
-    skills_root = Path(__file__).resolve().parents[1] / "plugins/kaoyan-408/skills"
+    skills_root = skills_root or Path(__file__).resolve().parents[1] / "plugins/kaoyan-408/skills"
     skills = {entry.name for entry in skills_root.iterdir() if (entry / "SKILL.md").is_file()}
     if not skills:
         raise TraceError("repository Skill inventory is unavailable")
@@ -125,9 +125,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trace", type=Path, required=True, help="existing ZCode parts.jsonl")
     parser.add_argument("--mode", choices=("ordinary", "explicit", "tool-directed"), required=True)
+    parser.add_argument("--skills-root", type=Path, help="Skill directory of the exact plugin version used for this trace")
     args = parser.parse_args(argv)
     try:
-        report = audit_trace(args.trace, args.mode)
+        report = audit_trace(args.trace, args.mode, args.skills_root)
     except (OSError, TraceError) as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)
         return 1

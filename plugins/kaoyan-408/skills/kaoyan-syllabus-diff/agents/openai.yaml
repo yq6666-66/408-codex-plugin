@@ -1,0 +1,4 @@
+interface:
+  display_name: "大纲版本差异"
+  short_description: "用两版可比正文逐项标记范围与措辞变化，注明定位、来源层级和缺口"
+  default_prompt: "使用 $kaoyan-syllabus-diff 请比较这两版同卷型大纲，逐条给出旧版和新版的原文位置。"

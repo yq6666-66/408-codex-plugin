@@ -39,18 +39,18 @@ PLUGIN_SHARED_RESOURCES.update({
     for point_id in KNOWLEDGE_CARD_IDS
 })
 PLUGIN_SHARED_RESOURCES["src/shared/calculation/knowledge_cards.py"] = "plugins/kaoyan-408/scripts/knowledge_cards.py"
-PLUGIN_SKILL_INTERFACES = {
-    "408-error-diagnosis": ("408 错题归因", "定位 408 单题作答的首处错误，区分证据和假设并给最小验证题", "检查我这道 408 题的解题过程，定位第一处错误。"),
-    "408-concept-followup": ("408 概念追问", "回答 408 局部概念追问，说明条件、边界与反例并保留提示答案", "解释我当前的 408 概念疑点，只展开所问部分。"),
-    "408-calculation-check": ("408 计算题校验", "复核 408 数值、单位与状态计算，区分脚本核验、人工复核和条件不足", "复核这道 408 题的计算条件、单位和结果。"),
+# Independent exports keep their original IDs. Their teaching procedures also
+# supply three mode documents inside the full plugin, outside its Skill tree.
+PLUGIN_TUTOR_MODES = {
+    "408-error-diagnosis": ("first-error", ("先确定可见证据", "沿实际步骤定位", "给出可检验的纠正", "复核状态要与实际行为对应")),
+    "408-concept-followup": ("concept", ("从当前疑点开始", "按需要逐层解释", "提示边界优先", "验证理解而不扩张任务")),
+    "408-calculation-check": ("calculation", ("先核对条件", "选择复核方式", "独立复查与报告")),
 }
-PLUGIN_SKILL_PREAMBLE = """## 完整插件接入
-
-- 先读取[能力路由契约](../../references/capability-routing-contract.md)，按用户点名、当前主要目的和已开始的教学上下文确定一个主责入口；冻结模考、独立作答和仅提示边界先行。
-- 讲解时读取[新手图文讲解契约](../../references/beginner-visual-answer-contract.md)，区分用户材料与模型补充，并按用户要求采用详细、简洁或逐级提示模式。
-- 涉及题面、作答、参考结论或自编内容时，读取[证据与版权契约](../../references/evidence-copyright-contract.md)。实际用户内容标 `[用户材料]` 并与模型解释分开；自编验证题标 `[原创练习]`，概念例子保留正文的原创示例标注；不把未核题面称为真题或官方答案。
-- 本入口只处理 408；完整讲题由 `kaoyan-408-tutor` 主责，多题/多次错因聚类与延迟复测由 `kaoyan-error-loop-coach` 主责。当前已提供的题面和过程连续交接，不要求用户复制或重发。
-- 需要保存、加入复测或续学时，由主流程按[便携学习记录契约](../../references/portable-learning-records.md)和本轮授权处理；本入口不直接管理笔记，不把有绑定或已安装当作写入授权。"""
+FULL_PLUGIN_MATERIALS = {
+    f"src/shared/references/study-materials/{name}.json": f"plugins/kaoyan-408/references/study-materials/{name}.json"
+    for name in ("entries", "questions", "sources")
+}
+PLUGIN_SHARED_RESOURCES.update(FULL_PLUGIN_MATERIALS)
 
 
 class SkillsError(ValueError):
@@ -196,35 +196,33 @@ def sync_plugin_resources(root: Path, *, check: bool = False) -> dict:
 
 
 def plugin_skill_payloads(root: Path) -> dict[str, bytes]:
-    """Adapt the same three canonical Skills for the shared full-plugin layout."""
+    """Project reusable procedures into tutor modes; never register standalone IDs."""
     root = Path(os.path.abspath(root))
     no_links(root)
     _, assembled = load_source(root)
     desired = {}
-    for name in sorted(NAMES):
-        document = text(assembled[name]["SKILL.md"], name)
-        header, body = document.split("\n---\n", 1)
-        heading, separator, remainder = body.lstrip("\n").partition("\n\n")
-        if not separator or not heading.startswith("# "):
-            raise SkillsError("canonical Skill has no leading heading: " + name)
-        remainder = re.sub(r"\]\((references|scripts)/", r"](../../\1/", remainder)
-        if name == "408-calculation-check":
-            remainder = remainder.replace(
-                "随包 [模拟器](../../scripts/study_simulator.py)",
-                "插件根目录下的 [模拟器](../../scripts/study_simulator.py)（`scripts/study_simulator.py`）",
-            )
-            remainder = remainder.replace(
-                "脚本可用且题目条件匹配时，从当前技能目录按相对路径运行所需子命令。",
-                "脚本可用且题目条件匹配时，先定位包含 `skills`、`references` 和 `scripts` 的插件根目录，再调用该目录下的脚本运行所需子命令。",
-            )
-        adapted = header + "\n---\n\n" + heading + "\n\n" + PLUGIN_SKILL_PREAMBLE + "\n\n" + remainder
-        base = f"plugins/kaoyan-408/skills/{name}/"
-        desired[base + "SKILL.md"] = adapted.encode("utf-8")
-        display, short, prompt = PLUGIN_SKILL_INTERFACES[name]
-        lines = ["interface:", "  display_name: " + json.dumps(display, ensure_ascii=False),
-                 "  short_description: " + json.dumps(short, ensure_ascii=False),
-                 "  default_prompt: " + json.dumps("使用 $" + name + " " + prompt, ensure_ascii=False)]
-        desired[base + "agents/openai.yaml"] = ("\n".join(lines) + "\n").encode("utf-8")
+    for name, (mode, headings) in PLUGIN_TUTOR_MODES.items():
+        source = text(assembled[name]["SKILL.md"], name)
+        sections = dict(re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", source, re.MULTILINE | re.DOTALL))
+        if any(heading not in sections for heading in headings):
+            raise SkillsError(f"standalone Skill lacks a required teaching section: {name}")
+        heading = re.search(r"^# (.+)$", source, re.MULTILINE)
+        if heading is None:
+            raise SkillsError(f"standalone Skill lacks a title: {name}")
+        intro = (
+            "本文件属于 408 辅导技能的当前模式。沿用当前教学状态，"
+            "按[知识点依据契约](../knowledge-point-basis-contract.md)处理来源、年度与答案揭示。"
+            "简短复核只给结论、决定性理由和真实复核方式。"
+        )
+        parts = [f"# {heading[1]}", intro]
+        for section in headings:
+            body = sections[section].strip()
+            body = body.replace("](references/", "](../").replace("](scripts/", "](../../scripts/")
+            if section == "选择复核方式":
+                body = body.replace("从当前技能目录按相对路径", "从插件根目录按 scripts/ 下的路径")
+            parts.append(f"## {section}\n\n{body}")
+        target = f"plugins/kaoyan-408/references/modes/tutor-{mode}.md"
+        desired[target] = ("\n\n".join(parts) + "\n").encode("utf-8")
     return desired
 
 
@@ -373,6 +371,10 @@ def load_source(root: Path) -> tuple[dict, dict[str, dict[str, bytes]]]:
         check_links(payload, name)
         assembled[name] = payload
     actual = {"src/" + p for p in files_at(root / "src")}
+    # Only these explicitly declared full-plugin materials are excluded from independent exports.
+    if declared.intersection(FULL_PLUGIN_MATERIALS):
+        raise SkillsError("full-plugin study materials cannot enter independent Skill exports")
+    actual.difference_update(FULL_PLUGIN_MATERIALS)
     if actual != declared - {"LICENSE"}:
         raise SkillsError(f"undeclared or missing source files: {sorted(actual ^ (declared - {'LICENSE'}))}")
     hashes = {p: digest((root / p).read_bytes()) for p in sorted(declared)}
@@ -629,7 +631,7 @@ def main(argv: list[str] | None = None) -> int:
     export_parser.add_argument("--output", type=Path)
     sync_parser = commands.add_parser("sync-plugin-resources", help="sync explicit canonical resources into the complete plugin")
     sync_parser.add_argument("--check", action="store_true", help="report drift without writing files")
-    skill_parser = commands.add_parser("sync-plugin-skills", help="assemble the three Skills into the complete plugin")
+    skill_parser = commands.add_parser("sync-plugin-skills", help="sync three standalone teaching procedures into full-plugin tutor mode documents")
     skill_parser.add_argument("--check", action="store_true", help="report drift without writing files")
     for operation in ("install", "verify"):
         command = commands.add_parser(operation)

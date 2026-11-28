@@ -19,7 +19,7 @@ EXPECTED_RUNTIME_HELPERS = {
     "records.py",
     "study_simulator.py",
 }
-EXPECTED_SKILLS = {
+PUBLISHED_SKILLS = {
     "408-error-diagnosis",
     "408-concept-followup",
     "408-calculation-check",
@@ -37,6 +37,13 @@ EXPECTED_SKILLS = {
     "kaoyan-material-study-assistant",
     "kaoyan-official-info-researcher",
     "kaoyan-admissions-researcher",
+}
+EXPECTED_SKILLS = {
+    "kaoyan-408-tutor", "kaoyan-study-cycle", "kaoyan-past-paper",
+    "kaoyan-error-loop-coach", "kaoyan-mock-exam-coach", "kaoyan-mastery-map",
+    "kaoyan-math-coach", "kaoyan-english-coach", "kaoyan-politics-coach",
+    "kaoyan-variant-lab", "kaoyan-written-answer-rubric", "kaoyan-syllabus-diff",
+    "kaoyan-material-study-assistant", "kaoyan-official-info-researcher", "kaoyan-admissions-researcher",
 }
 EXPECTED_SKILL_COUNT = len(EXPECTED_SKILLS)
 MARKDOWN_LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -170,6 +177,12 @@ def inspect_plugin(plugin_root: Path | None = None, config_path: Path | None = N
     except ValueError as exc:
         problems.append(f"manifest is unreadable: {exc}")
 
+    published = version is not None and version.startswith(("2.8.", "2.9."))
+    expected_skills = PUBLISHED_SKILLS if published else EXPECTED_SKILLS
+    expected_helpers = EXPECTED_RUNTIME_HELPERS
+    if version and version.startswith("2.8."):
+        expected_helpers = expected_helpers - {"knowledge_cards.py"}
+
     skills_root = root / "skills"
     skill_entries = list(skills_root.iterdir()) if skills_root.is_dir() else []
     discovered_skills = {
@@ -220,14 +233,14 @@ def inspect_plugin(plugin_root: Path | None = None, config_path: Path | None = N
                 )
         if not linked_metadata and not missing_metadata and not invalid_metadata:
             skills.append(path.name)
-    if set(skills) != EXPECTED_SKILLS or discovered_skills != EXPECTED_SKILLS:
-        missing = sorted(EXPECTED_SKILLS - set(skills))
-        unexpected = sorted(discovered_skills - EXPECTED_SKILLS)
+    if set(skills) != expected_skills or discovered_skills != expected_skills:
+        missing = sorted(expected_skills - set(skills))
+        unexpected = sorted(discovered_skills - expected_skills)
         problems.append(f"Skill set mismatch (missing: {missing}; unexpected: {unexpected})")
 
     scripts_root = root / "scripts"
     missing_helpers = sorted(
-        name for name in EXPECTED_RUNTIME_HELPERS
+        name for name in expected_helpers
         if (scripts_root / name).is_symlink() or not (scripts_root / name).is_file()
     )
     if missing_helpers:
@@ -262,10 +275,10 @@ def inspect_plugin(plugin_root: Path | None = None, config_path: Path | None = N
         "plugin": "kaoyan-408",
         "version": version,
         "python": sys.version.split()[0],
-        "skills": {"complete": len(skills), "expected": EXPECTED_SKILL_COUNT},
+        "skills": {"complete": len(skills), "expected": len(expected_skills)},
         "runtimeHelpers": {
-            "available": len(EXPECTED_RUNTIME_HELPERS) - len(missing_helpers),
-            "expected": len(EXPECTED_RUNTIME_HELPERS),
+            "available": len(expected_helpers) - len(missing_helpers),
+            "expected": len(expected_helpers),
             "missing": missing_helpers,
         },
         "obsidian": obsidian,

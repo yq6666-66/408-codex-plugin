@@ -7,7 +7,7 @@
     "有向图与入度",
     "活动时长与路径长度"
   ],
-  "concept": "拓扑序要求每条有向边的起点排在终点之前；AOE 网络关键路径是工期最长的源到汇路径。 拓扑序可通过反复移除入度为零的顶点构造，所有顶点无法移除时存在有向环。AOE 关键活动可由最早与最迟开始时间判定，但具体时间计算须先确认源汇与活动时长。 计算 AOE 网络时以拓扑顺序推进事件最早发生时间；以逆拓扑顺序由终点推算最迟发生时间。活动时差为零是关键活动的判据，存在并列时可能形成多条关键路径；时差基于题目给定的网络和工期。",
+  "concept": "拓扑序要求每条有向边的起点排在终点之前；AOE 网络关键路径是工期最长的源到汇路径。 拓扑序可通过反复移除入度为零的顶点构造，若仍有未移除顶点且已无零入度顶点可选，则存在有向环。AOE 关键活动可由最早与最迟开始时间判定，但具体时间计算须先确认源汇与活动时长。 计算 AOE 网络时以拓扑顺序推进事件最早发生时间；以逆拓扑顺序由终点推算最迟发生时间。活动时差为零是关键活动的判据，存在并列时可能形成多条关键路径；时差基于题目给定的网络和工期。",
   "conditions": [
     "拓扑排序针对有向无环图；关键路径示例单源单汇、边权为非负活动时长。"
   ],
@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；外部来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "Princeton Topological（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/Topological.java；定位：类说明；核验日期：2026-10-31）：支持有向无环图拓扑排序；限制：不单独证明 AOE 最迟事件时刻。 Princeton AcyclicLP（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/AcyclicLP.java；定位：类说明；核验日期：2026-10-31）：支持有向无环图最长路径；限制：不单独证明 AOE 关键活动判据。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Princeton Topological（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/Topological.java；定位：类说明；核验日期：2026-10-31）：支持有向无环图拓扑排序；限制：不单独证明 AOE 最迟事件时刻。 Princeton AcyclicLP（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/AcyclicLP.java；定位：类说明；核验日期：2026-10-31）：支持有向无环图最长路径；限制：不单独证明 AOE 关键活动判据。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Princeton Algorithms（https://algs4.cs.princeton.edu/42digraph/；定位：Topological sort；核验日期：2026-11-28）。支持范围：DAG 与拓扑序存在性等价。 边界：课程的 DFS 实现和本卡删除零入度顶点的实现不同；路径和时差按项目例题另算。"
   }
 }

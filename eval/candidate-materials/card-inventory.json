@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.0",
+  "baselineCommit": "ec6784109286fe7aeb6550316fe1d8e1f2eb56aa",
+  "baselineCounts": {
+    "partial-support": 38,
+    "awaiting-rule-source": 19,
+    "background": 3
+  },
+  "cards": [
+    {
+      "cardId": "CN-APP-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分 DNS 解析与 HTTP 应用协议",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "8249309e3869376b0ae8bd302a146dada2e649ae054d62a28f19b1faf236ddba",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "8249309e3869376b0ae8bd302a146dada2e649ae054d62a28f19b1faf236ddba"
+    },
+    {
+      "cardId": "CN-ARCH-001",
+      "subject": "计算机网络",
+      "learningGoal": "辨析分层、封装与逐跳处理",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "25945bb406d1e5e837af683f86bf495e5ef1a2542a48c92971b410751cff8e8a",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "dc6d61f70c517aa08687b107eb9dfa074d63a7734d998761ef71938f8e6ba376"
+    },
+    {
+      "cardId": "CN-ARQ-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分滑动窗口、确认和重传机制",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "5b6a8ffa41afc5096347cb103b45e965983f50169c7924051e2a4e583c6e8259",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "1ac03846d515a39f67b95de3bf5c46bdec4b2aa985ed131560bd486ae4ac0034"
+    },
+    {
+      "cardId": "CN-LAN-001",
+      "subject": "计算机网络",
+      "learningGoal": "解释交换机 MAC 学习和 VLAN 广播范围",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "15a3483654728759145b4fcd6d045673af4ef3fabfa1d63228a93b4d6aae6ea2",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "d750b0ded19b0ce6933eda41b27476cc8f86c4aecdcff4005a56e54b2ad79117"
+    },
+    {
+      "cardId": "CN-LINK-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分成帧与差错检测",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "38f73649d54180b695280534fc85dacc8255429f8e8d33bc3143596386bc1bb7",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "a092743ab2d6401830ca11f7a585b309cb9838248aa4abdbab6b148ffd96952c"
+    },
+    {
+      "cardId": "CN-MAC-001",
+      "subject": "计算机网络",
+      "learningGoal": "比较共享介质访问与冲突检测",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "ccc67bf6937f95285f2c0cbc2407237806243efc329c240c49d3a76355e00bae",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "5f76aba244f6d6dce748e40588a137e3885a0c54124702b9694e0d7f8efb4248"
+    },
+    {
+      "cardId": "CN-NET-001",
+      "subject": "计算机网络",
+      "learningGoal": "求 IPv4 子网的网络地址与地址范围",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "cf086a2ec1605508341c0bb2c61f362b307de311d662105e949026367ff57c75",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "7ca29b67e753180441b5bcaca53968493302b41e13d36a7e267f9395c4c13abe"
+    },
+    {
+      "cardId": "CN-NET-002",
+      "subject": "计算机网络",
+      "learningGoal": "区分 IPv4 转发、分片及 ICMP 控制消息",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "2466eb25f11317d64607dd9f9ba1ad6da3335a9265d1f9cd1f1838c224e5bb04",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "2466eb25f11317d64607dd9f9ba1ad6da3335a9265d1f9cd1f1838c224e5bb04"
+    },
+    {
+      "cardId": "CN-NET-003",
+      "subject": "计算机网络",
+      "learningGoal": "区分 ARP、DHCP 和 NAT 的作用",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "be1560ede999f810667586e3be6d2bdd6fbe7fec532a0a45109661662493ab53",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "be1560ede999f810667586e3be6d2bdd6fbe7fec532a0a45109661662493ab53"
+    },
+    {
+      "cardId": "CN-PERF-001",
+      "subject": "计算机网络",
+      "learningGoal": "计算发送与传播时延并区分单位",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "1eec3fae8f5a5d1e5425ff5307a9b2369763f175885839d0f89ba7d0936317be",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "1c0b1970ba4ec9df4d3aefa61fb424f2da67e9469846977fcee6359d19dd280e"
+    },
+    {
+      "cardId": "CN-PHY-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分码元速率、比特速率和信道约束",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "dbacced1b1220136801f7c61b88cdafe44bada3c5c01000354044044dad2ed28",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "127e56c181c7aadf7fab5db3d8e933caf542752c7406d38d7e4ee5a97408963a"
+    },
+    {
+      "cardId": "CN-ROUTE-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分路由表查找与路由算法",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "9edce60728303031c71017a9251edeb019bd9578e2d234fbf6a09ac0f1582dbb",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "3432df3fa7d9f11470c5e8fe4bc931823f8dee15c9c686ad8de6c018beb12856"
+    },
+    {
+      "cardId": "CN-TCP-001",
+      "subject": "计算机网络",
+      "learningGoal": "理解 TCP 建连与可靠字节流的确认",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "034c5ac6829969e901c444160757d95abfc9c2373cf60b60ae956b60fea59efc",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "b5e66d87c6fd5c19803fb0c77afa227185e5450b61b53ec0cc2550e1b7ee9ff3"
+    },
+    {
+      "cardId": "CN-TCP-002",
+      "subject": "计算机网络",
+      "learningGoal": "分析拥塞窗口增长并区分流量控制",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "fc3387b59d0fde550bf177da46bb6c68a28c54832255e91a243337e36c08dbc0",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "857d712842fe6bf10a1c4aba32c88bdabd1dda022c0b0495207722198cca2149"
+    },
+    {
+      "cardId": "CN-TRANS-001",
+      "subject": "计算机网络",
+      "learningGoal": "区分 UDP 与 TCP 的首部和序号含义",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "b86585ee4e3c7966af687c006d1f2898a4b8d49f491ec759c6fd3646f9187d81",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "b86585ee4e3c7966af687c006d1f2898a4b8d49f491ec759c6fd3646f9187d81"
+    },
+    {
+      "cardId": "CO-ALU-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分补码加减溢出与乘除的范围边界",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "57dbeb45650a50de46630cf658a8ece604208cc82f79061cd82acaa1c0a13044",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "49ec803a9a48e41e0dd4f275242a73d74e98ccc1541d1651b70b9031271b36a2"
+    },
+    {
+      "cardId": "CO-BUS-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分总线传输和多个主设备的访问仲裁",
+      "baselineRuleCoverage": "background",
+      "baselineSha256": "4e9f407239dbbf2e47ea667b7ea955fdd0f5ebb730b1f39067e9073e12098b48",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "3bfba174e4ac4d22c4174e5e0daf7fd5da05a2c7db91de9a3159ab7d96a251ff"
+    },
+    {
+      "cardId": "CO-CACHE-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "核对字节编址直接映射地址字段",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "91a85a918c5547a611190f189140031ebaeb0b3416dc1adca3ae92b9f1522c49",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "ec8ef4607ab60f44f2cb28d5466e505b25a7d3318552d10d6404b07fefdcae32"
+    },
+    {
+      "cardId": "CO-CACHE-002",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分写直达与写回的更新时机",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "65a5293e0d4598418f01c707eb4fc575c61a5571cfa2dd6eb14a9c861179b0e1",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "65a5293e0d4598418f01c707eb4fc575c61a5571cfa2dd6eb14a9c861179b0e1"
+    },
+    {
+      "cardId": "CO-CPU-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分取指、译码和执行阶段",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "43a79fb2a110ddaadc950d9fb69d76527e726e0fcaed9f87c9c221570c4984cf",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "43a79fb2a110ddaadc950d9fb69d76527e726e0fcaed9f87c9c221570c4984cf"
+    },
+    {
+      "cardId": "CO-CPU-002",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分微指令与机器指令",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "44d9a12600d4fc1544d4a80dcb95b633aa2bcadca4f59eb866f790edb5e5e11d",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "29d1b51e3f66e5bc92af4aa36121b9d32ce5fc7872136ba16e90b99ddabbb868"
+    },
+    {
+      "cardId": "CO-DATA-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "按约定区分整数和定点小数补码表示",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "7d2305125104960b6bbbf41ed231c7fd0893d117680581f4731b4762cae7eba7",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "7d2305125104960b6bbbf41ed231c7fd0893d117680581f4731b4762cae7eba7"
+    },
+    {
+      "cardId": "CO-DATA-002",
+      "subject": "计算机组成原理",
+      "learningGoal": "解释规格化、指数偏置和数值范围",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "7e6e71646978fe02b37fbe9d731f71bda7fe69a913e397f687cbdaa78b2442a8",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "7e6e71646978fe02b37fbe9d731f71bda7fe69a913e397f687cbdaa78b2442a8"
+    },
+    {
+      "cardId": "CO-IO-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "辨别中断响应与处理程序的职责",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "f9b45a050db9fe338302f7d459e040ad626498ae794df04f31eaf59ee1f1fe43",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "f9b45a050db9fe338302f7d459e040ad626498ae794df04f31eaf59ee1f1fe43"
+    },
+    {
+      "cardId": "CO-IO-002",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分块传送时 DMA 和 CPU 的职责",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "dee1bd595e89a39583bab25983f50df3faaae5ab59f7970650d73b671d0fae62",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "dee1bd595e89a39583bab25983f50df3faaae5ab59f7970650d73b671d0fae62"
+    },
+    {
+      "cardId": "CO-IO-003",
+      "subject": "计算机组成原理",
+      "learningGoal": "比较轮询与中断条件下的 CPU 开销",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "5ef4f655b2c86355b841ea4e2e3d0cce7f6e17ea44dfe2220f3708fa4b322070",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "5ef4f655b2c86355b841ea4e2e3d0cce7f6e17ea44dfe2220f3708fa4b322070"
+    },
+    {
+      "cardId": "CO-ISA-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "区分立即数、直接和间接寻址",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "b759e31c6cb7e6ac8215e451baa050a4afad31264c6c30f5e23c83c35767a993",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "b759e31c6cb7e6ac8215e451baa050a4afad31264c6c30f5e23c83c35767a993"
+    },
+    {
+      "cardId": "CO-MEM-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "分辨位扩展与字扩展",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "9c9a76af5bcb1d912b16821b9065b1056a7844e6fba99be4465d35669747b1ce",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "6fb61ed7abb8c59d5a4f338cfab5f43503cc101e8dc62fd5c69199ec3bc5b56a"
+    },
+    {
+      "cardId": "CO-PERF-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "用指令数、平均 CPI 和主频计算执行时间",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "a02ec62a426e43b04d23d76f0ef50631f21aa2b29cab5c7fba5c283c00e2d834",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "30b1fa9d0de056fbdb01f8e9eea42dea22231de6478e5f0243529759c429cf01"
+    },
+    {
+      "cardId": "CO-PIPE-001",
+      "subject": "计算机组成原理",
+      "learningGoal": "计算理想流水线完成时间并辨别依赖",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "5e2295ec6535f336bd4d6814eabf18f058c003ad19b203edfffe30922cd7068e",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "5e2295ec6535f336bd4d6814eabf18f058c003ad19b203edfffe30922cd7068e"
+    },
+    {
+      "cardId": "DS-ALG-001",
+      "subject": "数据结构",
+      "learningGoal": "能够依据输入规模分析基本操作次数与额外存储，并区分最好、最坏和平均情况。",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "4cc6df5090b4a90546c161bf18caf9f87b6360486b512a7809164a3031ec99a6",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "39265be28ed216a6e424d28ce19b788b6ee58c3454aa29879f4299f98c128615"
+    },
+    {
+      "cardId": "DS-ARRAY-001",
+      "subject": "数据结构",
+      "learningGoal": "按声明的存储顺序计算地址",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "17308ce7c0cc232fd1d4da1233fbfbc4cc431223aa0ee709f6b42b35422a718a",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "17308ce7c0cc232fd1d4da1233fbfbc4cc431223aa0ee709f6b42b35422a718a"
+    },
+    {
+      "cardId": "DS-GRAPH-001",
+      "subject": "数据结构",
+      "learningGoal": "分析有向图邻接结构和 BFS 顺序",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "c066c839c981802b1b13d64e812a343be631910085171ada56b23aa8e57132ca",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "c066c839c981802b1b13d64e812a343be631910085171ada56b23aa8e57132ca"
+    },
+    {
+      "cardId": "DS-GRAPH-002",
+      "subject": "数据结构",
+      "learningGoal": "判断加权无向连通图的最小生成树",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "cd14a8bc1f6ace57c5edaf1e5094f7a86922deca3f213d730bc130baa2c8d6bf",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "cd14a8bc1f6ace57c5edaf1e5094f7a86922deca3f213d730bc130baa2c8d6bf"
+    },
+    {
+      "cardId": "DS-GRAPH-003",
+      "subject": "数据结构",
+      "learningGoal": "在适用条件下比较路径长度",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "99361a4c6222b6a0f8a5025f482bb371af3297f9f8d5a6f2068d825e7046cb49",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "99361a4c6222b6a0f8a5025f482bb371af3297f9f8d5a6f2068d825e7046cb49"
+    },
+    {
+      "cardId": "DS-GRAPH-004",
+      "subject": "数据结构",
+      "learningGoal": "根据依赖确定拓扑序并识别最长活动路径",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "fb70aa3a91f7fbaf00d3392537f72bd8fbd35b736c5a9455493861dc036052b7",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "db30b6320fb4c2fb722de14d38ba08a7c338065fd3eab9e67eefa7c85967f1db"
+    },
+    {
+      "cardId": "DS-LIST-001",
+      "subject": "数据结构",
+      "learningGoal": "区分按下标访问与按位置插入的代价",
+      "baselineRuleCoverage": "background",
+      "baselineSha256": "2ca0ead802406dc2d1d065453b7601d0101e90c6c3be1d9a12d5ec408bd4454d",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "6f6cfd0a922e31c5a9ee0d230099e4cf6ce7feaee1762cea71ab7599dc48e4e1"
+    },
+    {
+      "cardId": "DS-QUEUE-001",
+      "subject": "数据结构",
+      "learningGoal": "判定循环队列的满空和长度",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "81c7a0b0654ef8cc275fcbe8b1d4636e833cc5beece2b7fdefb91c1d5bc8792c",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "81c7a0b0654ef8cc275fcbe8b1d4636e833cc5beece2b7fdefb91c1d5bc8792c"
+    },
+    {
+      "cardId": "DS-SEARCH-001",
+      "subject": "数据结构",
+      "learningGoal": "区分二叉搜索树顺序约束和 AVL 高度约束",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "a5e356e5186f81d741cd7ca9b63be883a8ae7d1df8f73ecf529dc0e8ee84db70",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "a5e356e5186f81d741cd7ca9b63be883a8ae7d1df8f73ecf529dc0e8ee84db70"
+    },
+    {
+      "cardId": "DS-SEARCH-002",
+      "subject": "数据结构",
+      "learningGoal": "区分多路搜索树中记录与叶结点组织",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "542b79b0c6c36160dfea5cbe56883d709f0c11a5d227de39e8e179e60f8ad3f3",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "542b79b0c6c36160dfea5cbe56883d709f0c11a5d227de39e8e179e60f8ad3f3"
+    },
+    {
+      "cardId": "DS-SEARCH-003",
+      "subject": "数据结构",
+      "learningGoal": "比较查找前提并区分冲突处理",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "e1968ed767da23b987fe0b77c38c644b83a683f885e87e34be1a2c2e0ae85907",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "5ae6b242751bb5b57a4100dc204aa170b9ba3cc0244b4f0272a74e9e50b47359"
+    },
+    {
+      "cardId": "DS-SORT-001",
+      "subject": "数据结构",
+      "learningGoal": "观察排序过程并区别稳定性与复杂度",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "81adb74f03692e711defafcd39af6bc3d2598348a8995dceb23cfba845cc8473",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "60556123343fa90c228608f2b75a86e3af980b739b4d15d25b5ddaecdb1a0069"
+    },
+    {
+      "cardId": "DS-STACK-001",
+      "subject": "数据结构",
+      "learningGoal": "用栈追踪递归调用与返回",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "fe00bc2a775710cf8478d55e267dbf375299ec39293b1c84fc10a269122471b9",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "fe00bc2a775710cf8478d55e267dbf375299ec39293b1c84fc10a269122471b9"
+    },
+    {
+      "cardId": "DS-TREE-001",
+      "subject": "数据结构",
+      "learningGoal": "区分二叉树形态、基本性质和前中后序遍历",
+      "baselineRuleCoverage": "background",
+      "baselineSha256": "db1879f3eafda7458107928f5c7bf2d0ea382ea936e7a15c8f15db9e9c64fac7",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "5d4d79ba9fb3d35ad126771e0602ab582b9d5c77240874337e753369f2d13eac"
+    },
+    {
+      "cardId": "DS-TREE-002",
+      "subject": "数据结构",
+      "learningGoal": "由权重构造最小带权路径长度并检查前缀码",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "4fd7748c6e1d8ffc3618d7a29612d3dc25036f907f7aa801da32429b21067929",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "4fd7748c6e1d8ffc3618d7a29612d3dc25036f907f7aa801da32429b21067929"
+    },
+    {
+      "cardId": "OS-BASIC-001",
+      "subject": "操作系统",
+      "learningGoal": "区分用户态、系统调用与中断异常",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "ba6bf66bc71d67ee9c0b74001819c446f74f3b67eaa163a5656a6cd84c3435b6",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "815c4f47a3b1176db698684c8fb9388c38f4069ad2e878581d3d9b9ced1bf31f"
+    },
+    {
+      "cardId": "OS-DEAD-001",
+      "subject": "操作系统",
+      "learningGoal": "识别死锁必要条件与安全状态",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "38bfe45ccf73c61cef23fe44e2f57116a754456d723bd1ce17aef040e6ca8b2a",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "38bfe45ccf73c61cef23fe44e2f57116a754456d723bd1ce17aef040e6ca8b2a"
+    },
+    {
+      "cardId": "OS-DISK-001",
+      "subject": "操作系统",
+      "learningGoal": "按照题目方向和边界求磁盘调度次序",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "074be31e377589fc16b5b7f5b07429f1c4c9a06597708e72452c7ac7cd2bfd8a",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "69184cc8c509ce4dbeabbfbf93ce9abc9a459b4c6371a683b0e64a4896d3a14c"
+    },
+    {
+      "cardId": "OS-FILE-001",
+      "subject": "操作系统",
+      "learningGoal": "辨析目录项、文件分配与索引节点",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "6deee5f55262a8b9167c5f8e1e9a1b163b14260cd011168a4141a3be966dcdf6",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "6deee5f55262a8b9167c5f8e1e9a1b163b14260cd011168a4141a3be966dcdf6"
+    },
+    {
+      "cardId": "OS-MEM-001",
+      "subject": "操作系统",
+      "learningGoal": "用 FIFO 跟踪固定页框与淘汰队列",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "c0c9960b926463bfc9e4579722ae33e2ae794a6a8d9935ff5d1a94279cbc5d2a",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "536e8fd898b869ad9c1eb10b2379c5379e96e3544eb71059395401da5190fd0c"
+    },
+    {
+      "cardId": "OS-MEM-002",
+      "subject": "操作系统",
+      "learningGoal": "用 LRU 更新最近访问次序",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "f97ccd15834ba38a5e8cf55c5e50e6db160f42cd1a8cdac63aa23f33b9c7028c",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "f97ccd15834ba38a5e8cf55c5e50e6db160f42cd1a8cdac63aa23f33b9c7028c"
+    },
+    {
+      "cardId": "OS-MEM-003",
+      "subject": "操作系统",
+      "learningGoal": "区分分页与分段地址转换",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "4eeb42d69038530511f1da4f07db96a89bbf955ce675a1488ca25bcedf2716ee",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "4eeb42d69038530511f1da4f07db96a89bbf955ce675a1488ca25bcedf2716ee"
+    },
+    {
+      "cardId": "OS-MEM-004",
+      "subject": "操作系统",
+      "learningGoal": "解释虚拟内存与缺页处理的条件",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "915c8a5d9d141450c5ebc8165ab123381a51002b90085900c138b1b9908a6831",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "4cd238e5135fe8637d3c4ec00e5689425159b08e67d9a1f4354606d5d2fc4ee1"
+    },
+    {
+      "cardId": "OS-MEM-005",
+      "subject": "操作系统",
+      "learningGoal": "区分局部性、工作集与抖动",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "a6ee3f032a3552b10d7e951ea72f9aa8ec7880835f6f3b03547509feb23d54ca",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "41fea81eac8eeab579980e845c2396bd070f846142356b0b7da0901a8c036cfe"
+    },
+    {
+      "cardId": "OS-PROC-001",
+      "subject": "操作系统",
+      "learningGoal": "区分进程、线程及 PCB 所记录的信息",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "29b4dd8f525c3e07fdbf6da6fce561eef75f19189356bd79d7f813b735b7e383",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "29b4dd8f525c3e07fdbf6da6fce561eef75f19189356bd79d7f813b735b7e383"
+    },
+    {
+      "cardId": "OS-PROC-002",
+      "subject": "操作系统",
+      "learningGoal": "判断就绪、运行和阻塞状态转换",
+      "baselineRuleCoverage": "awaiting-rule-source",
+      "baselineSha256": "d3f34bf308e98d73619e18fb8a7a8c0d244b8f7acecc58fcf7815ac6981837cb",
+      "reviewLevel": "deep",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "46ce210ebd1de5ee5ea4562f3c90fdddfffc26694b4da10cc14dd4ad9c11537a"
+    },
+    {
+      "cardId": "OS-SCHED-001",
+      "subject": "操作系统",
+      "learningGoal": "区分先来先服务与时间片轮转调度",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "fd696aa8a167cb317310bef277a2097f94a5fe5ef2044c5ffa4016bb3f13455c",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "fd696aa8a167cb317310bef277a2097f94a5fe5ef2044c5ffa4016bb3f13455c"
+    },
+    {
+      "cardId": "OS-SCHED-002",
+      "subject": "操作系统",
+      "learningGoal": "计算周转、等待和响应时间并区分定义",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "9623fb405f9dd3ba78fcf06af6374435857e32d1fb62560cdc26eed28bb95dbe",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "9623fb405f9dd3ba78fcf06af6374435857e32d1fb62560cdc26eed28bb95dbe"
+    },
+    {
+      "cardId": "OS-SYNC-001",
+      "subject": "操作系统",
+      "learningGoal": "辨析同步、互斥与信号量的初始值",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "1c8133004d336aff29b6f189dda7e1123d14ea0aeb29b747567228c56335e6fc",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "1c8133004d336aff29b6f189dda7e1123d14ea0aeb29b747567228c56335e6fc"
+    },
+    {
+      "cardId": "OS-SYNC-002",
+      "subject": "操作系统",
+      "learningGoal": "分析有界缓冲区生产者消费者的同步顺序",
+      "baselineRuleCoverage": "partial-support",
+      "baselineSha256": "3bb906da7993c7733292b656a1770e6ff01e2f385aebf6b46ca9b3aa52479740",
+      "reviewLevel": "inventory",
+      "candidateRuleCoverage": "partial-support",
+      "candidateSha256": "3bb906da7993c7733292b656a1770e6ff01e2f385aebf6b46ca9b3aa52479740"
+    }
+  ]
+}

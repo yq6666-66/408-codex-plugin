@@ -107,7 +107,14 @@ class InputProjectionTests(unittest.TestCase):
         self.assertGreaterEqual(len(groups), 10)
         cases = catalog["cases"]
         self.assertEqual(len({case["id"] for case in cases}), len(cases))
-        skills = {path.name for path in (REPO / "plugins/kaoyan-408/skills").iterdir() if path.is_dir()}
+        # These are immutable old-version scoring fields; the candidate has its own scoring view.
+        import sys
+        sys.path.insert(0, str(REPO / "scripts"))
+        try:
+            from release_payload import PUBLISHED_29_SKILLS
+        finally:
+            sys.path.pop(0)
+        skills = PUBLISHED_29_SKILLS
         pairs = {group: [] for group in groups}
         for case in cases:
             self.assertEqual(case["executionStatus"], "fixture-only")

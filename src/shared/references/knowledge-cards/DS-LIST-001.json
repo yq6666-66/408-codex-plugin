@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；已核对的来源仅支持下列相关背景，本卡主要规则及其余内容待核。",
-    "details": "Princeton LinkedQueue（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/LinkedQueue.java；定位：enqueue/dequeue；核验日期：2026-10-31）：支持链式队列节点连接与FIFO操作的相关背景；限制：不涵盖顺序表插入开销或循环队列约定。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Princeton LinkedQueue（https://raw.githubusercontent.com/kevin-wayne/algs4/master/src/main/java/edu/princeton/cs/algs4/LinkedQueue.java；定位：enqueue/dequeue；核验日期：2026-10-31）：支持链式队列节点连接与FIFO操作的相关背景；限制：不涵盖顺序表插入开销或循环队列约定。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 OpenDSA（https://raw.githubusercontent.com/OpenDSA/OpenDSA/master/RST/en/List/ListAnalysis.rst；定位：Comparison of List Implementations；核验日期：2026-11-28）。支持范围：已知位置时数组随机访问与单链表沿链接寻找，代价取决于是否已有所需指针。 边界：已知结点但未知前驱，单链表删除的具体实现不能套已知前驱的代价。"
   }
 }

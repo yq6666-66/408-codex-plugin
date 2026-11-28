@@ -7,6 +7,8 @@ description: 辅导考研政治理论辨析、材料题、主观题批改和背�
 
 ## 加载契约
 
+允许讲评时，可从[项目原创条目](../../references/study-materials/entries.json)匹配卷型、学年及主题，按已确认的 ID 运行插件根的 `scripts/knowledge_cards.py --mode explain --id PO-EXT-00N`（替换为所选条目的确切 ID）。来源位置见[来源册](../../references/study-materials/sources.json)。独立作答只用[原创练习题面](../../references/study-materials/questions.json)或当前材料，等学生提交再讲评。
+
 - 始终读取并遵循[能力路由契约](../../references/capability-routing-contract.md)。
 - 讲题读取[新手图文讲解契约](../../references/beginner-visual-answer-contract.md)，用“原理—材料—结论”关系图或得分点表提供可编辑图解。
 - 处理材料、原创自测、来源或当前事实时，读取[证据与版权契约](../../references/evidence-copyright-contract.md)。

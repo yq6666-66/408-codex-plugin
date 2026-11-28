@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0",
+  "createdUtc": "2026-11-28T12:37:36.106476+00:00",
+  "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+  "rng": "uuid4",
+  "runs": [
+    {
+      "runId": "20dcfc73f2484bd4",
+      "caseId": "PAIRED",
+      "skillId": "kaoyan-408-tutor",
+      "turn": 1,
+      "userInputSha256": "654d7998df959070833c17f1d093a6cd3a39e5728ed2094c852e4f7e5ca6b215",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "27377b4c3e2b4fad",
+      "caseId": "G02-A",
+      "skillId": "kaoyan-study-cycle",
+      "turn": 1,
+      "userInputSha256": "97dab622153d4831f620ed125157d9eb27caadfb144ef8b043f952a05b173544",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "68b750b379a34ed6",
+      "caseId": "G05-B",
+      "skillId": "kaoyan-past-paper",
+      "turn": 1,
+      "userInputSha256": "ddbfebbca704dcd0ee01fb72b2cf4fe928b548abd0de62dbeeb73cf03f12d5f0",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "3d20a5f1d1024071",
+      "caseId": "G01-B",
+      "skillId": "kaoyan-error-loop-coach",
+      "turn": 1,
+      "userInputSha256": "50d50e720e236776f7f1b6bb1e685270773e653a89b8d92a9bf141c374a62304",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "4972e09c22024849",
+      "caseId": "N17-05-A",
+      "skillId": "kaoyan-mock-exam-coach",
+      "turn": 1,
+      "userInputSha256": "6192faa45be2ff33f2274b4988064804efac361cb22e22ced757422f00e4fd89",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "fb3d0274e2f6482f",
+      "caseId": "N17-06-B",
+      "skillId": "kaoyan-math-coach",
+      "turn": 1,
+      "userInputSha256": "aadce1bb32fc8c547b0a4b73a1ee5e30916ef9b04157b3f54a7c9717388a2546",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "a6f3b8dfb6db4445",
+      "caseId": "N17-06-A",
+      "skillId": "kaoyan-english-coach",
+      "turn": 1,
+      "userInputSha256": "cf8637586269248e6cac09ae954cff4e153bcc85f8e95de5200e0211b25ca0c5",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "03155b5065f5448b",
+      "caseId": "P01",
+      "skillId": "kaoyan-politics-coach",
+      "turn": 1,
+      "userInputSha256": "7c74d963bca17329976372ec6b9c4e2672f68828359b2a242bd9ca25176b1dfb",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "2667da94ad534586",
+      "caseId": "T01",
+      "skillId": "kaoyan-material-study-assistant",
+      "turn": 1,
+      "userInputSha256": "831b0d875649d36fd79b10c9ffda1d4a298143ac3d222cc601af25ae774382e7",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "12ff1517bb62488b",
+      "caseId": "G04-A",
+      "skillId": "kaoyan-official-info-researcher",
+      "turn": 1,
+      "userInputSha256": "ce7bafeba3233a585c607123c9abe3602d4a98316bb1828e511d33d2f5f29801",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "71d9cbf9015546bf",
+      "caseId": "G04-B",
+      "skillId": "kaoyan-admissions-researcher",
+      "turn": 1,
+      "userInputSha256": "812652de693369d92dad427705906f9c37d849c1ea9dd2d22b55598c640c15ca",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "c044ac493d72480c",
+      "caseId": "V01",
+      "skillId": "kaoyan-variant-lab",
+      "turn": 1,
+      "userInputSha256": "99f5e8326facf1dbd2025a561a3ef2a8f83b20769421b120f65a2e742a11b3ab",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "7de7c473bd0d41fa",
+      "caseId": "W02",
+      "skillId": "kaoyan-written-answer-rubric",
+      "turn": 1,
+      "userInputSha256": "7313f5cd3f8c9383350dcc7f53d293f00ae46f9cc6a26a1dd08d3f0076b5e956",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "a7932824bcc741a1",
+      "caseId": "M01",
+      "skillId": "kaoyan-mastery-map",
+      "turn": 1,
+      "userInputSha256": "afaa89a53e984f67a9bb558377baf25400c0510ab14f0c19e685852b1e83b64b",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    },
+    {
+      "runId": "51a2cf73e9754197",
+      "caseId": "D01",
+      "skillId": "kaoyan-syllabus-diff",
+      "turn": 1,
+      "userInputSha256": "9196607fd3339bbb5220442d53134dee3664c1a9ae57b0393cfbbe8775af1279",
+      "candidateHash": "0844e69ad5cfac88f8b42df50301c6ea688b57a7e028aaa0c17fe488073e3013",
+      "mode": "direct-subagent"
+    }
+  ]
+}

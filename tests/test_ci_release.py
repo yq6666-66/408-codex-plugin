@@ -69,6 +69,12 @@ class ReleaseCiTests(unittest.TestCase):
         self.assertIn('args+=(--target "$GITHUB_SHA")', workflow)
         self.assertIn("args+=(--verify-tag)", workflow)
 
+    def test_prerelease_keeps_stable_latest_and_uses_the_versioned_notes(self) -> None:
+        workflow = (REPO / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn("args+=(--prerelease --latest=false)", workflow)
+        self.assertIn('args+=(--notes-file "$notes_file")', workflow)
+        self.assertIn("            LICENSE\n", workflow)
+
     def test_obsolete_authenticated_evidence_workflow_is_absent(self) -> None:
         self.assertFalse(
             (REPO / ".github/workflows/authenticated-forward-evidence.yml").exists()

@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；本次未取得支持本卡具体规则的已读一手来源，外部依据待核。",
-    "details": "本次未实际读取足以支持本卡的来源，待核；项目例题按题设独立推导，年度正文对照与规则来源分别记录。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Enoch Hwang, UC Riverside（https://www.cs.ucr.edu/~ehwang/courses/cs61/memory.pdf；定位：PDF p.1，4K×8 芯片组与 2-to-4 decoder 图；核验日期：2026-11-28）。支持范围：示意图中四枚4K×8以高位译码和片选扩大地址深度，数据位宽仍为8。 边界：该图不直接示范位扩展；本题每字并行取两片的结论依输入位宽独立核算。"
   }
 }

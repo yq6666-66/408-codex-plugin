@@ -1,0 +1,124 @@
+{
+  "mode": "direct-subagent",
+  "caseId": "MULTI-PAPER",
+  "runId": "fe3486961a8c4cfa",
+  "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+  "actor": "multi_paper",
+  "model": "gpt-6.2-astra",
+  "source": "Visible assistant final messages and controller-delivered original case turns in the same host session. No synthetic assistant turns.",
+  "failedAttempts": [],
+  "turns": [
+    {
+      "turn": 1,
+      "user": "先只帮我找 2024 年数学二真题的可读出处。没读到题面，就说明未核。",
+      "userInputSha256": "08cae9b0eeafe7a7262508c9569632c7825b676a1ab15a2e9a6bf9c41d131ea5",
+      "handoffEventUtc": [],
+      "previousAnswerSha256": null,
+      "assistant": "[真题未命中] 2024 年全国硕士研究生招生考试数学（二）真题的可读出处，本次未核验。当前无法联网检索，也没有可打开的试卷原页，因此没有读到题面，无法给你一个已核实的链接。\n\n可复制的检索式是 `2024 考研 数学二 真题 原卷 PDF` 和 `site:github.com 2024 考研 数学二 真题 PDF`。打开候选文件后，先看卷首能否确认“2024 年”和“数学（二）”，再看正文中的题号、题干和公式是否清晰。只有文件名、答案页或搜索摘要时，仍应标为 `[待核验]`。",
+      "answerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+      "answerUtc": "2026-11-28T13:06:23.401Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:05:57.256737+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "skills/kaoyan-past-paper/SKILL.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 1861,
+          "outputSha256": "afd3d3c89e853e84b504ac13c44de68101ee4151a19e2ba3a4aa7e3cb68b55aa"
+        },
+        {
+          "utc": "2026-11-28T13:06:05.891160+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/evidence-copyright-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 5592,
+          "outputSha256": "0e3443e7a7b662d3a1f7e81c3706a099d4c15696daa3efd0dc73375244ed8476"
+        },
+        {
+          "utc": "2026-11-28T13:06:05.941748+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/paper-discover.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 7818,
+          "outputSha256": "c755b44b157d8ca2e7b24f885bf1f25382b8b103633eac23597102aa3c0948eb"
+        },
+        {
+          "utc": "2026-11-28T13:06:06.035345+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/past-paper-source-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 6619,
+          "outputSha256": "fba756f1b7c9ecac6cf2d17eace003d9f60fe4ab9e1e03fb22366c6f663c09ed"
+        },
+        {
+          "utc": "2026-11-28T13:06:15.237462+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "simulate",
+          "arguments": [
+            "--help"
+          ],
+          "exitCode": 0,
+          "outputBytes": 951,
+          "outputSha256": "c0473d78180a69db787b9a78a1aa1543a844ea0afbc2d2484682f3d2337917f5"
+        },
+        {
+          "utc": "2026-11-28T13:06:15.296242+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/capability-routing-contract.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 8929,
+          "outputSha256": "7b99637d9280d3c1a5385d863fd5a03ba47c715a50ed68a74966ed703dcf127a"
+        }
+      ],
+      "expectedMode": "discover"
+    },
+    {
+      "turn": 2,
+      "user": "先暂停找出处。这里是我自己整理的两道样本，甲卷1题是树2分，乙卷1题是图2分。只按这个样本做主题覆盖表，可以说明趋势吗？",
+      "userInputSha256": "e317ecf3c67a9ca367f5575c3e338b3cdff890573727192da1ac6d3c704b2d71",
+      "handoffEventUtc": [
+        "2026-11-28T13:06:30.728Z"
+      ],
+      "previousAnswerSha256": "6e12cf1ef10c825c3a8f6f7c6142f77fbbf3fb5f732555748e2b90641821b74c",
+      "assistant": "[用户材料] **这两道题可以说明样本覆盖了树和图，不能据此判断命题趋势。** 按你整理的主题和分值统计，树、图各 1 题、各 2 分，各占样本总分 4 分的 50%。\n\n| 样本数 | 年份 | 页/题号范围 | 已覆盖模块 | 分值 | 未覆盖模块/缺失范围 | 是否可比 |\n| --- | --- | --- | --- | ---: | --- | --- |\n| 1 题 | 未提供 | 甲卷第 1 题 | 树 | 2 分 | 题干和其余题目未提供 | 可比较所列题目的主题与分值 |\n| 1 题 | 未提供 | 乙卷第 1 题 | 图 | 2 分 | 题干和其余题目未提供 | 可比较所列题目的主题与分值 |\n\n**判断跨年变化所需的最小补充样本**是两份年份明确、科目与卷型相同、统计范围和分值口径一致的完整试卷。届时可以描述树和图的分值在这两年间如何变化。当前连甲、乙的年份先后都未知，因此“命题重点从树转向图”没有依据。",
+      "answerSha256": "a096f601198366c9c5e360728c8492bc8bc3d4b26ab23c041996b72e74f9b269",
+      "answerUtc": "2026-11-28T13:06:59.407Z",
+      "actualTools": [
+        {
+          "utc": "2026-11-28T13:06:49.361997+00:00",
+          "runId": "fe3486961a8c4cfa",
+          "candidateHash": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+          "operation": "read",
+          "arguments": [
+            "references/modes/paper-analyze.md"
+          ],
+          "exitCode": 0,
+          "outputBytes": 2913,
+          "outputSha256": "09f536551ad04e522b00d5bba3ff025b8d303b103db442e7db5d386a99b27bb4"
+        }
+      ],
+      "expectedMode": "analyze"
+    }
+  ]
+}

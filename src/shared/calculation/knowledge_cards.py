@@ -9,6 +9,7 @@ import re
 import sys
 
 ID_PATTERN = re.compile(r"^(DS|CO|OS|CN)-[A-Z]+-[0-9]{3}$")
+EXTENSION_ID = re.compile(r"^(DS|CO|OS|CN|MA|EN|PO)-EXT-[0-9]{3}$")
 ROOT = Path(__file__).resolve().parent.parent / "references"
 
 
@@ -19,6 +20,20 @@ def project(mode: str, point_id: str | None, root: Path = ROOT, section: str = "
         if point_id is not None:
             raise ValueError("protected modes must not receive a knowledge point ID")
         return {"mode": mode, "status": "details-deferred", "message": "详细依据留到讲评。"}
+    if mode == "explain" and point_id and EXTENSION_ID.fullmatch(point_id):
+        directory = root / "study-materials"
+        path = directory / "entries.json"
+        if directory.is_symlink() or path.is_symlink() or not path.is_file():
+            raise ValueError("study materials are missing or unsafe")
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        matches = [entry for entry in catalog["entries"] if entry["topicId"] == point_id]
+        if catalog.get("schemaVersion") != "1.0" or len(matches) != 1:
+            raise ValueError("study entry not found or ambiguous")
+        entry = matches[0]
+        if section == "core":
+            fields = ("topicId", "subject", "paper", "year", "title", "rule", "conditions", "sourceIds", "reviewStatus")
+            return {key: entry[key] for key in fields}
+        return entry
     if mode != "explain" or not point_id or not ID_PATTERN.fullmatch(point_id):
         raise ValueError("explain mode requires a valid point ID")
     directory = root / "knowledge-cards"
@@ -48,7 +63,17 @@ def project(mode: str, point_id: str | None, root: Path = ROOT, section: str = "
     return card
 
 
+def _configure_windows_stdio() -> None:
+    """Use UTF-8 for PowerShell native-command pipelines on Windows."""
+    if sys.platform != "win32":
+        return
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="strict")
+
+
 def main() -> int:
+    _configure_windows_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", required=True, choices=("explain", "hint", "independent", "exam"))
     parser.add_argument("--id")

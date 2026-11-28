@@ -27,7 +27,7 @@
   "ruleCardIds": [],
   "evidence": {
     "mappingStatus": "详见索引",
-    "ruleStatus": "项目原创归纳；外部来源仅对所列局部提供支持，未覆盖内容待核。",
-    "details": "Cornell performance and pipeline lecture（https://www.cs.cornell.edu/courses/cs3410/2014sp/lecture/08-perf-pipeline-i-notes.pdf；定位：PDF第16页；核验日期：2026-10-31）：支持指令数、CPI和时钟周期的性能关系；限制：处理器计时和额外开销依题设；其他性能模型仍需核对。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。"
+    "ruleStatus": "项目原创归纳；外部一手来源仅对所列局部提供支持，未覆盖内容待核。",
+    "details": "Cornell performance and pipeline lecture（https://www.cs.cornell.edu/courses/cs3410/2014sp/lecture/08-perf-pipeline-i-notes.pdf；定位：PDF第16页；核验日期：2026-10-31）：支持指令数、CPI和时钟周期的性能关系；限制：处理器计时和额外开销依题设；其他性能模型仍需核对。 项目例题、数值结果和未列明的细节需单独复核；外部来源状态不改变年度大纲对照。 Cornell CS 3410（https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/pipelining.html；定位：Pipelining & Performance；核验日期：2026-11-28）。支持范围：周期时间与平均每条指令周期数共同决定性能；流水化区分单条延迟与吞吐。 边界：不同测量边界不得混用；此例给出的平均 CPI 已按执行次数加权。"
   }
 }

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "questions": [
+    {
+      "questionId": "EX-DS-EXT-001",
+      "topicId": "DS-EXT-001",
+      "prompt": "有序数组 [2,4,4,4,9] 采用 0 起始下标。在半开区间 [0,5) 中查找首个不小于 4 的下标；查找首个不小于 10 时，若无匹配以数组长度作哨兵，分别返回什么？"
+    },
+    {
+      "questionId": "EX-DS-EXT-002",
+      "topicId": "DS-EXT-002",
+      "prompt": "四条记录按输入顺序为 (2,A),(1,B),(2,C),(1,D)。按数值键升序稳定排序，写出标签顺序，并说明只看排好后的数值序列能否证明该算法稳定。"
+    },
+    {
+      "questionId": "EX-DS-EXT-003",
+      "topicId": "DS-EXT-003",
+      "prompt": "一棵有限非空二叉树恰有 4 个双孩子结点和 3 个单孩子结点，其余都是叶子。求叶子数和总结点数，并写出一次独立计数核对。"
+    },
+    {
+      "questionId": "EX-DS-EXT-004",
+      "topicId": "DS-EXT-004",
+      "prompt": "有向图顶点 A、B、C、D，边 A→C、B→C、C→D，无其他边。按删除零入度顶点的方法，同时可选时按字母序，给出拓扑序；若额外加入 D→B，说明能否排出全部顶点。"
+    },
+    {
+      "questionId": "EX-CO-EXT-001",
+      "topicId": "CO-EXT-001",
+      "prompt": "用 5 位补码计算 6−9。将减法改写为两个 5 位数直接相加（加法器的进位输入固定为 0）。写出 9 的编码、与 6 的编码直接相加的完整 5 位数、保留的和与有符号溢出判断。"
+    },
+    {
+      "questionId": "EX-CO-EXT-002",
+      "topicId": "CO-EXT-002",
+      "prompt": "Cache 初始为空，4 行直接映射，每块 8 字节，按字节编址，地址为十进制。顺序读取 2、7、34、2；列命中序列并指出 34 替换了哪个主存块。"
+    },
+    {
+      "questionId": "EX-CO-EXT-003",
+      "topicId": "CO-EXT-003",
+      "prompt": "某程序执行 300 条 A 类指令和 100 条 B 类指令，平均各用 2 和 6 个周期，无其他开销，主频 200 MHz。求加权平均 CPI 和 CPU 执行时间（微秒）。"
+    },
+    {
+      "questionId": "EX-CO-EXT-004",
+      "topicId": "CO-EXT-004",
+      "prompt": "理想 4 级同步流水线，时钟周期 3 ns，无停顿、空泡和发射限制，每拍可开始一条指令。起始流水线为空，6 条指令从第一条进入到最后一条离开共几拍、几 ns？"
+    },
+    {
+      "questionId": "EX-OS-EXT-001",
+      "topicId": "OS-EXT-001",
+      "prompt": "2 个初始空页框，按 A、B、A、C、B 访问。在 FIFO 和精确 LRU 下分别统计缺页次数，并指出两者在哪次访问首次淘汰了不同的页。"
+    },
+    {
+      "questionId": "EX-OS-EXT-002",
+      "topicId": "OS-EXT-002",
+      "prompt": "单核、非抢占 FCFS，无切换开销。A 于时刻 0 到达，CPU 突发 5；B 于时刻 2 到达，CPU 突发 2，无 I/O。求 B 的首次响应、周转和等待时间，指出本例两个数值相等的原因。"
+    },
+    {
+      "questionId": "EX-OS-EXT-003",
+      "topicId": "OS-EXT-003",
+      "prompt": "按字节编址，每页 1024 字节，虚拟地址 2053 所在页映射到物理页框 6，页号和页框号从 0 起。写出虚拟页号、页内偏移、物理地址。"
+    },
+    {
+      "questionId": "EX-OS-EXT-004",
+      "topicId": "OS-EXT-004",
+      "prompt": "某合法文件映射页 P 未驻留。可用页框为零，题设规定系统必须置换一个有后备副本的驻留页；候选 X 的脏位为 0、Y 的脏位为 1。其他条件相同且后备存储只在必要时更新。分别选 X、Y 时，在复用页框前哪种情况需要先保存受害页的改动，为什么？"
+    },
+    {
+      "questionId": "EX-CN-EXT-001",
+      "topicId": "CN-EXT-001",
+      "prompt": "TCP 接收端起初期望字节 500。依次收到并保留闭区间 [500,519]、[530,539]、[520,529] 的数据。无 SYN/FIN、序号回绕和丢弃，每段到达后立即发累计确认。列出三个确认号。"
+    },
+    {
+      "questionId": "EX-CN-EXT-002",
+      "topicId": "CN-EXT-002",
+      "prompt": "路由表有 0.0.0.0/0→A、10.0.0.0/8→B、10.4.0.0/16→C，无其他表项。求目的地址 10.4.9.1 和 10.5.9.1 各选哪个出口，并解释选择规则。"
+    },
+    {
+      "questionId": "EX-CN-EXT-003",
+      "topicId": "CN-EXT-003",
+      "prompt": "1000 字节的分组经过两条各 8 Mbit/s 的链路，中间采用存储转发。两段传播时延各 2 ms，不计排队和处理，从源发送首比特到目的收下末比特共多久？M 取十进制。"
+    },
+    {
+      "questionId": "EX-CN-EXT-004",
+      "topicId": "CN-EXT-004",
+      "prompt": "TCP 发送端此刻 rwnd=5000 字节、cwnd=4000 字节，已经在途且未确认 2500 字节。其他发送条件均满足，两窗口在此刻固定；最多还能立即发送多少新数据？"
+    },
+    {
+      "questionId": "EX-MA-EXT-001",
+      "topicId": "MA-EXT-001",
+      "prompt": "函数 f(x)=x²+x，在 [1,3] 上满足拉格朗日中值定理。求全部满足定理结论的 ξ，并写出能使用定理的条件。"
+    },
+    {
+      "questionId": "EX-MA-EXT-002",
+      "topicId": "MA-EXT-002",
+      "prompt": "设线性方程组 x+y=3、2x+2y=6。求全部实数解，并判断把第二式右端改为 7 后的可解性。"
+    },
+    {
+      "questionId": "EX-MA-EXT-003",
+      "topicId": "MA-EXT-003",
+      "prompt": "使用 u=1+x² 换元计算定积分 ∫₀¹ 2x/(1+x²) dx。写出两个新积分限和结果。"
+    },
+    {
+      "questionId": "EX-EN-EXT-001",
+      "topicId": "EN-EXT-001",
+      "prompt": "阅读原创句：Although the pilot survey drew only twelve replies, the team retained the questionnaire because the interviews exposed no ambiguous items. 分别摘出让步信息和保留问卷的直接理由，用中文概括即可。"
+    },
+    {
+      "questionId": "EX-EN-EXT-002",
+      "topicId": "EN-EXT-002",
+      "prompt": "研究记录只表明：Participants who cycled to work reported less stress; the study did not assign commuting methods. 在 causes 和 is associated with 中，选出更符合证据的谓语并完整写出一句通顺的英文概括。"
+    },
+    {
+      "questionId": "EX-EN-EXT-003",
+      "topicId": "EN-EXT-003",
+      "prompt": "给课程负责人写英文邮件，礼貌请求在周五前收到项目反馈。原句 Send me feedback by Friday. 请改写一句，保留反馈对象和期限，不暗示对方已经答应。"
+    },
+    {
+      "questionId": "EX-PO-EXT-001",
+      "topicId": "PO-EXT-001",
+      "prompt": "据《中华人民共和国宪法》第六十二条、第六十七条，甲说“制定和修改刑事、民事、国家机构的和其他基本法律，是全国人大列明的职权”；乙说“全国人大常委会在全国人大闭会期间可以不受限制地修改这些基本法律”。分别判断并说明乙句需要加上的限制。"
+    },
+    {
+      "questionId": "EX-PO-EXT-002",
+      "topicId": "PO-EXT-002",
+      "prompt": "仅据《中华人民共和国宪法》第六十四条，假设全国人民代表大会代表共 3000 人，由其中 590 人联名提议修改宪法，且没有全国人大常委会提议。判断这一路径是否达到提议门槛，并计算有效提议进入表决时，3000 名代表至少需要多少人赞成才能通过修宪。"
+    }
+  ]
+}
