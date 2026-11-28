@@ -6,15 +6,16 @@
 
 ## 选择版本
 
-当前版本：`3.0.0-rc.1`（公开预发布版，15 个默认入口）。想沿用既有学习流程，默认安装稳定版 `v2.8.0`。想试用可复算的变式题、主观题分步评分、考点覆盖图或大纲差异对照，可选择本次 RC。
+当前版本：`3.0.0`（15 个默认入口）。如果依赖旧技能 ID，可继续使用 `v2.8.0`，或按[入口迁移表](docs/skill-migration.md)切换。
 
 | 版本 | 适合谁 | 下载 |
 | --- | --- | --- |
-| `v2.8.0` 稳定版 | 优先使用稳定版的 17 个技能入口 | [稳定版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
+| `v3.0.0` | 使用 15 个重组后的入口、可验算变式和新版知识资源 | [v3.0.0 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0) |
+| `v2.8.0` 上一稳定版 | 继续使用原有的 17 个技能入口 | [上一版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
 | `v3.0.0-rc.1` 预发布版 | 使用 15 个重组后的入口、60 张原有知识卡，以及新增的 24 条知识与 24 道原创题 | [RC Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0-rc.1) |
 | `v2.9.0-dev.1` 历史预发布版 | 使用原有 17 个入口和 60 张公共知识卡 | [历史 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.9.0-dev.1) |
 
-完整插件包括跨科学习、复习管理和资料核验。独立三 Skill 附加包沿用各自的技能 ID，按独立版本管理。本次完整插件发布的文件与已知限制见[发布说明](docs/release-3.0.0-rc.1.md)。
+完整插件包括跨科学习、复习管理和资料核验。独立三 Skill 附加包沿用各自的技能 ID，按独立版本管理。本次完整插件的文件与已知限制见[发布说明](docs/release-3.0.0.md)。
 
 ## 安装与第一次使用
 
@@ -23,41 +24,34 @@
 在支持插件命令的 Codex CLI 中，安装固定的稳定版：
 
 ```powershell
-codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0
 codex plugin add kaoyan-408@kaoyan-408
 ```
 
-要试用 `v3.0.0-rc.1`，在单独的配置中安装固定预发布标签：
+如需回退，在单独的配置中安装上一稳定版本：
 
 ```powershell
-codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0-rc.1
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
 codex plugin add kaoyan-408@kaoyan-408
 codex plugin list --json
 ```
 
-若客户端支持本地市场，也可以先检出所选版本，在客户端的插件目录选择该仓库提供的市场。以下两条分别准备稳定版和 RC 仓库；按需要选择一条执行。
+若客户端支持本地市场，也可以先检出所选版本，在客户端的插件目录选择该仓库提供的市场。以下两条分别准备当前版本和回退版本；按需要选择一条执行。
 
 ```powershell
-git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-stable
-git clone --branch v3.0.0-rc.1 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-rc
+git clone --branch v3.0.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-stable
+git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-previous
 ```
 
 安装后核对启用版本，重新加载客户端并新建对话。已有同名市场时，先核对其来源，并备份已保存的学习记录，再按[安装与恢复指南](docs/installation.md)切换。
 
 ### 下载与校验
 
-下载完整插件、对应的 SHA-256 文件和 MIT 许可证。使用或再分发时请保留许可证中的版权声明和许可声明。[完整插件 ZIP](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0-rc.1/kaoyan-408-3.0.0-rc.1.zip) · [SHA-256](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0-rc.1/kaoyan-408-3.0.0-rc.1.zip.sha256) · [LICENSE](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0-rc.1/LICENSE)
-
-`v3.0.0-rc.1` 完整 ZIP 的 SHA-256 为 `49a0544ff7b0fbdb84cba68d584c1b53414d4c11c1e3d13978f195a5500df090`。在 RC 仓库根目录运行下面的命令，用实际下载路径替换 `$zipPath`。校验失败时停止安装，核对版本和下载文件。
-
-```powershell
-$zipPath = "kaoyan-408-3.0.0-rc.1.zip"
-python scripts/install_local.py verify-release --zip $zipPath --version 3.0.0-rc.1 --sha256 49a0544ff7b0fbdb84cba68d584c1b53414d4c11c1e3d13978f195a5500df090
-```
+下载[完整插件 ZIP](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0/kaoyan-408-3.0.0.zip)、对应的 [SHA-256 文件](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0/kaoyan-408-3.0.0.zip.sha256)和 [MIT 许可证](https://github.com/yq6666-66/408-codex-plugin/releases/download/v3.0.0/LICENSE)。[安装与恢复指南](docs/installation.md)包含校验命令。校验失败时停止安装，核对版本和下载文件。
 
 ### 开始一段学习
 
-以下是本预发布版的使用示例。逐条复制即可开始。
+以下是使用示例。逐条复制即可开始。
 
 | 发给插件的请求 | 本轮要得到的帮助 |
 | --- | --- |
@@ -118,18 +112,19 @@ python scripts/install_local.py verify-release --zip $zipPath --version 3.0.0-rc
 
 ## 平台、权限与验证范围
 
-| 宿主 | 本版已经核对的范围 | 证据和限制 |
+| 宿主 | 已核对的范围 | 证据和限制 |
 | --- | --- | --- |
-| Codex CLI 0.146.0（Windows） | 隔离安装，模型可见目录列出 15 个入口；可恢复到稳定版的 17 个入口 | [实际安装和恢复](docs/candidate-results.md)。首次自然请求在登录环节返回 HTTP 401。 |
-| Codex CLI 0.146.0（Ubuntu） | 独立安装，三组原生文件系统隔离探针通过 | [原生运行记录](eval/vNext-acceptance/final/REPORT.md)。三个配置均需登录，教学表现尚无可比回答。 |
-| 本地 Codex App 普通聊天 | 登记 15 个自然请求用例，14 个取得完整答复；其中 13 个首轮读取预期入口 | 单项招生事实核验读到了相邻的院校调研技能。评分侧文件在权限探针中可读，未建立严格隔离。[发布说明](docs/release-3.0.0-rc.1.md) |
-| Codex 桌面子代理 | 直接指定技能，使用隔离网关读取候选并复核计算 | [单轮与连续教学记录](eval/vNext-acceptance/final/REPORT.md)。 |
+| v3.0.0：Codex CLI 0.172.0-alpha.2（Linux） | 隔离安装和包内容核对通过，可回退至 v2.8.0 | 隔离配置未登录，尚无自然请求结果。 |
+| 历史 RC：Codex CLI 0.146.0（Windows） | 隔离安装，模型可见目录列出 15 个入口；可恢复到稳定版的 17 个入口 | [实际安装和恢复](docs/candidate-results.md)。首次自然请求在登录环节返回 HTTP 401。 |
+| 历史 RC：Codex CLI 0.146.0（Ubuntu） | 独立安装，三组原生文件系统隔离探针通过 | [原生运行记录](eval/vNext-acceptance/final/REPORT.md)。三个配置均需登录，教学表现尚无可比回答。 |
+| 历史 RC：本地 Codex App 普通聊天 | 登记 15 个自然请求用例，14 个取得完整答复；其中 13 个首轮读取预期入口 | 单项招生事实核验读到了相邻的院校调研技能。评分侧文件在权限探针中可读，未建立严格隔离。[发布说明](docs/release-3.0.0-rc.1.md) |
+| 历史 RC：Codex 桌面子代理 | 直接指定技能，使用隔离网关读取候选并复核计算 | [单轮与连续教学记录](eval/vNext-acceptance/final/REPORT.md)。 |
 | Claude Code、Cursor | 主插件保留对应清单，另有各自的独立三 Skill 包 | 本轮只核对包与装配。原生会话行为待测。 |
 | ZCode、WorkBuddy | 保留仓库现有导入入口 | 本轮原生安装和会话行为待测，旧版记录见[平台支持表](docs/platform-support.md)。 |
 
 插件的搜索、脚本和文件操作取决于宿主实际能力。学习记录为可选功能：只有在用户授权范围内写入，并且写入、读回和校验成功后，才报告已保存。记录 Schema 1.2 保持 1.0／1.1 读取兼容；回退版本前应备份记录，旧版对新字段的处理以旧版契约为准。
 
-当前预发布版的包摘要与平台结果见[发布说明](docs/release-3.0.0-rc.1.md)和[构建验收记录](docs/candidate-results.md)，先前 `v2.9.0-dev.1` 的结果见[历史交付记录](eval/v2.9-acceptance/candidate-delivery.md)。
+历史 RC 的包摘要与平台结果见[发布说明](docs/release-3.0.0-rc.1.md)和[构建验收记录](docs/candidate-results.md)，先前 `v2.9.0-dev.1` 的结果见[历史交付记录](eval/v2.9-acceptance/candidate-delivery.md)。
 
 ## 更多资料
 
