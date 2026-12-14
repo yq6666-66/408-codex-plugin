@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三重积分立体区域与动态切片（3D 可拖拽）</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="slice">先二后一（水平切片）</button>
+      <button class="tab" data-tab="proj">先一后二（穿线投影）</button>
+      <button class="tab" data-tab="sph">球面坐标 (ρ,φ,θ)</button>
+    </div>
+    <div class="ctrls">
+      <label class="mono">切片 z=<span id="zv">0.60</span></label>
+      <input id="z-slider" type="range" min="0.1" max="1.0" step="0.05" value="0.6" style="width:95px;accent-color:var(--primary,var(--v-primary))"/>
+      <button class="btn" id="v-reset">复位视角</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="c3d" class="canvas-3d"></canvas></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c3d');
+const ctx = canvas.getContext('2d');
+const zSlider = document.getElementById('z-slider');
+let tab = 'slice', yaw = 0.72, pitch = 0.42, dragging = false, lx = 0, ly = 0;
+
+function cssVar(name, fb) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb; }
+function project(x, y, z, w, h) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x*cy - y*sy, y1 = x*sy + y*cy, y2 = y1*cp - z*sp, z2 = y1*sp + z*cp;
+  const sc = Math.min(w, h) * 0.34 * (4.2 / (4.2 - y2 * 0.35));
+  return { sx: w*0.5 + x1*sc, sy: h*0.72 - z2*sc, depth: y2 };
+}
+
+function drawRing(r, z, w, h, stroke, fill, alpha) {
+  const N = 36; ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const th = (i / N) * Math.PI * 2;
+    const p = project(r * Math.cos(th), r * Math.sin(th), z, w, h);
+    if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+  }
+  if (fill) { ctx.fillStyle = fill; ctx.globalAlpha = alpha; ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function draw() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const zc = parseFloat(zSlider.value);
+  document.getElementById('zv').textContent = zc.toFixed(2);
+  if (tab === 'slice') {
+    document.getElementById('info-title').textContent = `先二后一（切片法）：Ω 由 z=√(x²+y²) 与 z=1 围成 → 截面 Dz 半径 r=z=${zc.toFixed(2)}，面积 πz²`;
+    document.getElementById('info-desc').textContent = '当被积函数仅含 z（如 f(z)）时优先用切片法：∫₀¹ f(z) dz ∬_{Dz} dxdy = ∫₀¹ πz² f(z) dz（拖动滑块观察圆盘面积随 z 变化）。';
+  } else if (tab === 'proj') {
+    document.getElementById('info-title').textContent = '先一后二（穿线法）：投影域 Dxy 为单位圆 x²+y²≤1，竖线由 z=√(x²+y²) 穿入、z=1 穿出';
+    document.getElementById('info-desc').textContent = '适用于上下边界显式给出且投影清晰：∬_{Dxy} dxdy ∫_{√(x²+y²)}^1 f(x,y,z) dz，配合柱面坐标 dxdy = r dr dθ。';
+  } else {
+    document.getElementById('info-title').textContent = '球面坐标 (ρ, φ, θ)：dV = ρ² sinφ dρ dφ dθ（锥面 φ = π/4，顶面 ρ = secφ）';
+    document.getElementById('info-desc').textContent = '球心在原点且含 x²+y²+z² 时首选球面坐标：θ∈[0,2π]，极角 φ 从 z 轴正半轴向下量（锥面 z=√(x²+y²) 对应 φ=π/4）。';
+  }
+
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(300, rect.width || 500), h = rect.height || 225;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const fg = cssVar('--foreground', cssVar('--v-fg', '#0f172a'));
+  const border = cssVar('--border', cssVar('--v-border', '#94a3b8'));
+  const pri = cssVar('--primary', cssVar('--v-primary', '#0f766e'));
+  const warn = cssVar('--warning', cssVar('--v-warning', '#d97706'));
+  const ok = cssVar('--success', cssVar('--v-success', '#15803d'));
+
+  // Axes
+  const o = project(0, 0, 0, w, h);
+  [[1.4,0,0,'x'],[0,1.4,0,'y'],[0,0,1.35,'z']].forEach(([ax,ay,az,lbl]) => {
+    const p = project(ax, ay, az, w, h);
+    ctx.strokeStyle = border; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
+    ctx.fillStyle = fg; ctx.font = 'bold 12px monospace'; ctx.fillText(lbl, p.sx + 4, p.sy + 4);
+  });
+
+  // Projection disk on z=0
+  drawRing(1.0, 0, w, h, tab === 'proj' ? ok : border, tab === 'proj' ? ok : null, 0.22);
+  // Cone wireframe + top lid z=1
+  for (let i = 0; i < 12; i++) {
+    const th = (i / 12) * Math.PI * 2;
+    const topP = project(Math.cos(th), Math.sin(th), 1.0, w, h);
+    ctx.strokeStyle = pri; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(topP.sx, topP.sy); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  drawRing(1.0, 1.0, w, h, pri, pri, 0.14);
+
+  if (tab === 'slice') {
+    drawRing(zc, zc, w, h, warn, warn, 0.42);
+  } else if (tab === 'proj') {
+    [[0.4,0.2],[-0.35,0.35],[0.15,-0.5]].forEach(([px,py]) => {
+      const z0 = Math.hypot(px, py);
+      const a = project(px, py, 0, w, h), b = project(px, py, z0, w, h), c = project(px, py, 1.0, w, h);
+      ctx.strokeStyle = ok; ctx.setLineDash([4,3]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle = warn; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(b.sx, b.sy); ctx.lineTo(c.sx, c.sy); ctx.stroke();
+    });
+  } else {
+    const ray = project(0.65, 0.25, 0.95, w, h);
+    ctx.strokeStyle = warn; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(ray.sx, ray.sy); ctx.stroke();
+    ctx.fillStyle = warn; ctx.font = 'bold 12px monospace'; ctx.fillText('ρ (φ≤π/4)', ray.sx + 5, ray.sy);
+  }
+}
+
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!dragging) return; yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; draw(); });
+canvas.addEventListener('pointerup', () => { dragging = false; });
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+zSlider.oninput = draw;
+document.getElementById('v-reset').onclick = () => { yaw = 0.72; pitch = 0.42; draw(); };
+window.addEventListener('resize', draw);
+window.addEventListener('themechange', draw);
+draw();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

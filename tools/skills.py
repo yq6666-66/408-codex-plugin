@@ -39,6 +39,42 @@ PLUGIN_SHARED_RESOURCES.update({
     for point_id in KNOWLEDGE_CARD_IDS
 })
 PLUGIN_SHARED_RESOURCES["src/shared/calculation/knowledge_cards.py"] = "plugins/kaoyan-408/scripts/knowledge_cards.py"
+VISUALIZER_FILENAMES = (
+    "ds-mst.html",
+    "ds-aov-aoe.html",
+    "ds-dijkstra.html",
+    "ds-trees.html",
+    "ds-bplus-tree.html",
+    "ds-hash-collision.html",
+    "ds-hash-asl.html",
+    "ds-sort-insertion.html",
+    "ds-sort-exchange.html",
+    "ds-sort-selection.html",
+    "ds-sort-merge.html",
+    "ds-sort-radix.html",
+    "ds-sort-external.html",
+    "co-ieee754.html",
+    "co-cache-mapping.html",
+    "co-pipeline.html",
+    "os-cpu-scheduling.html",
+    "os-banker.html",
+    "os-page-replacement.html",
+    "os-disk-scheduling.html",
+    "cn-subnet-cidr.html",
+    "cn-tcp-handshake.html",
+    "cn-tcp-congestion.html",
+    "math-calculus-extrema.html",
+    "math-double-integral.html",
+    "math-linear-transform.html",
+    "math-prob-normal.html",
+    "math-3d-surfaces.html",
+    "math-3d-triple-integral.html",
+    "math-3d-vector-space.html",
+    "en-long-sentence.html",
+    "en-reading-logic.html",
+    "pol-timeline-history.html",
+    "pol-marx-framework.html",
+)
 # Independent exports keep their original IDs. Their teaching procedures also
 # supply three mode documents inside the full plugin, outside its Skill tree.
 PLUGIN_TUTOR_MODES = {
@@ -50,6 +86,11 @@ FULL_PLUGIN_MATERIALS = {
     f"src/shared/references/study-materials/{name}.json": f"plugins/kaoyan-408/references/study-materials/{name}.json"
     for name in ("entries", "questions", "sources")
 }
+FULL_PLUGIN_MATERIALS["src/shared/calculation/visual_demos.py"] = "plugins/kaoyan-408/scripts/visual_demos.py"
+FULL_PLUGIN_MATERIALS.update({
+    f"src/shared/assets/visualizers/{name}": f"plugins/kaoyan-408/assets/visualizers/{name}"
+    for name in VISUALIZER_FILENAMES
+})
 PLUGIN_SHARED_RESOURCES.update(FULL_PLUGIN_MATERIALS)
 
 

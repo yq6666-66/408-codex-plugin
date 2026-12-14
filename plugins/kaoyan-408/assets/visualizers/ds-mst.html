@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button id="btn-kruskal" type="button" class="px-2.5 py-1 font-medium transition-colors cursor-pointer">
+          克鲁斯卡尔 (Kruskal)
+        </button>
+        <button id="btn-prim" type="button" class="px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">
+          普里姆 (Prim)
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          上一步
+        </button>
+        <span id="step-label" class="font-mono tabular-nums px-1.5 text-[var(--muted-foreground)]">0 / 5</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          下一步
+        </button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">
+          重置
+        </button>
+      </div>
+    </div>
+
+    <!-- Graph SVG -->
+    <div class="w-full overflow-x-auto">
+      <svg id="graph-svg" viewBox="0 0 520 205" class="w-full max-w-[520px] mx-auto block select-none" aria-label="最小生成树演示图">
+        <g id="edges-layer"></g>
+        <g id="nodes-layer"></g>
+      </svg>
+    </div>
+
+    <!-- Legend -->
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block w-4 h-0.5 bg-[var(--success)]"></span>已入 TE
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block w-4 h-0.5 border-t-2 border-dashed border-[var(--warning)]"></span>当前候选
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block w-4 h-0.5 border-t-2 border-dashed border-[var(--error)]"></span>成环舍弃
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>顶点 ∈ U
+      </span>
+    </div>
+
+    <!-- Step info -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-xs leading-relaxed">
+      <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[var(--muted-foreground)]">
+        <span id="set-u"></span>
+        <span id="set-te"></span>
+      </div>
+      <p id="step-desc" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const nodes = [
+      { id: 'v1', label: 'v₁', x: 76, y: 102 },
+      { id: 'v2', label: 'v₂', x: 204, y: 36 },
+      { id: 'v3', label: 'v₃', x: 204, y: 168 },
+      { id: 'v4', label: 'v₄', x: 356, y: 36 },
+      { id: 'v5', label: 'v₅', x: 356, y: 168 }
+    ];
+
+    const edges = [
+      { id: 'e23', u: 'v2', v: 'v3', w: 1, lx: 218, ly: 102 },
+      { id: 'e13', u: 'v1', v: 'v3', w: 2, lx: 128, ly: 149 },
+      { id: 'e12', u: 'v1', v: 'v2', w: 3, lx: 128, ly: 55 },
+      { id: 'e45', u: 'v4', v: 'v5', w: 4, lx: 372, ly: 102 },
+      { id: 'e34', u: 'v3', v: 'v4', w: 5, lx: 288, ly: 112 },
+      { id: 'e24', u: 'v2', v: 'v4', w: 6, lx: 280, ly: 22 },
+      { id: 'e35', u: 'v3', v: 'v5', w: 7, lx: 280, ly: 186 }
+    ];
+
+    const edgeText = {
+      e23: '(v₂,v₃)',
+      e13: '(v₁,v₃)',
+      e12: '(v₁,v₂)',
+      e45: '(v₄,v₅)',
+      e34: '(v₃,v₄)',
+      e24: '(v₂,v₄)',
+      e35: '(v₃,v₅)'
+    };
+
+    const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+    const kruskalSteps = [
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: [],
+        candidates: [],
+        rejected: [],
+        active: null,
+        desc: '初值：U = V（5个孤立顶点），TE = {}。将所有边按权值从小到大排序：1, 2, 3, 4, 5, 6, 7。'
+      },
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: ['e23'],
+        candidates: [],
+        rejected: [],
+        active: 'e23',
+        desc: '选权值最小边 (v₂,v₃)=1：两端不在同一连通分量，不成环 → 并入 TE（|TE| = 1）。'
+      },
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: ['e23', 'e13'],
+        candidates: [],
+        rejected: [],
+        active: 'e13',
+        desc: '选下一条最小边 (v₁,v₃)=2：不成环 → 并入 TE（|TE| = 2）。'
+      },
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: ['e23', 'e13'],
+        candidates: [],
+        rejected: ['e12'],
+        active: 'e12',
+        desc: '考察边 (v₁,v₂)=3：加入后会与 (v₁,v₃)、(v₂,v₃) 形成回路 v₁-v₂-v₃ → 舍弃！'
+      },
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: ['e23', 'e13', 'e45'],
+        candidates: [],
+        rejected: ['e12'],
+        active: 'e45',
+        desc: '选边 (v₄,v₅)=4：不成环 → 并入 TE（|TE| = 3）。此时 TE 是两棵互不相连的树（森林）。'
+      },
+      {
+        uSet: ['v1', 'v2', 'v3', 'v4', 'v5'],
+        te: ['e23', 'e13', 'e45', 'e34'],
+        candidates: [],
+        rejected: ['e12'],
+        active: 'e34',
+        desc: '选边 (v₃,v₄)=5：连接两棵子树，不成环 → 并入 TE。已有 n-1 = 4 条边，结束！总权值 = 12。'
+      }
+    ];
+
+    const primSteps = [
+      {
+        uSet: ['v1'],
+        te: [],
+        candidates: ['e12', 'e13'],
+        rejected: [],
+        active: null,
+        desc: '初值：从 v₁ 出发，U = {v₁}，TE = {}。横跨 U 与 V-U 的候选边为 (v₁,v₃)=2、(v₁,v₂)=3。'
+      },
+      {
+        uSet: ['v1', 'v3'],
+        te: ['e13'],
+        candidates: ['e23', 'e12', 'e34', 'e35'],
+        rejected: [],
+        active: 'e13',
+        desc: '选横跨边中最小的 (v₁,v₃)=2 → v₃ 并入 U，边并入 TE。更新横跨边，当前最小为 (v₂,v₃)=1。'
+      },
+      {
+        uSet: ['v1', 'v3', 'v2'],
+        te: ['e13', 'e23'],
+        candidates: ['e34', 'e24', 'e35'],
+        rejected: [],
+        active: 'e23',
+        desc: '选横跨边中最小的 (v₂,v₃)=1 → v₂ 并入 U。此时 (v₁,v₂) 两端均在 U 中，自动排除，不会成环。'
+      },
+      {
+        uSet: ['v1', 'v3', 'v2', 'v4'],
+        te: ['e13', 'e23', 'e34'],
+        candidates: ['e45', 'e35'],
+        rejected: [],
+        active: 'e34',
+        desc: '在横跨边 (v₃,v₄)=5、(v₂,v₄)=6、(v₃,v₅)=7 中选最小 (v₃,v₄)=5 → v₄ 并入 U。'
+      },
+      {
+        uSet: ['v1', 'v3', 'v2', 'v4', 'v5'],
+        te: ['e13', 'e23', 'e34', 'e45'],
+        candidates: [],
+        rejected: [],
+        active: 'e45',
+        desc: '在横跨边 (v₄,v₅)=4、(v₃,v₅)=7 中选最小 (v₄,v₅)=4 → v₅ 并入 U。U = V 且 |TE| = 4，结束！总权值 = 12。'
+      }
+    ];
+
+    let mode = 'kruskal';
+    let stepIdx = 0;
+
+    const btnKruskal = document.getElementById('btn-kruskal');
+    const btnPrim = document.getElementById('btn-prim');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const edgesLayer = document.getElementById('edges-layer');
+    const nodesLayer = document.getElementById('nodes-layer');
+    const setU = document.getElementById('set-u');
+    const setTE = document.getElementById('set-te');
+    const stepDesc = document.getElementById('step-desc');
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function render() {
+      const steps = mode === 'kruskal' ? kruskalSteps : primSteps;
+      const st = steps[stepIdx];
+
+      // Toggle styles
+      btnKruskal.className = 'px-2.5 py-1 font-medium transition-colors cursor-pointer ' +
+        (mode === 'kruskal'
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      btnPrim.className = 'px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer ' +
+        (mode === 'prim'
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+
+      stepLabel.textContent = `${stepIdx} / ${steps.length - 1}`;
+      btnPrev.disabled = stepIdx === 0;
+      btnNext.disabled = stepIdx === steps.length - 1;
+
+      edgesLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      // Draw edges
+      for (const e of edges) {
+        const a = nodeMap[e.u];
+        const b = nodeMap[e.v];
+        const inTE = st.te.includes(e.id);
+        const isRejected = st.rejected.includes(e.id);
+        const isCand = st.candidates.includes(e.id);
+        const isActive = st.active === e.id;
+
+        let stroke = 'var(--border, var(--v-border))';
+        let width = '2';
+        let dash = '';
+        let labelColor = 'var(--muted-foreground, var(--v-muted-foreground))';
+
+        if (inTE) {
+          stroke = 'var(--success, var(--v-success))';
+          width = isActive ? '4.5' : '3.5';
+          labelColor = 'var(--success, var(--v-success))';
+        } else if (isRejected) {
+          stroke = 'var(--error, var(--v-error))';
+          width = '3';
+          dash = '6 4';
+          labelColor = 'var(--error, var(--v-error))';
+        } else if (isCand) {
+          stroke = 'var(--warning, var(--v-warning))';
+          width = '2.5';
+          dash = '5 4';
+          labelColor = 'var(--warning, var(--v-warning))';
+        }
+
+        const line = svgEl('line', {
+          x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+          stroke,
+          'stroke-width': width,
+          'stroke-linecap': 'round'
+        });
+        if (dash) line.setAttribute('stroke-dasharray', dash);
+        edgesLayer.appendChild(line);
+
+        // Label pill background
+        const bg = svgEl('rect', {
+          x: e.lx - 13, y: e.ly - 10,
+          width: isRejected ? 32 : 26, height: 20,
+          rx: 5,
+          fill: 'var(--card, var(--v-card))',
+          stroke: inTE || isRejected || isCand ? stroke : 'var(--card-border, var(--v-card-border))',
+          'stroke-width': '1'
+        });
+        edgesLayer.appendChild(bg);
+
+        const text = svgEl('text', {
+          x: isRejected ? e.lx + 3 : e.lx,
+          y: e.ly + 4,
+          'text-anchor': 'middle',
+          'font-size': '12',
+          'font-weight': inTE || isRejected || isCand ? '700' : '500',
+          fill: labelColor
+        });
+        text.textContent = isRejected ? `${e.w}×` : `${e.w}`;
+        edgesLayer.appendChild(text);
+      }
+
+      // Draw nodes
+      for (const n of nodes) {
+        const inU = st.uSet.includes(n.id);
+        const circle = svgEl('circle', {
+          cx: n.x, cy: n.y, r: 19,
+          fill: inU ? 'var(--primary, var(--v-primary))' : 'var(--card, var(--v-card))',
+          stroke: inU ? 'var(--primary, var(--v-primary))' : 'var(--border, var(--v-border))',
+          'stroke-width': '2.5'
+        });
+        nodesLayer.appendChild(circle);
+
+        const label = svgEl('text', {
+          x: n.x, y: n.y + 4.5,
+          'text-anchor': 'middle',
+          'font-size': '13',
+          'font-weight': '700',
+          fill: inU ? 'var(--primary-foreground, var(--v-primary-foreground))' : 'var(--foreground, var(--v-foreground))'
+        });
+        label.textContent = n.label;
+        nodesLayer.appendChild(label);
+      }
+
+      // Update text status
+      const uLabels = st.uSet.map(id => nodeMap[id].label).join(', ');
+      const teLabels = st.te.length ? st.te.map(id => edgeText[id]).join(', ') : '∅';
+      setU.textContent = `U = {${uLabels}}`;
+      setTE.textContent = `TE = {${teLabels}}`;
+      stepDesc.textContent = st.desc;
+    }
+
+    btnKruskal.addEventListener('click', () => { mode = 'kruskal'; stepIdx = 0; render(); });
+    btnPrim.addEventListener('click', () => { mode = 'prim'; stepIdx = 0; render(); });
+    btnPrev.addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; render(); } });
+    btnNext.addEventListener('click', () => {
+      const max = (mode === 'kruskal' ? kruskalSteps : primSteps).length - 1;
+      if (stepIdx < max) { stepIdx++; render(); }
+    });
+    btnReset.addEventListener('click', () => { stepIdx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

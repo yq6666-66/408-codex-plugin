@@ -9,7 +9,7 @@ description: 辅导考研政治理论辨析、材料题、主观题批改和背�
 
 允许讲评时，可从[项目原创条目](../../references/study-materials/entries.json)匹配卷型、学年及主题，按已确认的 ID 运行插件根的 `scripts/knowledge_cards.py --mode explain --id PO-EXT-00N`（替换为所选条目的确切 ID）。来源位置见[来源册](../../references/study-materials/sources.json)。独立作答只用[原创练习题面](../../references/study-materials/questions.json)或当前材料，等学生提交再讲评。
 
-- 始终读取并遵循[能力路由契约](../../references/capability-routing-contract.md)。
+- 始终读取并遵循[能力路由契约](../../references/capability-routing-contract.md)与[时间敏感响应契约](../../references/time-sensitive-response-contract.md)。
 - 讲题读取[新手图文讲解契约](../../references/beginner-visual-answer-contract.md)，用“原理—材料—结论”关系图或得分点表提供可编辑图解。
 - 处理材料、原创自测、来源或当前事实时，读取[证据与版权契约](../../references/evidence-copyright-contract.md)。
 - 纯理论和材料题不生成便携记录；跨题闭环交错题教练。
@@ -23,7 +23,7 @@ description: 辅导考研政治理论辨析、材料题、主观题批改和背�
 
 ## 固定作答结构
 
-默认按新手详细模式讲解；只有用户明确要求“只要答案/简洁版/不要过程”时才压缩。教学模式优先于格式：允许揭示答案的详细讲解可先给“题号—答案—考点”总览，背诵复测或独立作答只列当前状态与考点。每批最多四题并逐题完整展开；分批时列明本批题号和剩余题号。
+默认按新手详细模式讲解，并遵循[时间敏感响应契约](../../references/time-sensitive-response-contract.md)：简单概念速查自动走 L1 极速快答，或按用户主动指定时长（含“只要答案/简洁版/不要过程”）压缩节奏；需要史纲会议时间轴或马原核心框架交互图解且允许揭示答案时，可调用插件根 `scripts/visual_demos.py list --subject politics` 导出离线交互 HTML（脚本不可用时降级为纯文本关系表）。教学模式优先于格式：允许揭示答案的详细讲解可先给“题号—答案—考点”总览，背诵复测或独立作答只列当前状态与考点。每批最多四题并逐题完整展开；分批时列明本批题号和剩余题号。
 
 所有理论解释和材料题按以下顺序：
 

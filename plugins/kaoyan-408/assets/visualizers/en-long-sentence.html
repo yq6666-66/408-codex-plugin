@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考研英语长难句三步分层拆解</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span style="font-weight:600">长难句三步拆解法（找谓语定主干 → 剥离修饰 → 意群重组）</span>
+    <div class="ctrls">
+      <button class="btn" id="btn-prev">上一步</button>
+      <span class="step-num" id="step-num">0 / 3</span>
+      <button class="btn pri" id="btn-next">下一步</button>
+      <button class="btn" id="btn-reset">重置</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const steps = [
+  {
+    html: 'The policy, <span>which aims to curb urban congestion</span>, <span>although criticized by commuters who rely on private cars</span>, has significantly improved air quality.',
+    title: '第 0 步（原创考研风格例句）：通读原句，先别逐字硬译',
+    desc: '面对 25+ 词长难句，第一动作不是查生词，而是找“核心谓语动词”和“从句引导词（which / although / who）”。'
+  },
+  {
+    html: '<b style="color:var(--primary,var(--v-primary));text-decoration:underline">The policy</b>, <span style="opacity:0.4">which aims to curb urban congestion, although criticized by commuters who rely on private cars,</span> <b style="color:var(--primary,var(--v-primary));text-decoration:underline">has significantly improved air quality</b>.',
+    title: '第 1 步（剥壳抓主干）：跳过两个逗号间的插入语/从句，锁定主谓宾！',
+    desc: '主语 The policy + 谓语 has improved + 宾语 air quality（“该政策显著改善了空气质量”）。读懂主干，整句立场已定！'
+  },
+  {
+    html: '<span class="pill hi-pri">主干: The policy has improved air quality</span> <span class="pill hi-warn">定语从句: which aims to curb urban congestion (修饰 policy)</span> <span class="pill hi-ok">让步状语: although criticized by commuters [who rely on private cars]</span>',
+    title: '第 2 步（分层贴标签）：拆清修饰关系与嵌套从句',
+    desc: '注意 although 后省略了主语和 be 动词（= although it is criticized）；who 引导嵌套定语从句修饰 commuters（依赖私家车的通勤者）。'
+  },
+  {
+    html: '【意群重组译文】尽管这项旨在缓解城市拥堵的政策遭到了依赖私家车的通勤者批评，但它显著改善了空气质量。',
+    title: '第 3 步（中文重组与阅读考点）：让步从句常考“转折后才是作者真正立场”',
+    desc: '考研阅读遇到 although / while / despite 结构，主句内容（显著改善空气质量）才是核心结论，让步部分常用来设置“偷换态度”干扰项。'
+  }
+];
+let idx = 0;
+function render() {
+  const st = steps[idx];
+  document.getElementById('step-num').textContent = `${idx} / ${steps.length - 1}`;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === steps.length - 1;
+  document.getElementById('info-title').textContent = st.title;
+  document.getElementById('info-desc').textContent = st.desc;
+  document.getElementById('stage').innerHTML = `<div class="card-box">${st.html}</div>`;
+}
+document.getElementById('btn-prev').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('btn-next').onclick = () => { if (idx < steps.length - 1) { idx++; render(); } };
+document.getElementById('btn-reset').onclick = () => { idx = 0; render(); };
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

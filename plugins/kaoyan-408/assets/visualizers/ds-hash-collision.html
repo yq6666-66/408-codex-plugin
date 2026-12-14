@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button id="btn-linear" type="button" class="px-2.5 py-1 font-medium transition-colors cursor-pointer">
+          线性探测
+        </button>
+        <button id="btn-quad" type="button" class="px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">
+          二次探测
+        </button>
+        <button id="btn-chain" type="button" class="px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">
+          拉链法
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          上一步
+        </button>
+        <span id="step-label" class="font-mono tabular-nums px-1.5 text-[var(--muted-foreground)]">0 / 5</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          下一步
+        </button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">
+          重置
+        </button>
+      </div>
+    </div>
+
+    <!-- Formula & Key queue -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <span class="text-[var(--muted-foreground)]">H(k) = k % 7 (m=7)</span>
+      <div id="queue-strip" class="flex items-center gap-1"></div>
+      <span id="alpha-badge" class="text-[var(--primary)] font-semibold">α = 0/7 = 0.00</span>
+    </div>
+
+    <!-- Visual Area -->
+    <div id="visual-area" class="w-full overflow-x-auto py-1"></div>
+
+    <!-- Step info -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-xs leading-relaxed">
+      <div id="probe-line" class="font-mono text-[var(--muted-foreground)]"></div>
+      <p id="step-desc" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const keys = [12, 19, 26, 13, 33];
+    const M = 7;
+
+    const linearSteps = [
+      {
+        slots: [null, null, null, null, null, null, null],
+        insertedIdx: null, collisions: [],
+        probe: '待插入序列：12, 19, 26, 13, 33（其中 12、19、26、33 模 7 均余 5，互为同义词）',
+        desc: '初始为空表（m = 7）。线性探测遇到冲突时，按 dᵢ = 1, 2, 3, … 顺序往后找空位。'
+      },
+      {
+        slots: [null, null, null, null, null, 12, null],
+        insertedIdx: 5, collisions: [],
+        probe: '插入 12：H(12) = 12 % 7 = 5 → 直接放入（探测 1 次）',
+        desc: '地址 5 为空，直接存入 12，无冲突。'
+      },
+      {
+        slots: [null, null, null, null, null, 12, 19],
+        insertedIdx: 6, collisions: [5],
+        probe: '插入 19：H(19) = 5(冲突) → (5+1)%7 = 6（探测 2 次）',
+        desc: '19 与 12 同义词冲突，顺延 1 格占用了地址 6。'
+      },
+      {
+        slots: [26, null, null, null, null, 12, 19],
+        insertedIdx: 0, collisions: [5, 6],
+        probe: '插入 26：5(冲突) → 6(冲突) → (5+2)%7 = 0（探测 3 次）',
+        desc: '26 连续撞上 5、6，循环绕回到表头地址 0。此时 5、6、0 已连成一片。'
+      },
+      {
+        slots: [26, 13, null, null, null, 12, 19],
+        insertedIdx: 1, collisions: [6, 0],
+        probe: '插入 13：H(13) = 6(冲突) → 0(冲突) → 1（探测 3 次）',
+        desc: '【聚集现象】13 不是 12 的同义词（余 6），却因地址 6 和 0 被别人霸占，被迫顺延到 1！'
+      },
+      {
+        slots: [26, 13, 33, null, null, 12, 19],
+        insertedIdx: 2, collisions: [5, 6, 0, 1],
+        probe: '插入 33：5(撞) → 6(撞) → 0(撞) → 1(撞) → 2（探测 5 次）',
+        desc: '聚集像滚雪球一样加剧：33 连续冲突 4 次才落到地址 2，查找效率明显下降。'
+      }
+    ];
+
+    const quadSteps = [
+      {
+        slots: [null, null, null, null, null, null, null],
+        insertedIdx: null, collisions: [],
+        probe: '增量序列：dᵢ = +1², -1², +2², -2², …（m = 7 = 4×1+3，满足 4j+3 质数条件）',
+        desc: '初始为空表。二次探测向左右两侧跳跃探测，能把冲突记录分散开，减少聚集。'
+      },
+      {
+        slots: [null, null, null, null, null, 12, null],
+        insertedIdx: 5, collisions: [],
+        probe: '插入 12：H(12) = 5 → 直接放入（探测 1 次）',
+        desc: '地址 5 为空，直接存入 12。'
+      },
+      {
+        slots: [null, null, null, null, null, 12, 19],
+        insertedIdx: 6, collisions: [5],
+        probe: '插入 19：5(撞) → (5 + 1²)%7 = 6（探测 2 次）',
+        desc: '第 1 次探测偏移 +1²，落入地址 6。'
+      },
+      {
+        slots: [null, null, null, null, 26, 12, 19],
+        insertedIdx: 4, collisions: [5, 6],
+        probe: '插入 26：5(撞) → +1²=6(撞) → (5 - 1²)%7 = 4（探测 3 次）',
+        desc: '第 2 次探测偏移 -1²，往左跳到地址 4！没有像线性探测那样占掉地址 0。'
+      },
+      {
+        slots: [13, null, null, null, 26, 12, 19],
+        insertedIdx: 0, collisions: [6],
+        probe: '插入 13：H(13) = 6(撞) → (6 + 1²)%7 = 0（探测 2 次）',
+        desc: '地址 0 还是空的，13 只冲突 1 次就放进去了（比线性探测少撞一次）。'
+      },
+      {
+        slots: [13, null, 33, null, 26, 12, 19],
+        insertedIdx: 2, collisions: [5, 6, 4],
+        probe: '插入 33：5(撞) → +1²=6(撞) → -1²=4(撞) → (5 + 2²)%7 = 2（探测 4 次）',
+        desc: '第 3 次探测偏移 +2² = +4，直接跨过 0、1 落入地址 2，缓解了大片连续堆积。'
+      }
+    ];
+
+    const chainSteps = [
+      {
+        buckets: [[], [], [], [], [], [], []],
+        activeBucket: null, activeVal: null,
+        probe: '开散列表：数组只存头指针，同义词挂在同一个单链表（同义词子表）中',
+        desc: '初始时 7 个链表头指针全为空。不同散列地址之间彻底隔离，绝不会产生聚集。'
+      },
+      {
+        buckets: [[], [], [], [], [], [12], []],
+        activeBucket: 5, activeVal: 12,
+        probe: '插入 12：H(12) = 5 → 插入 5 号链表',
+        desc: '直接挂入 5 号同义词子表。'
+      },
+      {
+        buckets: [[], [], [], [], [], [12, 19], []],
+        activeBucket: 5, activeVal: 19,
+        probe: '插入 19：H(19) = 5 → 链入 5 号链表',
+        desc: '19 与 12 同义词，直接挂在 5 号链表中，完全不占用 6 号槽位。'
+      },
+      {
+        buckets: [[], [], [], [], [], [12, 19, 26], []],
+        activeBucket: 5, activeVal: 26,
+        probe: '插入 26：H(26) = 5 → 链入 5 号链表',
+        desc: '继续挂入 5 号链表，其余槽位依然干干净净。'
+      },
+      {
+        buckets: [[], [], [], [], [], [12, 19, 26], [13]],
+        activeBucket: 6, activeVal: 13,
+        probe: '插入 13：H(13) = 6 → 直接放入 6 号链表（0 次冲突！）',
+        desc: '【无聚集优势】13 算出的地址 6 完全没受 5 号同义词影响，一次命中！'
+      },
+      {
+        buckets: [[], [], [], [], [], [12, 19, 26, 33], [13]],
+        activeBucket: 5, activeVal: 33,
+        probe: '插入 33：H(33) = 5 → 链入 5 号链表（删除也只需删链表结点，不留“墓碑”）',
+        desc: '拉链法适合频繁插入/删除的场景，且装填因子 α 可以大于 1。'
+      }
+    ];
+
+    let mode = 'linear';
+    let stepIdx = 0;
+
+    const btnLinear = document.getElementById('btn-linear');
+    const btnQuad = document.getElementById('btn-quad');
+    const btnChain = document.getElementById('btn-chain');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const queueStrip = document.getElementById('queue-strip');
+    const alphaBadge = document.getElementById('alpha-badge');
+    const visualArea = document.getElementById('visual-area');
+    const probeLine = document.getElementById('probe-line');
+    const stepDesc = document.getElementById('step-desc');
+
+    function render() {
+      const btnStyle = (active, borderL) =>
+        `px-2.5 py-1 font-medium transition-colors cursor-pointer ${borderL ? 'border-l border-[var(--card-border)] ' : ''}` +
+        (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+
+      btnLinear.className = btnStyle(mode === 'linear', false);
+      btnQuad.className = btnStyle(mode === 'quad', true);
+      btnChain.className = btnStyle(mode === 'chain', true);
+
+      stepLabel.textContent = `${stepIdx} / ${keys.length}`;
+      btnPrev.disabled = stepIdx === 0;
+      btnNext.disabled = stepIdx === keys.length;
+
+      // Key queue
+      queueStrip.innerHTML = keys.map((k, idx) => {
+        const done = idx < stepIdx;
+        const curr = idx === stepIdx - 1;
+        const cls = curr
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold'
+          : done
+            ? 'bg-[var(--secondary)] text-[var(--muted-foreground)] border-[var(--card-border)] line-through'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--card-border)]';
+        return `<span class="px-1.5 py-0.5 rounded border ${cls}">${k}</span>`;
+      }).join('');
+
+      alphaBadge.textContent = `α = ${stepIdx}/${M} = ${(stepIdx / M).toFixed(2)}`;
+
+      if (mode === 'chain') {
+        const st = chainSteps[stepIdx];
+        const rows = st.buckets.map((list, idx) => {
+          const isAct = st.activeBucket === idx;
+          const nodesHtml = list.length === 0
+            ? `<span class="text-[var(--muted-foreground)] opacity-60">NULL</span>`
+            : list.map(val => {
+                const isNew = isAct && val === st.activeVal;
+                const nodeCls = isNew
+                  ? 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)] font-bold'
+                  : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]';
+                return `<span class="text-[var(--muted-foreground)]">→</span><span class="px-2 py-0.5 rounded border ${nodeCls}">${val}</span>`;
+              }).join('');
+          return `
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span class="w-7 text-center py-0.5 rounded border ${isAct ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold' : 'border-[var(--card-border)] bg-[var(--secondary)] text-[var(--muted-foreground)]'}">${idx}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">${nodesHtml}</div>
+            </div>
+          `;
+        }).join('');
+        visualArea.innerHTML = `<div class="space-y-1.5 px-1">${rows}</div>`;
+        probeLine.textContent = st.probe;
+        stepDesc.textContent = st.desc;
+      } else {
+        const st = (mode === 'linear' ? linearSteps : quadSteps)[stepIdx];
+        const cells = st.slots.map((val, idx) => {
+          const isIns = st.insertedIdx === idx;
+          const isCol = st.collisions.includes(idx);
+          const boxCls = isIns
+            ? 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold'
+            : isCol
+              ? 'border-[var(--error)] bg-[var(--card)] text-[var(--error)] font-bold'
+              : val !== null
+                ? 'border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] font-semibold'
+                : 'border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]';
+          const tag = isIns ? '落位' : isCol ? '冲突' : '';
+          const tagColor = isIns ? 'text-[var(--success)]' : 'text-[var(--error)]';
+          return `
+            <div class="flex flex-col items-center gap-1 min-w-[54px] flex-1">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">[${idx}]</span>
+              <div class="w-full h-11 rounded-md border-2 flex items-center justify-center font-mono text-sm transition-colors ${boxCls}">
+                ${val !== null ? val : '—'}
+              </div>
+              <span class="h-4 text-xs font-medium ${tagColor}">${tag}</span>
+            </div>
+          `;
+        }).join('');
+        visualArea.innerHTML = `<div class="flex items-start justify-between gap-2 px-1 py-2">${cells}</div>`;
+        probeLine.textContent = st.probe;
+        stepDesc.textContent = st.desc;
+      }
+    }
+
+    btnLinear.addEventListener('click', () => { mode = 'linear'; stepIdx = 0; render(); });
+    btnQuad.addEventListener('click', () => { mode = 'quad'; stepIdx = 0; render(); });
+    btnChain.addEventListener('click', () => { mode = 'chain'; stepIdx = 0; render(); });
+    btnPrev.addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; render(); } });
+    btnNext.addEventListener('click', () => { if (stepIdx < keys.length) { stepIdx++; render(); } });
+    btnReset.addEventListener('click', () => { stepIdx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

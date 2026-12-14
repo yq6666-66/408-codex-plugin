@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>空间二次曲面与切平面法向量（3D 可拖拽）</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="para">椭圆抛物面</button>
+      <button class="tab" data-tab="saddle">马鞍面</button>
+      <button class="tab" data-tab="cone">圆锥面</button>
+      <button class="tab" data-tab="sphere">椭球/球面</button>
+    </div>
+    <div class="ctrls">
+      <button class="btn" id="v-iso">等轴测</button>
+      <button class="btn" id="v-top">俯视 xOy</button>
+      <button class="btn" id="v-front">正视 xOz</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="c3d" class="canvas-3d"></canvas></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c3d');
+const ctx = canvas.getContext('2d');
+let tab = 'para', yaw = 0.65, pitch = 0.48, dragging = false, lx = 0, ly = 0;
+
+const meta = {
+  para: { title: '椭圆抛物面：z = x² + y²（拖动鼠标 360° 旋转视角）', desc: '水平截痕 z=c(c>0) 是圆/椭圆，竖直截痕是抛物线；在点 (0.6, 0, 0.36) 处法向量 n = (2x, 2y, -1) = (1.2, 0, -1)。' },
+  saddle: { title: '双曲抛物面（马鞍面）：z = x² - y²', desc: 'x 方向向上弯（抛物线 z=x²），y 方向向下弯（z=-y²）；原点 (0,0,0) 是驻点但非极值点（经典反例！）。' },
+  cone: { title: '上半圆锥面：z = √(x² + y²)（尖点在原点，不可微！）', desc: '所有水平截面 z=c 为半径 c 的圆；注意原点处偏导数不存在，常考“连续但不可微”及三重积分边界。' },
+  sphere: { title: '球面/椭球面：x² + y² + z² = 1', desc: '任意坐标面截痕均为圆/椭圆；球面上点 (x₀,y₀,z₀) 的外法向量即径向向量 (x₀,y₀,z₀)，切平面为 x₀x+y₀y+z₀z=1。' }
+};
+
+function cssVar(name, fb) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+}
+
+function project(x, y, z, w, h) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - y * sy;
+  const y1 = x * sy + y * cy;
+  const z1 = z;
+  const y2 = y1 * cp - z1 * sp;
+  const z2 = y1 * sp + z1 * cp;
+  const scale = Math.min(w, h) * 0.28 * (4.2 / (4.2 - y2 * 0.35));
+  return { sx: w * 0.5 + x1 * scale, sy: h * 0.56 - z2 * scale, depth: y2 };
+}
+
+function buildQuads() {
+  const quads = [], N = 14;
+  if (tab === 'sphere') {
+    for (let i = 0; i < N; i++) {
+      const th0 = (i / N) * Math.PI, th1 = ((i + 1) / N) * Math.PI;
+      for (let j = 0; j < N; j++) {
+        const ph0 = (j / N) * Math.PI * 2, ph1 = ((j + 1) / N) * Math.PI * 2;
+        const pt = (th, ph) => [Math.sin(th)*Math.cos(ph), Math.sin(th)*Math.sin(ph), Math.cos(th)];
+        quads.push([pt(th0, ph0), pt(th1, ph0), pt(th1, ph1), pt(th0, ph1)]);
+      }
+    }
+    return quads;
+  }
+  const fn = (x, y) => tab === 'para' ? 0.65 * (x*x + y*y) - 0.6 : tab === 'saddle' ? 0.55 * (x*x - y*y) : Math.hypot(x, y) * 0.9 - 0.65;
+  for (let i = 0; i < N; i++) {
+    const x0 = -1.15 + (2.3 * i) / N, x1 = -1.15 + (2.3 * (i + 1)) / N;
+    for (let j = 0; j < N; j++) {
+      const y0 = -1.15 + (2.3 * j) / N, y1 = -1.15 + (2.3 * (j + 1)) / N;
+      quads.push([[x0,y0,fn(x0,y0)],[x1,y0,fn(x1,y0)],[x1,y1,fn(x1,y1)],[x0,y1,fn(x0,y1)]]);
+    }
+  }
+  return quads;
+}
+
+function draw() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('info-title').textContent = meta[tab].title;
+  document.getElementById('info-desc').textContent = meta[tab].desc;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(300, rect.width || 500), h = rect.height || 225;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const fg = cssVar('--foreground', cssVar('--v-fg', '#0f172a'));
+  const border = cssVar('--border', cssVar('--v-border', '#94a3b8'));
+  const pri = cssVar('--primary', cssVar('--v-primary', '#0f766e'));
+  const warn = cssVar('--warning', cssVar('--v-warning', '#d97706'));
+
+  // Axes
+  const o = project(0, 0, -0.65, w, h);
+  [[1.55,0,-0.65,'x'],[0,1.55,-0.65,'y'],[0,0,1.25,'z']].forEach(([ax,ay,az,lbl]) => {
+    const p = project(ax, ay, az, w, h);
+    ctx.strokeStyle = border; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
+    ctx.fillStyle = fg; ctx.font = 'bold 12px monospace'; ctx.fillText(lbl, p.sx + 4, p.sy + 4);
+  });
+
+  // Painter's algorithm sorted quads
+  const polys = buildQuads().map(q => {
+    const ps = q.map(([x,y,z]) => project(x, y, z, w, h));
+    const depth = (ps[0].depth + ps[1].depth + ps[2].depth + ps[3].depth) / 4;
+    const zAvg = (q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4;
+    return { ps, depth, zAvg };
+  }).sort((a, b) => a.depth - b.depth);
+
+  for (const poly of polys) {
+    ctx.beginPath();
+    ctx.moveTo(poly.ps[0].sx, poly.ps[0].sy);
+    for (let k = 1; k < 4; k++) ctx.lineTo(poly.ps[k].sx, poly.ps[k].sy);
+    ctx.closePath();
+    const alpha = Math.max(0.18, Math.min(0.62, 0.36 + poly.zAvg * 0.18));
+    ctx.fillStyle = pri; ctx.globalAlpha = alpha; ctx.fill();
+    ctx.globalAlpha = 0.7; ctx.strokeStyle = border; ctx.lineWidth = 0.7; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Normal vector hint on paraboloid/sphere
+  if (tab === 'para' || tab === 'sphere') {
+    const p0 = tab === 'para' ? [0.6, 0, 0.65*0.36 - 0.6] : [0.7, 0, 0.714];
+    const p1 = tab === 'para' ? [0.6 + 0.45, 0, p0[2] - 0.35] : [1.2, 0, 1.21];
+    const a = project(p0[0], p0[1], p0[2], w, h), b = project(p1[0], p1[1], p1[2], w, h);
+    ctx.strokeStyle = warn; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+    ctx.fillStyle = warn; ctx.beginPath(); ctx.arc(a.sx, a.sy, 4, 0, Math.PI*2); ctx.fill();
+    ctx.font = 'bold 12px monospace'; ctx.fillText('法向量 n', b.sx + 4, b.sy);
+  }
+}
+
+canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (!dragging) return; yaw += (e.clientX - lx) * 0.012; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - ly) * 0.012)); lx = e.clientX; ly = e.clientY; draw(); });
+canvas.addEventListener('pointerup', () => { dragging = false; });
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; draw(); });
+document.getElementById('v-iso').onclick = () => { yaw = 0.65; pitch = 0.48; draw(); };
+document.getElementById('v-top').onclick = () => { yaw = 0; pitch = 1.48; draw(); };
+document.getElementById('v-front').onclick = () => { yaw = 0; pitch = 0.05; draw(); };
+window.addEventListener('resize', draw);
+window.addEventListener('themechange', draw);
+draw();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

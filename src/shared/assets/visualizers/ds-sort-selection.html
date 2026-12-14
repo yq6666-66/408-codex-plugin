@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button data-tab="simple" type="button" class="tab-btn px-2 py-1 font-medium transition-colors cursor-pointer">简单选择</button>
+        <button data-tab="build" type="button" class="tab-btn px-2 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">建大根堆</button>
+        <button data-tab="sort" type="button" class="tab-btn px-2 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">堆排输出</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">上一步</button>
+        <span id="step-label" class="font-mono tabular-nums px-1 text-[var(--muted-foreground)]">0 / 4</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">下一步</button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">重置</button>
+      </div>
+    </div>
+
+    <!-- Visual area -->
+    <div id="visual-box" class="w-full overflow-x-auto"></div>
+
+    <!-- Info -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-0.5 text-xs leading-relaxed">
+      <div id="title-line" class="font-semibold text-[var(--primary)]"></div>
+      <p id="desc-line" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    // Tree coordinates for 1-based indices 1..7 in viewBox 500x148
+    const treePos = {
+      1: { x: 250, y: 24 },
+      2: { x: 145, y: 74 },
+      3: { x: 355, y: 74 },
+      4: { x: 92,  y: 124 },
+      5: { x: 198, y: 124 },
+      6: { x: 302, y: 124 },
+      7: { x: 408, y: 124 }
+    };
+
+    const simpleSteps = [
+      {
+        arr: ['2a', '2b', '1', '5', '3'],
+        sortedEnd: -1, hi: [0, 2], swapped2: false,
+        title: '简单选择排序：初始态（注意 2a 在 2b 之前）',
+        desc: '第 1 趟扫描整个无序区 [0..4]，找到最小值 1（下标 2），准备与无序区首元素 [0] 的 2a 直接交换。'
+      },
+      {
+        arr: ['1', '2b', '2a', '5', '3'],
+        sortedEnd: 0, hi: [0, 2], swapped2: true,
+        title: '第 1 趟完成：1 归位，且 2a 跨过 2b（证明不稳定！）',
+        desc: '2a 与 1 交换后落到 [2]，跑到 2b 后面去了！这种“远距离交换”正是简单选择排序不稳定的根本原因。'
+      },
+      {
+        arr: ['1', '2b', '2a', '5', '3'],
+        sortedEnd: 1, hi: [1], swapped2: true,
+        title: '第 2 趟完成：在 [1..4] 选中 2b，已在首部无需交换',
+        desc: '无论初始序列是否有序，每趟都必须把无序区全扫一遍找最小值，因此比较次数恒为 n(n-1)/2，与初始状态无关。'
+      },
+      {
+        arr: ['1', '2b', '2a', '5', '3'],
+        sortedEnd: 2, hi: [2], swapped2: true,
+        title: '第 3 趟完成：在 [2..4] 选中 2a，锁定到 [2]',
+        desc: '每趟固定把 1 个极值锁定在最终位置，共 n-1 趟；总交换次数极少（最多 n-1 次）。'
+      },
+      {
+        arr: ['1', '2b', '2a', '3', '5'],
+        sortedEnd: 4, hi: [3, 4], swapped2: true,
+        title: '第 4 趟完成：3 与 5 交换，排序结束',
+        desc: '全部有序！最终结果 2b 在 2a 之前。时间复杂度无论最好/最坏/平均恒为 O(n²)，空间 O(1)。'
+      }
+    ];
+
+    const buildSteps = [
+      {
+        arr: [15, 25, 30, 50, 40, 80, 60], // 1-based: arr[i-1]
+        active: [3], swapped: [], heapSize: 7,
+        title: '建大根堆（0/3）：自下而上，从最后一个非叶结点 ⌊n/2⌋ = 3 开始',
+        desc: '叶子结点 (4~7) 天然满足堆性质。依次对编号 i = 3, 2, 1 执行“向下调整（小元素不断下坠）”，建堆总时间仅 O(n)！'
+      },
+      {
+        arr: [15, 25, 80, 50, 40, 30, 60],
+        active: [2], swapped: [3, 6], heapSize: 7,
+        title: '建大根堆（1/3）：调整 i = 3 → 30 与较大孩子 80 交换',
+        desc: '结点 [3]=30 的左右孩子为 80 和 60，挑更大的 80 上提、30 下坠。接下来向左调整 i = 2。'
+      },
+      {
+        arr: [15, 50, 80, 25, 40, 30, 60],
+        active: [1], swapped: [2, 4], heapSize: 7,
+        title: '建大根堆（2/3）：调整 i = 2 → 25 与较大孩子 50 交换',
+        desc: '结点 [2]=25 的左右孩子为 50 和 40，50 上提、25 下坠。最后调整根结点 i = 1（值 15）。'
+      },
+      {
+        arr: [80, 50, 60, 25, 40, 30, 15],
+        active: [], swapped: [1, 3, 7], heapSize: 7,
+        title: '建大根堆（3/3）：根 15 连续下坠（换 80 → 再换 60），建堆完成！',
+        desc: '15 先与更大孩子 80 交换到 [3]，再与 [3] 的更大孩子 60 交换落到 [7]。所有父结点均 ≥ 子结点，大根堆就绪！'
+      }
+    ];
+
+    const sortSteps = [
+      {
+        arr: [80, 50, 60, 25, 40, 30, 15],
+        active: [1, 7], swapped: [], heapSize: 7,
+        title: '堆排输出（0/3）：准备第 1 趟 — 堆顶 80 与堆尾 [7]=15 互换',
+        desc: '想要“升序”必须建“大根堆”！每次把堆顶最大值换到当前堆尾锁定，再把换上来的堆尾元素向下调整。'
+      },
+      {
+        arr: [15, 50, 60, 25, 40, 30, 80],
+        active: [1], swapped: [1, 7], heapSize: 6,
+        title: '第 1 趟换位：80 永久锁定到 [7]（灰底），堆规模缩至 6',
+        desc: '换到堆顶的 15 破坏了大根堆，立即对 [1..6] 执行一次向下调整（耗时 O(log₂n)）。'
+      },
+      {
+        arr: [60, 50, 30, 25, 40, 15, 80],
+        active: [1, 6], swapped: [1, 3, 6], heapSize: 6,
+        title: '第 1 趟调整完成：15 下坠（换 60 → 换 30），次大值 60 浮到堆顶',
+        desc: '调整完毕后，新的堆顶 [1]=60 是剩余 6 个元素里的最大值，下一趟将与堆尾 [6]=15 交换。'
+      },
+      {
+        arr: [50, 40, 30, 25, 15, 60, 80],
+        active: [], swapped: [1, 2, 5], heapSize: 5,
+        title: '第 2 趟完成：60 锁定到 [6]，15 再次下坠，新堆顶为 50',
+        desc: '共重复 n-1 趟“换尾 + 下坠调整”，每趟 O(log₂n)，总排序时间恒为 O(n log₂n)，空间仅 O(1)！'
+      }
+    ];
+
+    let tab = 'simple';
+    let idx = 0;
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const visualBox = document.getElementById('visual-box');
+    const titleLine = document.getElementById('title-line');
+    const descLine = document.getElementById('desc-line');
+
+    function getSteps() {
+      return tab === 'simple' ? simpleSteps : tab === 'build' ? buildSteps : sortSteps;
+    }
+
+    function renderHeapVisual(st) {
+      // Build SVG tree + bottom array strip
+      let edgesSvg = '';
+      for (let i = 2; i <= 7; i++) {
+        const p = Math.floor(i / 2);
+        const a = treePos[p], b = treePos[i];
+        const locked = i > st.heapSize;
+        edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--border, var(--v-border))" stroke-width="2" ${locked ? 'stroke-dasharray="4 3" opacity="0.35"' : ''} />`;
+      }
+
+      let nodesSvg = '';
+      for (let i = 1; i <= 7; i++) {
+        const pos = treePos[i];
+        const val = st.arr[i - 1];
+        const locked = i > st.heapSize;
+        const isSwap = st.swapped.includes(i);
+        const isAct = st.active.includes(i);
+
+        let fill = 'var(--card, var(--v-card))', stroke = 'var(--border, var(--v-border))', txt = 'var(--foreground, var(--v-foreground))';
+        if (locked) { fill = 'var(--secondary, var(--v-secondary))'; stroke = 'var(--success, var(--v-success))'; txt = 'var(--success, var(--v-success))'; }
+        else if (isSwap) { fill = 'var(--primary, var(--v-primary))'; stroke = 'var(--primary, var(--v-primary))'; txt = 'var(--primary-foreground, var(--v-primary-foreground))'; }
+        else if (isAct) { fill = 'var(--warning, var(--v-warning))'; stroke = 'var(--warning, var(--v-warning))'; txt = 'var(--primary-foreground, var(--v-primary-foreground))'; }
+
+        nodesSvg += `
+          <circle cx="${pos.x}" cy="${pos.y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
+          <text x="${pos.x}" y="${pos.y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${txt}">${val}</text>
+          <text x="${pos.x - 23}" y="${pos.y - 8}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground, var(--v-muted-foreground))">${i}</text>
+        `;
+      }
+
+      const arrCells = st.arr.map((val, k) => {
+        const i = k + 1;
+        const locked = i > st.heapSize;
+        const isSwap = st.swapped.includes(i);
+        const isAct = st.active.includes(i);
+        let cls = 'border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)]';
+        if (locked) cls = 'border-[var(--success)] bg-[var(--secondary)] text-[var(--success)] font-bold';
+        else if (isSwap) cls = 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold';
+        else if (isAct) cls = 'border-[var(--warning)] bg-[var(--card)] text-[var(--warning)] font-bold';
+        return `
+          <div class="flex flex-col items-center min-w-[42px] flex-1">
+            <div class="w-full h-8 rounded border-2 flex items-center justify-center font-mono text-xs ${cls}">${val}</div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">[${i}]${locked ? '✓' : ''}</span>
+          </div>
+        `;
+      }).join('');
+
+      visualBox.innerHTML = `
+        <svg viewBox="0 0 500 148" class="w-full max-w-[500px] mx-auto block select-none" aria-label="完全二叉树大根堆视图">
+          ${edgesSvg}${nodesSvg}
+        </svg>
+        <div class="flex items-start justify-between gap-1.5 px-2 pt-1 max-w-[500px] mx-auto">${arrCells}</div>
+      `;
+    }
+
+    function render() {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === tab;
+        const bl = b.dataset.tab !== 'simple' ? 'border-l border-[var(--card-border)] ' : '';
+        b.className = `tab-btn px-2 py-1 font-medium transition-colors cursor-pointer ${bl}` +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+
+      const steps = getSteps();
+      const st = steps[idx];
+      stepLabel.textContent = `${idx} / ${steps.length - 1}`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === steps.length - 1;
+      titleLine.textContent = st.title;
+      descLine.textContent = st.desc;
+
+      if (tab === 'simple') {
+        visualBox.innerHTML = `
+          <div class="flex items-start justify-between gap-2 px-1 py-4">
+            ${st.arr.map((val, i) => {
+              const isLocked = i <= st.sortedEnd;
+              const is2 = val === '2a' || val === '2b';
+              const isHi = st.hi.includes(i);
+              let cls = 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-semibold';
+              if (isLocked && !is2) cls = 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold';
+              else if (is2 && st.swapped2) cls = 'border-[var(--error)] bg-[var(--error)] text-[var(--primary-foreground)] font-bold';
+              else if (is2) cls = 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold';
+              else if (isHi) cls = 'border-[var(--warning)] bg-[var(--warning)] text-[var(--primary-foreground)] font-bold';
+              const tag = isLocked ? '已归位' : (idx === 0 && i === 2 ? '最小值' : '待选');
+              return `
+                <div class="flex flex-col items-center gap-1 min-w-[54px] flex-1">
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">[${i}]</span>
+                  <div class="w-full h-11 rounded-md border-2 flex items-center justify-center font-mono text-sm transition-colors ${cls}">${val}</div>
+                  <span class="h-4 text-xs ${isLocked ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">${tag}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        renderHeapVisual(st);
+      }
+    }
+
+    tabBtns.forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; idx = 0; render(); }));
+    btnPrev.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    btnNext.addEventListener('click', () => { if (idx < getSteps().length - 1) { idx++; render(); } });
+    btnReset.addEventListener('click', () => { idx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button id="btn-pos" type="button" class="px-2.5 py-1 font-medium transition-colors cursor-pointer">
+          Dijkstra 单步演示
+        </button>
+        <button id="btn-neg" type="button" class="px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">
+          负权边失效反例
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          上一步
+        </button>
+        <span id="step-label" class="font-mono tabular-nums px-1.5 text-[var(--muted-foreground)]">0 / 4</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          下一步
+        </button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">
+          重置
+        </button>
+      </div>
+    </div>
+
+    <!-- Graph SVG -->
+    <div class="w-full overflow-x-auto">
+      <svg id="graph-svg" viewBox="0 0 530 206" class="w-full max-w-[530px] mx-auto block select-none" aria-label="Dijkstra算法交互图解">
+        <defs>
+          <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--border, var(--v-border))" />
+          </marker>
+          <marker id="arr-relax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--success, var(--v-success))" />
+          </marker>
+          <marker id="arr-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--error, var(--v-error))" />
+          </marker>
+        </defs>
+        <g id="edges-layer"></g>
+        <g id="nodes-layer"></g>
+      </svg>
+    </div>
+
+    <!-- dis[] array strip -->
+    <div id="dis-strip" class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-mono"></div>
+
+    <!-- Step info -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-xs leading-relaxed">
+      <div id="set-t" class="font-mono text-[var(--muted-foreground)]"></div>
+      <p id="step-desc" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const posNodes = [
+      { id: 's', label: 's', x: 64,  y: 103 },
+      { id: 'A', label: 'A', x: 200, y: 42 },
+      { id: 'B', label: 'B', x: 200, y: 164 },
+      { id: 'C', label: 'C', x: 344, y: 42 },
+      { id: 'D', label: 'D', x: 466, y: 103 }
+    ];
+
+    const posEdges = [
+      { id: 'sA', u: 's', v: 'A', w: 10, lx: 122, ly: 60 },
+      { id: 'sB', u: 's', v: 'B', w: 3,  lx: 122, ly: 146 },
+      { id: 'BA', u: 'B', v: 'A', w: 4,  lx: 218, ly: 103 },
+      { id: 'BC', u: 'B', v: 'C', w: 8,  lx: 282, ly: 112 },
+      { id: 'AC', u: 'A', v: 'C', w: 2,  lx: 272, ly: 28 },
+      { id: 'AD', u: 'A', v: 'D', w: 9,  lx: 334, ly: 92 },
+      { id: 'CD', u: 'C', v: 'D', w: 3,  lx: 416, ly: 60 }
+    ];
+
+    const posSteps = [
+      {
+        T: ['s'],
+        active: 's',
+        relaxed: [],
+        updated: [],
+        dis: { s: '0', A: '10', B: '3', C: '∞', D: '∞' },
+        desc: '初始化：T = {s}，dis[s]=0；s 直达的 A、B 设为边权 10、3，不可直达的 C、D 设为 ∞。'
+      },
+      {
+        T: ['s', 'B'],
+        active: 'B',
+        relaxed: ['BA', 'BC'],
+        updated: ['A', 'C'],
+        dis: { s: '0', A: '7', B: '3', C: '11', D: '∞' },
+        desc: '从未入 T 的点中选最小 dis[B]=3，将 B 并入 T。借 B 松弛：dis[A] 由 10→3+4=7，dis[C] 由 ∞→3+8=11。'
+      },
+      {
+        T: ['s', 'B', 'A'],
+        active: 'A',
+        relaxed: ['AC', 'AD'],
+        updated: ['C', 'D'],
+        dis: { s: '0', A: '7', B: '3', C: '9', D: '16' },
+        desc: '未入 T 中最小为 dis[A]=7，将 A 并入 T。借 A 松弛：dis[C] 由 11→7+2=9，dis[D] 由 ∞→7+9=16。'
+      },
+      {
+        T: ['s', 'B', 'A', 'C'],
+        active: 'C',
+        relaxed: ['CD'],
+        updated: ['D'],
+        dis: { s: '0', A: '7', B: '3', C: '9', D: '12' },
+        desc: '未入 T 中最小为 dis[C]=9，将 C 并入 T。借 C 松弛：dis[D] 由 16→9+3=12。'
+      },
+      {
+        T: ['s', 'B', 'A', 'C', 'D'],
+        active: 'D',
+        relaxed: [],
+        updated: [],
+        dis: { s: '0', A: '7', B: '3', C: '9', D: '12' },
+        desc: '选入最后一个顶点 D（dis[D]=12），所有顶点均已进入 T，算法结束！'
+      }
+    ];
+
+    const negNodes = [
+      { id: 's', label: 's', x: 110, y: 103 },
+      { id: 'A', label: 'A', x: 370, y: 46 },
+      { id: 'B', label: 'B', x: 370, y: 162 }
+    ];
+
+    const negEdges = [
+      { id: 'sA', u: 's', v: 'A', w: 2,  lx: 230, ly: 60 },
+      { id: 'sB', u: 's', v: 'B', w: 5,  lx: 230, ly: 146 },
+      { id: 'BA', u: 'B', v: 'A', w: -4, lx: 394, ly: 103 }
+    ];
+
+    const negSteps = [
+      {
+        T: ['s'],
+        active: 's',
+        relaxed: [],
+        errEdge: null,
+        updated: [],
+        dis: { s: '0', A: '2', B: '5' },
+        desc: '反例图含负权边 B→A (-4)，无负回路。初始化：T={s}，dis[A]=2，dis[B]=5。'
+      },
+      {
+        T: ['s', 'A'],
+        active: 'A',
+        relaxed: [],
+        errEdge: null,
+        updated: [],
+        dis: { s: '0', A: '2', B: '5' },
+        desc: '贪心选最小 dis[A]=2，将 A 锁死在 T 中，认定 s→A 最短距离就是 2（不再允许回头改写 A）。'
+      },
+      {
+        T: ['s', 'A', 'B'],
+        active: 'B',
+        relaxed: [],
+        errEdge: 'BA',
+        updated: [],
+        dis: { s: '0', A: '2 (错! 应为1)', B: '5' },
+        desc: '再选 B(5) 时发现 B→A(-4) 令路径 s→B→A 仅长 5-4=1 < 2！但 A 已在 T 中被锁死，Dijkstra 输出错误结果。'
+      }
+    ];
+
+    let mode = 'pos';
+    let stepIdx = 0;
+
+    const btnPos = document.getElementById('btn-pos');
+    const btnNeg = document.getElementById('btn-neg');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const edgesLayer = document.getElementById('edges-layer');
+    const nodesLayer = document.getElementById('nodes-layer');
+    const disStrip = document.getElementById('dis-strip');
+    const setT = document.getElementById('set-t');
+    const stepDesc = document.getElementById('step-desc');
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function shortened(a, b, r1 = 20, r2 = 22) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy);
+      return {
+        x1: a.x + (dx / len) * r1,
+        y1: a.y + (dy / len) * r1,
+        x2: b.x - (dx / len) * r2,
+        y2: b.y - (dy / len) * r2
+      };
+    }
+
+    function render() {
+      const nodes = mode === 'pos' ? posNodes : negNodes;
+      const edges = mode === 'pos' ? posEdges : negEdges;
+      const steps = mode === 'pos' ? posSteps : negSteps;
+      const st = steps[stepIdx];
+      const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+      btnPos.className = 'px-2.5 py-1 font-medium transition-colors cursor-pointer ' +
+        (mode === 'pos' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      btnNeg.className = 'px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer ' +
+        (mode === 'neg' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+
+      stepLabel.textContent = `${stepIdx} / ${steps.length - 1}`;
+      btnPrev.disabled = stepIdx === 0;
+      btnNext.disabled = stepIdx === steps.length - 1;
+
+      edgesLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+
+      for (const e of edges) {
+        const a = nodeMap[e.u], b = nodeMap[e.v];
+        const pt = shortened(a, b);
+        const isRelax = st.relaxed.includes(e.id);
+        const isErr = st.errEdge === e.id;
+
+        const stroke = isErr ? 'var(--error, var(--v-error))' : isRelax ? 'var(--success, var(--v-success))' : 'var(--border, var(--v-border))';
+        const width = isErr || isRelax ? '3.2' : '2';
+        const marker = isErr ? 'url(#arr-err)' : isRelax ? 'url(#arr-relax)' : 'url(#arr-muted)';
+
+        const line = svgEl('line', {
+          x1: pt.x1, y1: pt.y1, x2: pt.x2, y2: pt.y2,
+          stroke, 'stroke-width': width, 'marker-end': marker
+        });
+        if (isErr) line.setAttribute('stroke-dasharray', '5 3');
+        edgesLayer.appendChild(line);
+
+        const pillW = e.w < 0 || e.w >= 10 ? 30 : 24;
+        edgesLayer.appendChild(svgEl('rect', {
+          x: e.lx - pillW / 2, y: e.ly - 10, width: pillW, height: 20, rx: 5,
+          fill: 'var(--card, var(--v-card))',
+          stroke: isErr ? 'var(--error, var(--v-error))' : isRelax ? 'var(--success, var(--v-success))' : 'var(--card-border, var(--v-card-border))',
+          'stroke-width': '1'
+        }));
+
+        const txt = svgEl('text', {
+          x: e.lx, y: e.ly + 4, 'text-anchor': 'middle',
+          'font-size': '12', 'font-weight': isErr || isRelax ? '700' : '500',
+          fill: isErr ? 'var(--error, var(--v-error))' : isRelax ? 'var(--success, var(--v-success))' : 'var(--foreground, var(--v-foreground))'
+        });
+        txt.textContent = `${e.w}`;
+        edgesLayer.appendChild(txt);
+      }
+
+      for (const n of nodes) {
+        const inT = st.T.includes(n.id);
+        const isActive = st.active === n.id;
+        const isUpdated = st.updated.includes(n.id);
+
+        const fill = inT ? 'var(--primary, var(--v-primary))' : 'var(--card, var(--v-card))';
+        const stroke = isActive ? 'var(--warning, var(--v-warning))' : isUpdated ? 'var(--success, var(--v-success))' : inT ? 'var(--primary, var(--v-primary))' : 'var(--border, var(--v-border))';
+        const txtFill = inT ? 'var(--primary-foreground, var(--v-primary-foreground))' : 'var(--foreground, var(--v-foreground))';
+
+        nodesLayer.appendChild(svgEl('circle', {
+          cx: n.x, cy: n.y, r: 19, fill, stroke,
+          'stroke-width': isActive ? '3.5' : '2.2'
+        }));
+
+        const lbl = svgEl('text', {
+          x: n.x, y: n.y + 4.5, 'text-anchor': 'middle',
+          'font-size': '13', 'font-weight': '700', fill: txtFill
+        });
+        lbl.textContent = n.label;
+        nodesLayer.appendChild(lbl);
+      }
+
+      // Render dis[] strip
+      disStrip.innerHTML = nodes.map(n => {
+        const inT = st.T.includes(n.id);
+        const isUpd = st.updated.includes(n.id);
+        const isErrNode = mode === 'neg' && stepIdx === 2 && n.id === 'A';
+        const borderCls = isErrNode
+          ? 'border-[var(--error)] text-[var(--error)] font-bold'
+          : isUpd
+            ? 'border-[var(--success)] text-[var(--success)] font-bold'
+            : inT
+              ? 'border-[var(--primary)] text-[var(--foreground)]'
+              : 'border-[var(--card-border)] text-[var(--muted-foreground)]';
+        return `<span class="px-2 py-0.5 rounded border bg-[var(--card)] ${borderCls}">dis[${n.label}]=${st.dis[n.id]}</span>`;
+      }).join('');
+
+      setT.textContent = `已确定集合 T = {${st.T.join(', ')}}`;
+      stepDesc.textContent = st.desc;
+    }
+
+    btnPos.addEventListener('click', () => { mode = 'pos'; stepIdx = 0; render(); });
+    btnNeg.addEventListener('click', () => { mode = 'neg'; stepIdx = 0; render(); });
+    btnPrev.addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; render(); } });
+    btnNext.addEventListener('click', () => {
+      const max = (mode === 'pos' ? posSteps : negSteps).length - 1;
+      if (stepIdx < max) { stepIdx++; render(); }
+    });
+    btnReset.addEventListener('click', () => { stepIdx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

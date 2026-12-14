@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-28T12:43:57Z",
+  "generatedAt": "2026-12-14T08:08:22Z",
   "plugin": {
     "name": "kaoyan-408",
-    "treeSha256": "4dccb5910a7b0aa879cda1acd83eae82e60450747c22b66c9f7eabb079c7e72e",
+    "treeSha256": "9cd10d9b1374bceeb058ae26de81aa135378fa0b08deba858c53908dddd988fe",
     "version": "3.0.0-rc.1"
   },
   "results": {
@@ -63,6 +63,10 @@
         "exitCode": 0,
         "passed": true
       },
+      "kaoyan-time-sensitive": {
+        "exitCode": 0,
+        "passed": true
+      },
       "kaoyan-variant-lab": {
         "exitCode": 0,
         "passed": true
@@ -80,7 +84,7 @@
   "validators": {
     "plugin": {
       "mode": "official-script",
-      "sha256": "f4eeadb733b28b0c3e714de263a76d6542866a672f3e99bdffcf4dbcdf85e944",
+      "sha256": "1e6cb914505b458856c2cfab7d18a224731c743ef47e0c9d78afe64f35b67f7c",
       "source": "plugin-creator/scripts/validate_plugin.py"
     },
     "skill": {

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马克思主义基本原理核心框架联动图</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="mat">唯物论</button>
+      <button class="tab" data-tab="dia">辩证法三大规律</button>
+      <button class="tab" data-tab="epi">认识论</button>
+      <button class="tab" data-tab="eco">政经核心公式</button>
+    </div>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">点击切换板块对照高频考点</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const mods = {
+  mat: {
+    rows: [['核心概念','关键命题','经典易错点'],
+      ['物质与意识','物质决定意识，意识对物质具有能动反作用','意识不能直接改造世界，必须通过“实践”'],
+      ['客观规律与主观能动性','尊重客观规律是发挥主观能动性的前提','人可以认识、利用规律，但不能创造或消灭规律']],
+    title: '唯物论核心：物质决定意识 + 尊重客观规律与发挥主观能动性相统一',
+    desc: '材料题高频模板：先答客观规律不可违背，再答在尊重规律基础上充分发挥意识能动作用。'
+  },
+  dia: {
+    rows: [['三大规律','地位与核心','方法论'],
+      ['对立统一规律','唯物辩证法的实质和核心（矛盾是根本动力）','具体问题具体分析；两点论与重点论统一'],
+      ['量变质变规律','揭示事物发展的形式和状态','坚持适度原则；重视量的积累，抓住时机促成质变'],
+      ['否定之否定规律','揭示事物发展的方向和道路（前进性与曲折性统一）','辩证否定是“扬弃”（既克服又保留），不是全盘否定']],
+    title: '辩证法核心：联系与发展是总特征，对立统一规律是实质与核心',
+    desc: '区分易混：同一性（相互依存/转化）是有条件的、相对的；斗争性是无条件的、绝对的。'
+  },
+  epi: {
+    rows: [['环节','核心命题','易错辨析'],
+      ['实践与认识','实践是认识的来源、动力、检验标准和目的','直接经验与间接经验归根到底都来源于实践'],
+      ['两次飞跃','感性认识 → 理性认识 → 回到实践（第二次更重要）','理性认识不一定都正确，感性认识也不一定都错误'],
+      ['真理与价值','真理具有客观性、绝对性与相对性','真理的内容是客观的，形式是主观的（绝无“多数人认可即真理”）']],
+    title: '认识论核心：实践决定认识 + 真理与谬误在一定条件下相互转化',
+    desc: '认识过程具有反复性和无限性，呈波浪式前进或螺旋式上升（不是直线上升，也不是简单循环）。'
+  },
+  eco: {
+    rows: [['指标','公式','含义与考点'],
+      ['商品价值构成','W = c + v + m','c 不变资本（转移价值），v 可变资本（增殖源泉），m 剩余价值'],
+      ['剩余价值率','m' = m / v','反映剥削程度；绝对剩余价值靠延长时间，相对靠提高社会劳动生产率'],
+      ['资本有机构成','c : v（由技术构成决定）','资本积累 → 有机构成提高 → 相对过剩人口（失业）'],
+      ['利润率','p' = m / (c + v)','掩盖了剥削关系，利润率总是小于剩余价值率']],
+    title: '政治经济学核心：劳动二重性（具体劳动创造使用价值，抽象劳动形成价值）',
+    desc: '区分不变资本 c 与可变资本 v 的唯一依据是“在剩余价值生产中的不同作用”；区分固定/流动资本的依据是“周转方式”。'
+  }
+};
+let tab = 'mat';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const m = mods[tab];
+  document.getElementById('info-title').textContent = m.title;
+  document.getElementById('info-desc').textContent = m.desc;
+  document.getElementById('stage').innerHTML = `<table class="tbl">${m.rows.map((r, ri) =>
+    `<tr>${r.map((c, ci) => ri === 0 ? `<th>${c}</th>` : `<td style="text-align:${ci===0?'center':'left'};font-weight:${ci===0?700:400}">${c}</td>`).join('')}</tr>`
+  ).join('')}</table>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

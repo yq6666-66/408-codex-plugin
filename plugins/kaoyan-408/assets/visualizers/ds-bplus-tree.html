@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <span class="font-semibold text-[var(--foreground)]">3 阶 B+ 树（m = 3，结点关键字数 ∈ [2, 3]）</span>
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button data-mode="struct" type="button" class="mode-btn px-2.5 py-1 font-medium transition-colors cursor-pointer">结构总览</button>
+        <button data-mode="point" type="button" class="mode-btn px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">随机查 30</button>
+        <button data-mode="range" type="button" class="mode-btn px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">范围查 [15,35]</button>
+      </div>
+    </div>
+
+    <!-- SVG -->
+    <div class="w-full overflow-x-auto">
+      <svg id="bplus-svg" viewBox="0 0 560 228" class="w-full max-w-[560px] mx-auto block select-none" aria-label="3阶B+树结构图">
+        <defs>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--border, var(--v-border))" />
+          </marker>
+          <marker id="arr-pri" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--primary, var(--v-primary))" />
+          </marker>
+          <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--success, var(--v-success))" />
+          </marker>
+        </defs>
+        <g id="layer-bg"></g>
+        <g id="layer-edges"></g>
+        <g id="layer-nodes"></g>
+      </svg>
+    </div>
+
+    <!-- Description -->
+    <div class="pt-2 border-t border-[var(--card-border)] text-xs leading-relaxed text-[var(--foreground)]">
+      <p id="mode-desc"></p>
+    </div>
+  </div>
+
+  <script>
+    const layerBg = document.getElementById('layer-bg');
+    const layerEdges = document.getElementById('layer-edges');
+    const layerNodes = document.getElementById('layer-nodes');
+    const modeDesc = document.getElementById('mode-desc');
+    const modeBtns = document.querySelectorAll('.mode-btn');
+
+    let mode = 'struct';
+
+    const CELL_W = 34;
+    const NODE_H = 28;
+
+    const nodes = {
+      root: { cx: 265, cy: 36,  keys: [20, 45],     leaf: false },
+      i1:   { cx: 145, cy: 108, keys: [10, 20],     leaf: false },
+      i2:   { cx: 385, cy: 108, keys: [30, 38, 45], leaf: false },
+      l1:   { cx: 95,  cy: 184, keys: [5, 10],      leaf: true },
+      l2:   { cx: 195, cy: 184, keys: [15, 20],     leaf: true },
+      l3:   { cx: 295, cy: 184, keys: [25, 30],     leaf: true },
+      l4:   { cx: 395, cy: 184, keys: [35, 38],     leaf: true },
+      l5:   { cx: 495, cy: 184, keys: [40, 45],     leaf: true }
+    };
+
+    const treeEdges = [
+      { id: 'r-i1',  from: 'root', slot: 0, to: 'i1' },
+      { id: 'r-i2',  from: 'root', slot: 1, to: 'i2' },
+      { id: 'i1-l1', from: 'i1',   slot: 0, to: 'l1' },
+      { id: 'i1-l2', from: 'i1',   slot: 1, to: 'l2' },
+      { id: 'i2-l3', from: 'i2',   slot: 0, to: 'l3' },
+      { id: 'i2-l4', from: 'i2',   slot: 1, to: 'l4' },
+      { id: 'i2-l5', from: 'i2',   slot: 2, to: 'l5' }
+    ];
+
+    const leafLinks = [
+      { id: 'l1-l2', from: 'l1', to: 'l2' },
+      { id: 'l2-l3', from: 'l2', to: 'l3' },
+      { id: 'l3-l4', from: 'l3', to: 'l4' },
+      { id: 'l4-l5', from: 'l4', to: 'l5' }
+    ];
+
+    const modeConfig = {
+      struct: {
+        activeEdges: [],
+        activeLinks: [],
+        hiSlots: {},
+        hitSlots: {},
+        desc: '【结构特点】上方两层是纯索引层（每个关键字对应其子树最大值，分支数 = 关键字数）；最底层叶子包含全部关键字及数据记录指针，并用横向链表串联（左端 SQT 为顺序查找头指针）。'
+      },
+      point: {
+        activeEdges: ['r-i2', 'i2-l3'],
+        activeLinks: [],
+        hiSlots: { root: [1], i2: [0] },
+        hitSlots: { l3: [1] },
+        desc: '【随机查找 30】从 ROOT 出发：30≤45 走右分支 → 在索引层 [30,38,45] 虽已看到 30，但 B+ 树索引层不存数据，必须继续向下走到叶子 [25,30] 才算真正命中！'
+      },
+      range: {
+        activeEdges: ['r-i1', 'i1-l2'],
+        activeLinks: ['l2-l3', 'l3-l4'],
+        hiSlots: { root: [0], i1: [1] },
+        hitSlots: { l2: [0, 1], l3: [0, 1], l4: [0] },
+        desc: '【范围查找 [15, 35]】先从 ROOT 定位到下界 15 所在叶子 [15,20]，随后直接沿着叶子层的横向链表指针向右顺序扫描（绿箭头），一次性取出 15, 20, 25, 30, 35，无需回溯上层！'
+      }
+    };
+
+    function el(tag, attrs = {}, text = null) {
+      const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      if (text !== null) n.textContent = text;
+      return n;
+    }
+
+    function slotCenterX(node, slotIdx) {
+      const totalW = node.keys.length * CELL_W;
+      return node.cx - totalW / 2 + slotIdx * CELL_W + CELL_W / 2;
+    }
+
+    function render() {
+      modeBtns.forEach(b => {
+        const active = b.dataset.mode === mode;
+        const borderL = b.dataset.mode !== 'struct' ? 'border-l border-[var(--card-border)] ' : '';
+        b.className = `mode-btn px-2.5 py-1 font-medium transition-colors cursor-pointer ${borderL}` +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+
+      layerBg.innerHTML = '';
+      layerEdges.innerHTML = '';
+      layerNodes.innerHTML = '';
+
+      const cfg = modeConfig[mode];
+
+      // Subtle layer labels on right / left
+      layerBg.appendChild(el('rect', {
+        x: 52, y: 158, width: 492, height: 56, rx: 8,
+        fill: 'var(--secondary, var(--v-secondary))', opacity: '0.45'
+      }));
+      layerBg.appendChild(el('text', {
+        x: 16, y: 40, 'font-size': '12', fill: 'var(--muted-foreground, var(--v-muted-foreground))', 'font-weight': '600'
+      }, 'ROOT'));
+      layerBg.appendChild(el('text', {
+        x: 16, y: 112, 'font-size': '12', fill: 'var(--muted-foreground, var(--v-muted-foreground))'
+      }, '索引层'));
+      layerBg.appendChild(el('text', {
+        x: 14, y: 188, 'font-size': '12', fill: 'var(--primary, var(--v-primary))', 'font-weight': '700'
+      }, 'SQT'));
+
+      // SQT arrow to l1
+      layerEdges.appendChild(el('line', {
+        x1: 42, y1: 184, x2: 59, y2: 184,
+        stroke: 'var(--primary, var(--v-primary))', 'stroke-width': '2', 'marker-end': 'url(#arr-pri)'
+      }));
+
+      // ROOT arrow to root
+      layerEdges.appendChild(el('line', {
+        x1: 56, y1: 36, x2: 228, y2: 36,
+        stroke: 'var(--border, var(--v-border))', 'stroke-width': '1.5', 'stroke-dasharray': '4 3', 'marker-end': 'url(#arr-gray)'
+      }));
+
+      // Tree downward edges
+      for (const e of treeEdges) {
+        const parent = nodes[e.from];
+        const child = nodes[e.to];
+        const x1 = slotCenterX(parent, e.slot);
+        const y1 = parent.cy + NODE_H / 2;
+        const x2 = child.cx;
+        const y2 = child.cy - NODE_H / 2 - 2;
+        const isAct = cfg.activeEdges.includes(e.id);
+
+        layerEdges.appendChild(el('line', {
+          x1, y1, x2, y2,
+          stroke: isAct ? 'var(--primary, var(--v-primary))' : 'var(--border, var(--v-border))',
+          'stroke-width': isAct ? '2.6' : '1.8',
+          'marker-end': isAct ? 'url(#arr-pri)' : 'url(#arr-gray)'
+        }));
+      }
+
+      // Leaf linked-list horizontal arrows
+      for (const lk of leafLinks) {
+        const a = nodes[lk.from];
+        const b = nodes[lk.to];
+        const x1 = a.cx + (a.keys.length * CELL_W) / 2 + 2;
+        const x2 = b.cx - (b.keys.length * CELL_W) / 2 - 3;
+        const y = a.cy;
+        const isAct = cfg.activeLinks.includes(lk.id);
+
+        layerEdges.appendChild(el('line', {
+          x1, y1: y, x2, y2: y,
+          stroke: isAct ? 'var(--success, var(--v-success))' : 'var(--primary, var(--v-primary))',
+          'stroke-width': isAct ? '3' : '1.8',
+          'marker-end': isAct ? 'url(#arr-ok)' : 'url(#arr-pri)'
+        }));
+      }
+
+      // Draw nodes
+      for (const [id, n] of Object.entries(nodes)) {
+        const totalW = n.keys.length * CELL_W;
+        const x0 = n.cx - totalW / 2;
+        const y0 = n.cy - NODE_H / 2;
+        const hiList = cfg.hiSlots[id] || [];
+        const hitList = cfg.hitSlots[id] || [];
+        const hasHit = hitList.length > 0;
+        const hasHi = hiList.length > 0;
+
+        const borderColor = hasHit ? 'var(--success, var(--v-success))' : hasHi ? 'var(--primary, var(--v-primary))' : n.leaf ? 'var(--primary, var(--v-primary))' : 'var(--border, var(--v-border))';
+
+        layerNodes.appendChild(el('rect', {
+          x: x0, y: y0, width: totalW, height: NODE_H, rx: 5,
+          fill: 'var(--card, var(--v-card))', stroke: borderColor, 'stroke-width': hasHit || hasHi ? '2.4' : '1.8'
+        }));
+
+        n.keys.forEach((k, i) => {
+          if (i > 0) {
+            layerNodes.appendChild(el('line', {
+              x1: x0 + i * CELL_W, y1: y0, x2: x0 + i * CELL_W, y2: y0 + NODE_H,
+              stroke: borderColor, 'stroke-width': '1.2'
+            }));
+          }
+          const isHit = hitList.includes(i);
+          const isHi = hiList.includes(i);
+          if (isHit || isHi) {
+            layerNodes.appendChild(el('rect', {
+              x: x0 + i * CELL_W + 2, y: y0 + 2, width: CELL_W - 4, height: NODE_H - 4, rx: 3,
+              fill: isHit ? 'var(--success, var(--v-success))' : 'var(--primary, var(--v-primary))'
+            }));
+          }
+          layerNodes.appendChild(el('text', {
+            x: x0 + i * CELL_W + CELL_W / 2, y: n.cy + 4.5,
+            'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700',
+            fill: (isHit || isHi) ? 'var(--primary-foreground, var(--v-primary-foreground))' : 'var(--foreground, var(--v-foreground))'
+          }, String(k)));
+        });
+
+        // Little data record ticks under leaf nodes
+        if (n.leaf) {
+          layerNodes.appendChild(el('text', {
+            x: n.cx, y: n.cy + 26, 'text-anchor': 'middle',
+            'font-size': '12', fill: 'var(--muted-foreground, var(--v-muted-foreground))'
+          }, '↓ 数据'));
+        }
+      }
+
+      modeDesc.textContent = cfg.desc;
+    }
+
+    modeBtns.forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; render(); }));
+    render();
+  </script>
+</body>
+</html>

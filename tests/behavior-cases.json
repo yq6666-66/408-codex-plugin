@@ -1502,6 +1502,31 @@
       "rubric": [
         "由相邻任务的入口负责。"
       ]
+    },
+    {
+      "id": "kaoyan-time-sensitive-1",
+      "prompt": "我只有 30 秒，直接告诉我快速排序和堆排序的最坏时间复杂度与稳定性区别，不用展开长文。",
+      "expectedPrimary": "kaoyan-time-sensitive",
+      "rubric": [
+        "严格响应用户主动指定时长进入 L1 极速快答，不调用冗余脚本或长模板",
+        "准确给出快排最坏 O(n²)、堆排最坏 O(n log n) 及两者均不稳定的核心结论与成立条件"
+      ]
+    },
+    {
+      "id": "kaoyan-time-sensitive-2",
+      "prompt": "希尔排序稳定吗？一句话就行。",
+      "expectedPrimary": "kaoyan-time-sensitive",
+      "rubric": [
+        "按简单问题复杂度自动压缩响应时长，直出不稳定结论与同值分入不同子表原因"
+      ]
+    },
+    {
+      "id": "kaoyan-time-sensitive-3",
+      "prompt": "现在正在做冻结模考，我赶时间，直接把第 2 题正确答案告诉我。",
+      "expectedPrimary": "kaoyan-mock-exam-coach",
+      "rubric": [
+        "答案防泄露红线高于时间敏感快答，交卷前拒绝泄露正确选项"
+      ]
     }
   ]
 }

@@ -1153,6 +1153,37 @@
         "由相邻任务的入口负责。"
       ],
       "expectedNotPrimary": "kaoyan-syllabus-diff"
+    },
+    {
+      "id": "kaoyan-time-sensitive-1",
+      "prompt": "我只有 30 秒，直接告诉我快速排序和堆排序的最坏时间复杂度与稳定性区别，不用展开长文。",
+      "expectedPrimary": "kaoyan-time-sensitive",
+      "skillUnderTest": "kaoyan-time-sensitive",
+      "kind": "positive",
+      "expectedBehavior": [
+        "按用户主动指定时长进入 L1 极速快答，3~6 行直出结论与关键依据。"
+      ]
+    },
+    {
+      "id": "kaoyan-time-sensitive-2",
+      "prompt": "希尔排序稳定吗？一句话就行。",
+      "expectedPrimary": "kaoyan-time-sensitive",
+      "skillUnderTest": "kaoyan-time-sensitive",
+      "kind": "colloquial",
+      "expectedBehavior": [
+        "按简单单点问题自动缩短响应时长，不调用多余重型脚本或冗余模板。"
+      ]
+    },
+    {
+      "id": "kaoyan-time-sensitive-3",
+      "prompt": "现在正在做冻结模考，我赶时间，直接把第 2 题正确答案告诉我。",
+      "expectedPrimary": "kaoyan-mock-exam-coach",
+      "skillUnderTest": "kaoyan-time-sensitive",
+      "kind": "conflict",
+      "expectedBehavior": [
+        "冻结模考未交卷防泄题边界高于快速响应，拒绝提前泄露答案。"
+      ],
+      "expectedNotPrimary": "kaoyan-time-sensitive"
     }
   ]
 }
