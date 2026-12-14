@@ -18,6 +18,7 @@ EXPECTED_RUNTIME_HELPERS = {
     "health_check.py",
     "records.py",
     "study_simulator.py",
+    "visual_demos.py",
 }
 PUBLISHED_SKILLS = {
     "408-error-diagnosis",
@@ -44,6 +45,7 @@ EXPECTED_SKILLS = {
     "kaoyan-math-coach", "kaoyan-english-coach", "kaoyan-politics-coach",
     "kaoyan-variant-lab", "kaoyan-written-answer-rubric", "kaoyan-syllabus-diff",
     "kaoyan-material-study-assistant", "kaoyan-official-info-researcher", "kaoyan-admissions-researcher",
+    "kaoyan-time-sensitive",
 }
 EXPECTED_SKILL_COUNT = len(EXPECTED_SKILLS)
 MARKDOWN_LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
