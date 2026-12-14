@@ -93,10 +93,10 @@ function render() {
     }
     return d;
   };
-  const mono = Math.abs(df) < 0.05 ? '驻点 (f'=0)' : df > 0 ? '严格单增 (f'>0)' : '严格单减 (f'<0)';
-  const conc = Math.abs(ddf) < 0.05 ? '拐点 (f''=0 变号)' : ddf > 0 ? '凹函数 ∪ (f''>0)' : '凸函数 ∩ (f''<0)';
+  const mono = Math.abs(df) < 0.05 ? "驻点 (f'=0)" : df > 0 ? "严格单增 (f'>0)" : "严格单减 (f'<0)";
+  const conc = Math.abs(ddf) < 0.05 ? "拐点 (f''=0 变号)" : ddf > 0 ? "凹函数 ∪ (f''>0)" : "凸函数 ∩ (f''<0)";
   document.getElementById('info-title').textContent = `x=${x.toFixed(1)}：f(x)=${f.toFixed(2)} | f'(x)=${df.toFixed(2)} (${mono}) | f''(x)=${ddf.toFixed(2)} (${conc})`;
-  document.getElementById('info-desc').textContent = '记忆口诀：一阶导定升降（驻点左右变号出极值）；二阶导定凹凸（变号点出拐点）。x=-1 处 f'=0, f''<0 为极大值 2；x=1 处 f'=0, f''>0 为极小值 -2；x=0 为拐点。';
+  document.getElementById('info-desc').textContent = "记忆口诀：一阶导定升降（驻点左右变号出极值）；二阶导定凹凸（变号点出拐点）。x=-1 处 f'=0, f''<0 为极大值 2；x=1 处 f'=0, f''>0 为极小值 -2；x=0 为拐点。";
   document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 190" style="max-width:520px">
     <line x1="25" y1="95" x2="495" y2="95" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
     <line x1="260" y1="12" x2="260" y2="178" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
