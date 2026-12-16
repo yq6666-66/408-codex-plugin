@@ -154,9 +154,11 @@ class RepositoryMutationTests(unittest.TestCase):
 
     def test_readme_install_ref_drift_is_rejected(self) -> None:
         path = self.repo / "README.md"
+        readme = path.read_text(encoding="utf-8")
+        version = "2.8.0" if "（本地候选" in readme or "-" in self.version else self.version
         path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "--ref v2.8.0", "--ref v9.9.9"
+            readme.replace(
+                f"--ref v{version}", "--ref v9.9.9"
             ),
             encoding="utf-8",
             newline="\n",
@@ -166,9 +168,11 @@ class RepositoryMutationTests(unittest.TestCase):
 
     def test_readme_clone_tag_drift_is_rejected(self) -> None:
         path = self.repo / "README.md"
+        readme = path.read_text(encoding="utf-8")
+        version = "2.8.0" if "（本地候选" in readme or "-" in self.version else self.version
         path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "--branch v2.8.0", "--branch v9.9.9"
+            readme.replace(
+                f"--branch v{version}", "--branch v9.9.9"
             ),
             encoding="utf-8",
             newline="\n",

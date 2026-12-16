@@ -65,7 +65,8 @@ def contract_errors(text: str, kind: str) -> list[str]:
 class KnowledgeReaderContractTests(unittest.TestCase):
     def test_default_entries_and_explicit_mode_integrations(self):
         skills = {p.parent.name for p in (PLUGIN / 'skills').glob('*/SKILL.md')}
-        self.assertEqual(len(skills), 15)
+        self.assertEqual(len(skills), 16)
+        self.assertIn("kaoyan-time-sensitive", skills)
         self.assertTrue(set(SIX[:3]) <= skills)
         self.assertTrue(set(THREE).isdisjoint(skills))
         for skill in skills:

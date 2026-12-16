@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T08:40:55Z",
+  "generatedAt": "2026-12-16T14:29:29Z",
   "plugin": {
     "name": "kaoyan-408",
-    "treeSha256": "5ebcc0325cca6c18e6da605ccc013cb7ce4ba721c3444f5fa9aa2d35bec0e0f0",
-    "version": "3.0.0-rc.1"
+    "treeSha256": "513c41b3bc4faca5958491e46d71acdfca2853ed4f7cc7fabeb246ba1e602a73",
+    "version": "3.0.0"
   },
   "results": {
     "plugin": {
@@ -84,11 +84,11 @@
   "validators": {
     "plugin": {
       "mode": "official-script",
-      "sha256": "1e6cb914505b458856c2cfab7d18a224731c743ef47e0c9d78afe64f35b67f7c",
+      "sha256": "03ce0bc9f81bebea438fbff0f05c63f3cd3a6d716146c4e4e7ce9edef5f8c4f4",
       "source": "plugin-creator/scripts/validate_plugin.py"
     },
     "skill": {
-      "sha256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
+      "sha256": "5347a0a09cfb546bba1c0d1a30dae0a233d9a05f57bd4e7877155c588bcdabf7",
       "source": "skill-creator/scripts/quick_validate.py"
     }
   }

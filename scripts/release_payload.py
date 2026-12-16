@@ -41,19 +41,19 @@ RETIRED_SKILL_IDS = {
     "kaoyan-408-planner", "kaoyan-review-executor", "kaoyan-progress-diagnostician",
     "kaoyan-past-paper-searcher", "kaoyan-past-paper-analyst",
 }
-EXPECTED_SKILLS = (PUBLISHED_29_SKILLS - RETIRED_SKILL_IDS) | {
+RC1_SKILLS = (PUBLISHED_29_SKILLS - RETIRED_SKILL_IDS) | {
     "kaoyan-study-cycle", "kaoyan-past-paper", "kaoyan-variant-lab",
     "kaoyan-written-answer-rubric", "kaoyan-mastery-map", "kaoyan-syllabus-diff",
-    "kaoyan-time-sensitive",
 }
-CANDIDATE_RESOURCES = {
+EXPECTED_SKILLS = RC1_SKILLS | {"kaoyan-time-sensitive"}
+RC1_RESOURCES = {
     "modes/tutor-explain.md", "modes/tutor-first-error.md",
     "modes/tutor-concept.md", "modes/tutor-calculation.md",
     "modes/study-plan.md", "modes/study-session.md", "modes/study-diagnose.md",
     "modes/paper-discover.md", "modes/paper-analyze.md",
     "study-materials/entries.json", "study-materials/questions.json", "study-materials/sources.json",
-    "time-sensitive-response-contract.md",
 }
+CANDIDATE_RESOURCES = RC1_RESOURCES | {"time-sensitive-response-contract.md"}
 CANDIDATE_RUNTIME_SCRIPTS = {
     "visual_demos.py",
 }
@@ -183,6 +183,7 @@ def expected_release_files(
 
 
 ALLOWED_RELEASE_FILES = expected_release_files()
+RC1_RELEASE_FILES = expected_release_files(RC1_SKILLS, RC1_RESOURCES, set(), set())
 LEGACY_29_RELEASE_FILES = expected_release_files(PUBLISHED_29_SKILLS, set(), set(), set())
 LEGACY_28_RELEASE_FILES = frozenset(
     name for name in LEGACY_29_RELEASE_FILES
@@ -196,6 +197,8 @@ def release_files_for_version(version: str) -> frozenset[str]:
         return LEGACY_28_RELEASE_FILES
     if version.startswith("2.9."):
         return LEGACY_29_RELEASE_FILES
+    if version == "3.0.0-rc.1":
+        return RC1_RELEASE_FILES
     return ALLOWED_RELEASE_FILES
 
 
