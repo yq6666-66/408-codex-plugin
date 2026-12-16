@@ -93,6 +93,7 @@ class RepositoryContractTests(unittest.TestCase):
                 "notion-brain-contract.md",
                 "obsidian-brain-contract.md",
                 "past-paper-source-contract.md",
+                "time-sensitive-response-contract.md",
             ],
         )
 

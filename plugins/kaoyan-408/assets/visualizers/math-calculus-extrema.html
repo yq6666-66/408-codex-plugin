@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>函数单调性、极值与凹凸拐点三线联动</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span style="font-weight:600">f(x) = x³ - 3x | f'(x) = 3x² - 3 | f''(x) = 6x</span>
+    <div class="ctrls">
+      <label class="mono">x = <span id="x-val">0.00</span></label>
+      <input id="x-slider" type="range" min="-2.1" max="2.1" step="0.1" value="0" style="width:130px;accent-color:var(--primary,var(--v-primary))"/>
+      <button class="btn" id="btn-max">x=-1 极大</button>
+      <button class="btn" id="btn-inf">x=0 拐点</button>
+      <button class="btn" id="btn-min">x=1 极小</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const slider = document.getElementById('x-slider');
+function render() {
+  const x = parseFloat(slider.value);
+  const f = x*x*x - 3*x, df = 3*x*x - 3, ddf = 6*x;
+  document.getElementById('x-val').textContent = x.toFixed(1);
+  const sx = v => 260 + v * 95, sy = v => 95 - v * 12;
+  const curve = fn => {
+    let d = '';
+    for (let t = -2.2; t <= 2.21; t += 0.08) {
+      const px = sx(t), py = Math.max(10, Math.min(180, sy(fn(t))));
+      d += (d ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    return d;
+  };
+  const mono = Math.abs(df) < 0.05 ? "驻点 (f'=0)" : df > 0 ? "严格单增 (f'>0)" : "严格单减 (f'<0)";
+  const conc = Math.abs(ddf) < 0.05 ? "拐点 (f''=0 变号)" : ddf > 0 ? "凹函数 ∪ (f''>0)" : "凸函数 ∩ (f''<0)";
+  document.getElementById('info-title').textContent = `x=${x.toFixed(1)}：f(x)=${f.toFixed(2)} | f'(x)=${df.toFixed(2)} (${mono}) | f''(x)=${ddf.toFixed(2)} (${conc})`;
+  document.getElementById('info-desc').textContent = "记忆口诀：一阶导定升降（驻点左右变号出极值）；二阶导定凹凸（变号点出拐点）。x=-1 处 f'=0, f''<0 为极大值 2；x=1 处 f'=0, f''>0 为极小值 -2；x=0 为拐点。";
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 190" style="max-width:520px">
+    <line x1="25" y1="95" x2="495" y2="95" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+    <line x1="260" y1="12" x2="260" y2="178" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+    <line x1="${sx(x)}" y1="12" x2="${sx(x)}" y2="178" stroke="var(--warning,var(--v-warning))" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="${curve(t => t*t*t - 3*t)}" fill="none" stroke="var(--primary,var(--v-primary))" stroke-width="2.6"/>
+    <path d="${curve(t => 3*t*t - 3)}" fill="none" stroke="var(--chart-2,var(--v-c2))" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <path d="${curve(t => 6*t)}" fill="none" stroke="var(--chart-3,var(--v-c3))" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <circle cx="${sx(x)}" cy="${Math.max(10,Math.min(180,sy(f)))}" r="5" fill="var(--primary,var(--v-primary))"/>
+    <circle cx="${sx(-1)}" cy="${sy(2)}" r="4" fill="var(--success,var(--v-success))"/>
+    <circle cx="${sx(0)}" cy="${sy(0)}" r="4" fill="var(--warning,var(--v-warning))"/>
+    <circle cx="${sx(1)}" cy="${sy(-2)}" r="4" fill="var(--error,var(--v-error))"/>
+    <text x="40" y="24" font-size="12" font-weight="700" fill="var(--primary,var(--v-primary))">— f(x)</text>
+    <text x="105" y="24" font-size="12" font-weight="600" fill="var(--chart-2,var(--v-c2))">-- f'(x)</text>
+    <text x="175" y="24" font-size="12" font-weight="600" fill="var(--chart-3,var(--v-c3))">·· f''(x)</text>
+  </svg>`;
+}
+slider.oninput = render;
+document.getElementById('btn-max').onclick = () => { slider.value = '-1'; render(); };
+document.getElementById('btn-inf').onclick = () => { slider.value = '0'; render(); };
+document.getElementById('btn-min').onclick = () => { slider.value = '1'; render(); };
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

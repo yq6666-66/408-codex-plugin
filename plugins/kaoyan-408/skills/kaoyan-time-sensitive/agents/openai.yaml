@@ -1,0 +1,4 @@
+interface:
+  display_name: "考研时间敏感响应教练"
+  short_description: "按问题复杂度自动定时长，或按用户主动指定的时间快速精简/深度展开作答"
+  default_prompt: "使用 $kaoyan-time-sensitive 在 30 秒内用最简要点告诉我快速排序和堆排序最坏时间与稳定性的区别。"

@@ -41,16 +41,57 @@ RETIRED_SKILL_IDS = {
     "kaoyan-408-planner", "kaoyan-review-executor", "kaoyan-progress-diagnostician",
     "kaoyan-past-paper-searcher", "kaoyan-past-paper-analyst",
 }
-EXPECTED_SKILLS = (PUBLISHED_29_SKILLS - RETIRED_SKILL_IDS) | {
+RC1_SKILLS = (PUBLISHED_29_SKILLS - RETIRED_SKILL_IDS) | {
     "kaoyan-study-cycle", "kaoyan-past-paper", "kaoyan-variant-lab",
     "kaoyan-written-answer-rubric", "kaoyan-mastery-map", "kaoyan-syllabus-diff",
 }
-CANDIDATE_RESOURCES = {
+EXPECTED_SKILLS = RC1_SKILLS | {"kaoyan-time-sensitive"}
+RC1_RESOURCES = {
     "modes/tutor-explain.md", "modes/tutor-first-error.md",
     "modes/tutor-concept.md", "modes/tutor-calculation.md",
     "modes/study-plan.md", "modes/study-session.md", "modes/study-diagnose.md",
     "modes/paper-discover.md", "modes/paper-analyze.md",
     "study-materials/entries.json", "study-materials/questions.json", "study-materials/sources.json",
+}
+CANDIDATE_RESOURCES = RC1_RESOURCES | {"time-sensitive-response-contract.md"}
+CANDIDATE_RUNTIME_SCRIPTS = {
+    "visual_demos.py",
+}
+EXPECTED_VISUALIZERS = {
+    "ds-mst.html",
+    "ds-aov-aoe.html",
+    "ds-dijkstra.html",
+    "ds-trees.html",
+    "ds-bplus-tree.html",
+    "ds-hash-collision.html",
+    "ds-hash-asl.html",
+    "ds-sort-insertion.html",
+    "ds-sort-exchange.html",
+    "ds-sort-selection.html",
+    "ds-sort-merge.html",
+    "ds-sort-radix.html",
+    "ds-sort-external.html",
+    "co-ieee754.html",
+    "co-cache-mapping.html",
+    "co-pipeline.html",
+    "os-cpu-scheduling.html",
+    "os-banker.html",
+    "os-page-replacement.html",
+    "os-disk-scheduling.html",
+    "cn-subnet-cidr.html",
+    "cn-tcp-handshake.html",
+    "cn-tcp-congestion.html",
+    "math-calculus-extrema.html",
+    "math-double-integral.html",
+    "math-linear-transform.html",
+    "math-prob-normal.html",
+    "math-3d-surfaces.html",
+    "math-3d-triple-integral.html",
+    "math-3d-vector-space.html",
+    "en-long-sentence.html",
+    "en-reading-logic.html",
+    "pol-timeline-history.html",
+    "pol-marx-framework.html",
 }
 
 EXPECTED_REFERENCES = {
@@ -118,16 +159,22 @@ def read_utf8_text(path: Path, *, require_lf: bool = True) -> str:
         raise ValidationError(f"file is not valid UTF-8: {path}: {exc}") from exc
 
 
-def expected_release_files(skills=EXPECTED_SKILLS, extra_references=CANDIDATE_RESOURCES) -> frozenset[str]:
+def expected_release_files(
+    skills=EXPECTED_SKILLS,
+    extra_references=CANDIDATE_RESOURCES,
+    extra_scripts=CANDIDATE_RUNTIME_SCRIPTS,
+    extra_visualizers=EXPECTED_VISUALIZERS,
+) -> frozenset[str]:
     names = {
         CODEX_MANIFEST_RELATIVE,
         ZCODE_MANIFEST_RELATIVE,
         CODEBUDDY_MANIFEST_RELATIVE,
         CLAUDE_MANIFEST_RELATIVE,
         "assets/kaoyan-408.svg",
+        *(f"assets/visualizers/{name}" for name in extra_visualizers),
         *(f"references/{name}" for name in EXPECTED_REFERENCES | extra_references),
         *(f"references/knowledge-cards/{point_id}.json" for point_id in KNOWLEDGE_CARD_IDS),
-        *(f"scripts/{name}" for name in EXPECTED_RUNTIME_SCRIPTS),
+        *(f"scripts/{name}" for name in EXPECTED_RUNTIME_SCRIPTS | extra_scripts),
     }
     for skill in skills:
         names.add(f"skills/{skill}/SKILL.md")
@@ -136,7 +183,8 @@ def expected_release_files(skills=EXPECTED_SKILLS, extra_references=CANDIDATE_RE
 
 
 ALLOWED_RELEASE_FILES = expected_release_files()
-LEGACY_29_RELEASE_FILES = expected_release_files(PUBLISHED_29_SKILLS, set())
+RC1_RELEASE_FILES = expected_release_files(RC1_SKILLS, RC1_RESOURCES, set(), set())
+LEGACY_29_RELEASE_FILES = expected_release_files(PUBLISHED_29_SKILLS, set(), set(), set())
 LEGACY_28_RELEASE_FILES = frozenset(
     name for name in LEGACY_29_RELEASE_FILES
     if not name.startswith("references/knowledge-cards/") and name != "scripts/knowledge_cards.py"
@@ -149,6 +197,8 @@ def release_files_for_version(version: str) -> frozenset[str]:
         return LEGACY_28_RELEASE_FILES
     if version.startswith("2.9."):
         return LEGACY_29_RELEASE_FILES
+    if version == "3.0.0-rc.1":
+        return RC1_RELEASE_FILES
     return ALLOWED_RELEASE_FILES
 
 

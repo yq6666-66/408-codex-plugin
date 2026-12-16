@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>补码溢出与 IEEE 754 单精度浮点数</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="ieee">IEEE 754 (-13.25)</button>
+      <button class="tab" data-tab="ovf">双符号位判溢</button>
+    </div>
+    <div class="ctrls">
+      <button class="btn" id="btn-prev">上一步</button>
+      <span class="step-num" id="step-num">0 / 3</span>
+      <button class="btn pri" id="btn-next">下一步</button>
+      <button class="btn" id="btn-reset">重置</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const data = {
+  ieee: [
+    {
+      title: '第 0 步：将 -13.25 转为二进制规格化数',
+      desc: '13 = 1101₂，0.25 = 0.01₂，故 -13.25 = -1101.01₂ = -1.10101₂ × 2³（阶码真值 e = +3）。',
+      s: '?', e: '????????', m: '???????????????????????', hi: ''
+    },
+    {
+      title: '第 1 步：确定数符 S（1 位）',
+      desc: '负数取 S = 1（正数取 0）。',
+      s: '1', e: '????????', m: '???????????????????????', hi: 's'
+    },
+    {
+      title: '第 2 步：计算 8 位移码阶码 E = e + 127',
+      desc: 'IEEE 754 单精度偏置值为 127：E = 3 + 127 = 130 = 10000010₂。',
+      s: '1', e: '10000010', m: '???????????????????????', hi: 'e'
+    },
+    {
+      title: '第 3 步：填入 23 位尾数 M（隐藏最高位 1.）→ 十六进制 0xC1540000',
+      desc: '1.10101₂ 省去前导 1，小数点后 10101 右补 18 个 0。合并 32 位 = 1100 0001 0101 0100 0000 0000 0000 0000₂ = 0xC1540000。',
+      s: '1', e: '10000010', m: '10101000000000000000000', hi: 'm'
+    }
+  ],
+  ovf: [
+    {
+      title: '变形补码（Mod 4 补码）规则：正数 00，负数 11',
+      desc: '用 2 位符号位表示：结果符号位 00/11 为无溢出；01 为正溢；10 为负溢（高位符号位始终代表真实符号）。',
+      rows: [
+        ['运算', '操作数 X（补）', '操作数 Y（补）', '结果 [X+Y]补', '双符号位判定'],
+        ['(+5)+(+4)', '00,0101', '00,0100', '00,1001 (+9)', '00 正常'],
+        ['(+12)+(+10)', '00,1100', '00,1010', '01,0110', '01 正溢出！'],
+        ['(-12)+(-10)', '11,0100', '11,0110', '10,1010', '10 负溢出！']
+      ], activeRow: 1
+    },
+    {
+      title: '正溢演示：(+12) + (+10) = +22（超出 4 位数值位上限 +15）',
+      desc: '00,1100 + 00,1010 = 01,0110。两个正数相加向低符号位产生进位，双符号位变为 01 → 正溢！',
+      rows: [
+        ['运算', '操作数 X（补）', '操作数 Y（补）', '结果 [X+Y]补', '双符号位判定'],
+        ['(+5)+(+4)', '00,0101', '00,0100', '00,1001 (+9)', '00 正常'],
+        ['(+12)+(+10)', '00,1100', '00,1010', '01,0110', '01 正溢出！'],
+        ['(-12)+(-10)', '11,0100', '11,0110', '10,1010', '10 负溢出！']
+      ], activeRow: 2
+    },
+    {
+      title: '负溢演示：(-12) + (-10) = -22（低于 4 位数值位下限 -16）',
+      desc: '11,0100 + 11,0110 = (1)10,1010（丢弃最高自然进位）。双符号位变为 10 → 负溢！',
+      rows: [
+        ['运算', '操作数 X（补）', '操作数 Y（补）', '结果 [X+Y]补', '双符号位判定'],
+        ['(+5)+(+4)', '00,0101', '00,0100', '00,1001 (+9)', '00 正常'],
+        ['(+12)+(+10)', '00,1100', '00,1010', '01,0110', '01 正溢出！'],
+        ['(-12)+(-10)', '11,0100', '11,0110', '10,1010', '10 负溢出！']
+      ], activeRow: 3
+    }
+  ]
+};
+let tab = 'ieee', idx = 0;
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const list = data[tab], st = list[idx];
+  document.getElementById('step-num').textContent = `${idx} / ${list.length - 1}`;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === list.length - 1;
+  document.getElementById('info-title').textContent = st.title;
+  document.getElementById('info-desc').textContent = st.desc;
+  const stage = document.getElementById('stage');
+  if (tab === 'ieee') {
+    stage.innerHTML = `<svg viewBox="0 0 540 120" style="max-width:540px">
+      <rect x="14" y="26" width="46" height="44" rx="6" fill="${st.hi==='s'?'var(--error,var(--v-error))':'var(--card,var(--v-card))'}" stroke="var(--error,var(--v-error))" stroke-width="2"/>
+      <text x="37" y="53" text-anchor="middle" font-size="14" font-weight="700" font-family="monospace" fill="${st.hi==='s'?'var(--primary-foreground,var(--v-primary-fg))':'var(--foreground,var(--v-fg))'}">${st.s}</text>
+      <text x="37" y="88" text-anchor="middle" font-size="12" fill="var(--error,var(--v-error))" font-weight="600">S (1位)</text>
+
+      <rect x="70" y="26" width="136" height="44" rx="6" fill="${st.hi==='e'?'var(--primary,var(--v-primary))':'var(--card,var(--v-card))'}" stroke="var(--primary,var(--v-primary))" stroke-width="2"/>
+      <text x="138" y="53" text-anchor="middle" font-size="14" font-weight="700" font-family="monospace" fill="${st.hi==='e'?'var(--primary-foreground,var(--v-primary-fg))':'var(--foreground,var(--v-fg))'}">${st.e}</text>
+      <text x="138" y="88" text-anchor="middle" font-size="12" fill="var(--primary,var(--v-primary))" font-weight="600">阶码 E (8位, 移码+127)</text>
+
+      <rect x="216" y="26" width="310" height="44" rx="6" fill="${st.hi==='m'?'var(--success,var(--v-success))':'var(--card,var(--v-card))'}" stroke="var(--success,var(--v-success))" stroke-width="2"/>
+      <text x="371" y="53" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="${st.hi==='m'?'var(--primary-foreground,var(--v-primary-fg))':'var(--foreground,var(--v-fg))'}">${st.m}</text>
+      <text x="371" y="88" text-anchor="middle" font-size="12" fill="var(--success,var(--v-success))" font-weight="600">尾数 M (23位, 隐含前导 1.)</text>
+    </svg>`;
+  } else {
+    stage.innerHTML = `<table class="tbl">${st.rows.map((r, ri) =>
+      `<tr>${r.map((c, ci) => ri === 0 ? `<th>${c}</th>` : `<td class="${ri === st.activeRow && ci >= 3 ? (ri === 1 ? 'hi-ok' : 'hi-err') : ''}">${c}</td>`).join('')}</tr>`
+    ).join('')}</table>`;
+  }
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; idx = 0; render(); });
+document.getElementById('btn-prev').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('btn-next').onclick = () => { if (idx < data[tab].length - 1) { idx++; render(); } };
+document.getElementById('btn-reset').onclick = () => { idx = 0; render(); };
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

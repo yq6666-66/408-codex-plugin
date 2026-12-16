@@ -18,4 +18,4 @@ description: 处理 408 数据结构、组成原理、操作系统和计算机�
 
 **允许讲评。** 需要详细讲解或核对题图时使用[新手讲解](../../references/beginner-visual-answer-contract.md)，讲题时区分 `[用户材料]` 与模型推导。涉及真题与原创练习按[材料与证据](../../references/evidence-copyright-contract.md)区分 `[真题证据]`、`[真题未命中]` 与 `[原创练习]`。匹配 408 知识点时，按[知识点依据](../../references/knowledge-point-basis-contract.md)从插件根调用 `scripts/knowledge_cards.py --mode explain --id <已匹配ID>`；局部纠错、概念、简短复核优先 `--section core`。相关扩展条目用已确认的 `DS/CO/OS/CN-EXT-00N` ID（四个学科前缀择一）。仅需公开练习题面时选择[原创练习](../../references/study-materials/questions.json)，核对来源时用[来源册](../../references/study-materials/sources.json)。
 
-用户说“简短点”“只要答案”时只给结论、决定性理由和实际复核方式。仅在学生问及、答案依赖年度或来源限制影响结论时展开年度对照。详细讲评保留逐题依据。缺脚本或材料时指出缺项，有足够题面就继续人工推导。只在明确要求保存时按[便携记录契约](../../references/portable-learning-records.md)处理。
+用户说“简短点”“只要答案”或属于简单单点速查时，遵循[时间敏感响应契约](../../references/time-sensitive-response-contract.md)直接走 L1 极速快答，只给结论、决定性理由和实际复核方式；需要带图或交互演示 408 图/树/哈希/排序/计组/OS/计网机制且允许揭示答案时，可调用插件根 `scripts/visual_demos.py` 导出对应离线交互 HTML（禁用脚本时自动降级为文字/表格/Mermaid）。仅在学生问及、答案依赖年度或来源限制影响结论时展开年度对照。详细讲评保留逐题依据。缺脚本或材料时指出缺项，有足够题面就继续人工推导。只在明确要求保存时按[便携记录契约](../../references/portable-learning-records.md)处理。

@@ -139,7 +139,12 @@ class PublicKnowledgeCardTests(unittest.TestCase):
         self.assertEqual(len(release_payload.validate_release_archive(legacy)), 60)
         current = archive("2.9.0-dev.1", release_payload.LEGACY_29_RELEASE_FILES)
         self.assertEqual(len(release_payload.validate_release_archive(current)), 121)
-        candidate = archive("3.0.0-rc.1", release_payload.ALLOWED_RELEASE_FILES)
+        rc = archive("3.0.0-rc.1", release_payload.RC1_RELEASE_FILES)
+        self.assertEqual(len(release_payload.validate_release_archive(rc)), 129)
+        wrong_rc = archive("3.0.0-rc.1", release_payload.ALLOWED_RELEASE_FILES)
+        with self.assertRaises(release_payload.ValidationError):
+            release_payload.validate_release_archive(wrong_rc)
+        candidate = archive("3.0.0", release_payload.ALLOWED_RELEASE_FILES)
         self.assertEqual(set(release_payload.validate_release_archive(candidate)), release_payload.ALLOWED_RELEASE_FILES)
         mismatched = archive("2.8.0", release_payload.ALLOWED_RELEASE_FILES)
         with self.assertRaises(release_payload.ValidationError):

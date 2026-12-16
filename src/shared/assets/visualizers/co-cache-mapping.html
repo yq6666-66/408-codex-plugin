@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cache 地址拆分与三种映射方式对比</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="direct">直接映射</button>
+      <button class="tab" data-tab="assoc">全相联</button>
+      <button class="tab" data-tab="set2">2 路组相联</button>
+    </div>
+    <div class="ctrls">
+      <button class="btn" id="btn-prev">上一步</button>
+      <span class="step-num" id="step-num">0 / 2</span>
+      <button class="btn pri" id="btn-next">下一步</button>
+      <button class="btn" id="btn-reset">重置</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const cfg = {
+  direct: {
+    fields: [['Tag 标记', '7位'], ['Line 行号', '3位 (8行)'], ['Offset 块内', '6位 (64B)']],
+    steps: [
+      { lines: ['块0', '空', '空', '空'], hi: 0, status: 'ok', title: '直接映射（访问主存块 0）：0 mod 8 = 行 0 → 装入行 0', desc: '16 位地址 = 7 位标记 + 3 位行号 + 6 位块内偏移。块 0 只能固定放在行 0。' },
+      { lines: ['块8 (替换块0!)', '空', '空', '空'], hi: 0, status: 'err', title: '访问主存块 8：8 mod 8 = 行 0 → 冲突抖动！', desc: '尽管行 1~7 全都空着，但直接映射强行把块 8 塞进同行 0，把块 0 踢出（冲突未命中）。' },
+      { lines: ['块0 (再次替换!)', '空', '空', '空'], hi: 0, status: 'err', title: '再次访问主存块 0：未命中！硬件最简但冲突率最高', desc: '直接映射只需比较 1 个标记位，速度最快、成本最低，但同余块反复互相驱逐。' }
+    ]
+  },
+  assoc: {
+    fields: [['Tag 标记', '10位 (无行号)'], ['Offset 块内', '6位 (64B)']],
+    steps: [
+      { lines: ['块0', '空', '空', '空'], hi: 0, status: 'ok', title: '全相联映射（访问块 0）：可放入任意空闲行 → 装入行 0', desc: '取消行号字段，主存块号全部作 10 位标记。' },
+      { lines: ['块0', '块8', '空', '空'], hi: 1, status: 'ok', title: '访问主存块 8：直接放入空闲行 1，零冲突！', desc: '块 0 和块 8 和平共处，空间利用率最高；但查找时需并行比较全部 8 个标记，硬件开销最大。' },
+      { lines: ['块0 (命中!)', '块8', '空', '空'], hi: 0, status: 'ok', title: '再次访问主存块 0：直接命中！', desc: '只有全部行装满后才按 LRU/FIFO 等算法替换。' }
+    ]
+  },
+  set2: {
+    fields: [['Tag 标记', '8位'], ['Set 组号', '2位 (4组×2路)'], ['Offset 块内', '6位 (64B)']],
+    steps: [
+      { lines: ['组0-路0: 块0', '组0-路1: 空', '组1-路0: 空', '组1-路1: 空'], hi: 0, status: 'ok', title: '2 路组相联（访问块 0）：0 mod 4 = 组 0 → 装入组 0 路 0', desc: '8 行分为 4 组、每组 2 路（组间直接映射，组内全相联），折中硬件成本与命中率。' },
+      { lines: ['组0-路0: 块0', '组0-路1: 块8', '组1-路0: 空', '组1-路1: 空'], hi: 1, status: 'ok', title: '访问主存块 8：8 mod 4 = 组 0 → 装入组 0 路 1，不驱逐块 0！', desc: '同组内有 2 个槽位，块 0 与块 8 共存，只需同时比较 2 个标记，大幅降低抖动。' },
+      { lines: ['组0-路0: 块0 (命中!)', '组0-路1: 块8', '组1-路0: 空', '组1-路1: 空'], hi: 0, status: 'ok', title: '再次访问主存块 0：组 0 内命中！', desc: '只有组 0 两路都满且来了第 3 个同组块（如块 16）时，才在组 0 内按 LRU 替换。' }
+    ]
+  }
+};
+let tab = 'direct', idx = 0;
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const c = cfg[tab], st = c.steps[idx];
+  document.getElementById('step-num').textContent = `${idx} / ${c.steps.length - 1}`;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === c.steps.length - 1;
+  document.getElementById('info-title').textContent = st.title;
+  document.getElementById('info-desc').textContent = st.desc;
+  const fHtml = c.fields.map(([k, v]) => `<span class="pill"><b>${k}</b>: ${v}</span>`).join('');
+  const cHtml = st.lines.map((l, i) => `<td class="${i === st.hi ? (st.status === 'err' ? 'hi-err' : 'hi-ok') : ''}">${l}</td>`).join('');
+  document.getElementById('stage').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;padding:4px 0">
+      <div class="pill-row">${fHtml}</div>
+      <table class="tbl"><tr><th>槽位 0</th><th>槽位 1</th><th>槽位 2</th><th>槽位 3</th></tr><tr>${cHtml}</tr></table>
+    </div>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; idx = 0; render(); });
+document.getElementById('btn-prev').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('btn-next').onclick = () => { if (idx < cfg[tab].steps.length - 1) { idx++; render(); } };
+document.getElementById('btn-reset').onclick = () => { idx = 0; render(); };
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

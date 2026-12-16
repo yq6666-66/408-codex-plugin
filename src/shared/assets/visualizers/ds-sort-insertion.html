@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-background)); color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button data-tab="direct" type="button" class="tab-btn px-2.5 py-1 font-medium transition-colors cursor-pointer">直接插入</button>
+        <button data-tab="binary" type="button" class="tab-btn px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">折半插入</button>
+        <button data-tab="shell" type="button" class="tab-btn px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">希尔排序</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">上一步</button>
+        <span id="step-label" class="font-mono tabular-nums px-1.5 text-[var(--muted-foreground)]">0 / 5</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">下一步</button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">重置</button>
+      </div>
+    </div>
+
+    <!-- Subtitle / state bar -->
+    <div id="sub-bar" class="text-xs font-mono text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2"></div>
+
+    <!-- Main visual box -->
+    <div id="visual-box" class="w-full overflow-x-auto py-2"></div>
+
+    <!-- Legend + description -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-1 text-xs leading-relaxed">
+      <div id="title-line" class="font-semibold text-[var(--primary)]"></div>
+      <p id="desc-line" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const directSteps = [
+      {
+        arr: [49, 38, 65, 97, 76, 13],
+        sortedEnd: 0, inserted: null, shifted: [],
+        meta: '初始状态：默认首元素 [49] 已构成有序区（绿色），右侧为待插入的无序区',
+        title: '初始态：划分有序区与无序区',
+        desc: '直接插入排序像理扑克牌：把数组分为左侧“有序区”和右侧“无序区”，每趟取无序区第 1 个元素向左插入。'
+      },
+      {
+        arr: [38, 49, 65, 97, 76, 13],
+        sortedEnd: 1, inserted: 0, shifted: [1],
+        meta: '第 1 趟插入 38：比较 1 次，49 右移 1 格',
+        title: '第 1 趟：插入 38',
+        desc: '38 < 49，将 49 后移一格，38 放入 [0]。有序区扩大为 [38, 49]。'
+      },
+      {
+        arr: [38, 49, 65, 97, 76, 13],
+        sortedEnd: 2, inserted: 2, shifted: [],
+        meta: '第 2 趟插入 65：比较 1 次，0 次移动',
+        title: '第 2 趟：插入 65（无需移动）',
+        desc: '65 ≥ 49，本来就比有序区末尾大，只需比较 1 次即可原地归入有序区。这就是它“越有序越快”的原因！'
+      },
+      {
+        arr: [38, 49, 65, 97, 76, 13],
+        sortedEnd: 3, inserted: 3, shifted: [],
+        meta: '第 3 趟插入 97：比较 1 次，0 次移动',
+        title: '第 3 趟：插入 97（无需移动）',
+        desc: '97 ≥ 65，同样比较 1 次直接并入有序区。'
+      },
+      {
+        arr: [38, 49, 65, 76, 97, 13],
+        sortedEnd: 4, inserted: 3, shifted: [4],
+        meta: '第 4 趟插入 76：比较 2 次（与 97、65），97 右移 1 格',
+        title: '第 4 趟：插入 76',
+        desc: '76 < 97（97 后移），再比 76 ≥ 65 停止，将 76 填入 [3]。注意遇到相等元素也会停在后面，所以稳定。'
+      },
+      {
+        arr: [13, 38, 49, 65, 76, 97],
+        sortedEnd: 5, inserted: 0, shifted: [1, 2, 3, 4, 5],
+        meta: '第 5 趟插入 13：比较 5 次，前面 5 个元素全部右移 1 格',
+        title: '第 5 趟：插入 13（排序完成）',
+        desc: '13 最小，前面 5 个元素依次右移腾出 [0]。若原序列完全逆序，每趟都要全移，最坏时间复杂度为 O(n²)。'
+      }
+    ];
+
+    const binarySteps = [
+      {
+        arr: [13, 38, 49, 65, 76, 97, 55],
+        keyIdx: 6, low: 0, high: 5, mid: 2, shifted: [], inserted: null,
+        meta: '待插关键字 key = 55 | 当前二分范围 [low=0, high=5]，mid = 2 (值 49)',
+        title: '二分定位第 1 步：比较 a[mid] = 49 < 55',
+        desc: '折半插入只在有序区 [0..5] 内用二分查找定位插入点。因为 49 < 55，插入点必在右半边 → low = mid + 1 = 3。'
+      },
+      {
+        arr: [13, 38, 49, 65, 76, 97, 55],
+        keyIdx: 6, low: 3, high: 5, mid: 4, shifted: [], inserted: null,
+        meta: '待插关键字 key = 55 | 范围缩至 [low=3, high=5]，mid = 4 (值 76)',
+        title: '二分定位第 2 步：比较 a[mid] = 76 > 55',
+        desc: '76 > 55，插入点在左半边 → high = mid - 1 = 3。（注：若 a[mid] == key，为保稳定性应令 low = mid + 1 继续向右！）'
+      },
+      {
+        arr: [13, 38, 49, 65, 76, 97, 55],
+        keyIdx: 6, low: 3, high: 3, mid: 3, shifted: [], inserted: null,
+        meta: '待插关键字 key = 55 | 范围缩至 [low=3, high=3]，mid = 3 (值 65)',
+        title: '二分定位第 3 步：65 > 55 → high = 2，查找终止',
+        desc: '此时 low(3) > high(2)，二分结束！最终插入位置固定为 high + 1 = 3。整个定位过程仅比较了 3 次（O(log₂n)）。'
+      },
+      {
+        arr: [13, 38, 49, 55, 65, 76, 97],
+        keyIdx: null, low: null, high: null, mid: null, shifted: [4, 5, 6], inserted: 3,
+        meta: '比较次数降至 O(n log₂n)，但移动次数仍为 O(n²)！',
+        title: '统一后移并落位：65、76、97 仍需整体右移',
+        desc: '虽然找位置变快了，但 [3..5] 的 3 个元素一个也不能少地全部右移 1 格！所以折半插入总时间复杂度仍是 O(n²)，且只能用于顺序表。'
+      }
+    ];
+
+    const shellSteps = [
+      {
+        arr: ['49a', '49b', '65', '97', '13', '76', '27', '38'],
+        d: 4, groups: [0, 1, 2, 3, 0, 1, 2, 3], swap49: false,
+        meta: '增量序列：d₁ = 4 → d₂ = 2 → d₃ = 1（相同颜色边框属于同一子表）',
+        title: '初始态（n = 8）：注意 49a 在 49b 前面',
+        desc: '按步长 d₁ = 4 分成 4 个子表：(0,4)、(1,5)、(2,6)、(3,7)。注意相等元素 49a（组 0）和 49b（组 1）被拆进了不同子表！'
+      },
+      {
+        arr: ['13', '49b', '27', '38', '49a', '76', '65', '97'],
+        d: 4, groups: [0, 1, 2, 3, 0, 1, 2, 3], swap49: true,
+        meta: 'd₁ = 4 各子表直插后：13、27、38 大步前移，49a 被甩到 [4]',
+        title: '第 1 趟（d₁ = 4）完成：49b 已反超 49a（不稳定！）',
+        desc: '组 0 [49a,13] 变为 [13,49a]，而组 1 [49b,76] 不动——49a 跑到 49b 后面去了！这就是希尔排序“不稳定”的根本原因。'
+      },
+      {
+        arr: ['13', '38', '27', '49b', '49a', '76', '65', '97'],
+        d: 2, groups: [0, 1, 0, 1, 0, 1, 0, 1], swap49: true,
+        meta: 'd₂ = 2 分 2 组直插：偶数组 [13,27,49a,65] 已有序，奇数组 [49b,38,76,97] 仅交换 38 与 49b',
+        title: '第 2 趟（d₂ = 2）完成：全表已基本有序',
+        desc: '缩小增量至 d₂ = 2，此时几乎没有大跨度逆序，仅需微调一次，整个序列就已经非常接近最终有序状态。'
+      },
+      {
+        arr: ['13', '27', '38', '49b', '49a', '65', '76', '97'],
+        d: 1, groups: [0, 0, 0, 0, 0, 0, 0, 0], swap49: true,
+        meta: 'd₃ = 1 全表直插：仅需移动 38 和 76 共 2 次即完成！最终 49b 在 49a 之前',
+        title: '第 3 趟（d₃ = 1）完成：极速收尾',
+        desc: '最后增量必为 1（对整表做直接插入）。因为序列已基本有序，直接插入几乎达到 O(n) 效率，一举完成排序。'
+      }
+    ];
+
+    const groupBorderColors = [
+      'var(--chart-1, var(--v-chart-1))',
+      'var(--chart-2, var(--v-chart-2))',
+      'var(--chart-3, var(--v-chart-3))',
+      'var(--chart-4, var(--v-chart-4))'
+    ];
+
+    let tab = 'direct';
+    let idx = 0;
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const subBar = document.getElementById('sub-bar');
+    const visualBox = document.getElementById('visual-box');
+    const titleLine = document.getElementById('title-line');
+    const descLine = document.getElementById('desc-line');
+
+    function getSteps() {
+      return tab === 'direct' ? directSteps : tab === 'binary' ? binarySteps : shellSteps;
+    }
+
+    function render() {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === tab;
+        const bl = b.dataset.tab !== 'direct' ? 'border-l border-[var(--card-border)] ' : '';
+        b.className = `tab-btn px-2.5 py-1 font-medium transition-colors cursor-pointer ${bl}` +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+
+      const steps = getSteps();
+      const st = steps[idx];
+      stepLabel.textContent = `${idx} / ${steps.length - 1}`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === steps.length - 1;
+
+      subBar.textContent = st.meta;
+      titleLine.textContent = st.title;
+      descLine.textContent = st.desc;
+
+      if (tab === 'direct') {
+        visualBox.innerHTML = `
+          <div class="flex items-start justify-between gap-1.5 px-1">
+            ${st.arr.map((val, i) => {
+              const isSorted = i <= st.sortedEnd;
+              const isIns = st.inserted === i;
+              const isShift = st.shifted.includes(i);
+              let cls = isIns
+                ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold'
+                : isShift
+                  ? 'border-[var(--warning)] bg-[var(--card)] text-[var(--warning)] font-bold'
+                  : isSorted
+                    ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-semibold'
+                    : 'border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]';
+              const tag = isIns ? '新插入' : isShift ? '右移→' : isSorted ? '有序' : '待排';
+              const divider = i === st.sortedEnd && i < st.arr.length - 1
+                ? `<div class="w-0.5 self-stretch my-5 bg-[var(--primary)] opacity-50 rounded"></div>` : '';
+              return `
+                <div class="flex flex-col items-center gap-1 min-w-[52px] flex-1">
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">[${i}]</span>
+                  <div class="w-full h-11 rounded-md border-2 flex items-center justify-center font-mono text-sm transition-colors ${cls}">${val}</div>
+                  <span class="h-4 text-xs ${isIns ? 'text-[var(--primary)] font-semibold' : isShift ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)]'}">${tag}</span>
+                </div>${divider}
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (tab === 'binary') {
+        visualBox.innerHTML = `
+          <div class="flex items-start justify-between gap-1.5 px-1">
+            ${st.arr.map((val, i) => {
+              const isKey = st.keyIdx === i;
+              const isMid = st.mid === i;
+              const isIns = st.inserted === i;
+              const isShift = st.shifted.includes(i);
+              const inRange = st.low !== null && i >= st.low && i <= st.high;
+
+              let cls = 'border-[var(--card-border)] bg-[var(--card)] text-[var(--muted-foreground)]';
+              if (isIns) cls = 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold';
+              else if (isKey) cls = 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold';
+              else if (isMid) cls = 'border-[var(--warning)] bg-[var(--warning)] text-[var(--primary-foreground)] font-bold';
+              else if (isShift) cls = 'border-[var(--warning)] bg-[var(--card)] text-[var(--warning)] font-bold';
+              else if (inRange) cls = 'border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] font-semibold';
+
+              const ptrs = [];
+              if (st.low === i) ptrs.push('L');
+              if (st.mid === i) ptrs.push('M');
+              if (st.high === i) ptrs.push('H');
+              const tag = isKey ? 'key' : isIns ? '落位' : isShift ? '右移→' : ptrs.join('/');
+
+              return `
+                <div class="flex flex-col items-center gap-1 min-w-[48px] flex-1">
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">[${i}]</span>
+                  <div class="w-full h-11 rounded-md border-2 flex items-center justify-center font-mono text-sm transition-colors ${cls}">${val}</div>
+                  <span class="h-4 text-xs font-mono ${tag ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]'}">${tag}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        visualBox.innerHTML = `
+          <div class="flex items-start justify-between gap-1.5 px-1">
+            ${st.arr.map((val, i) => {
+              const g = st.groups[i];
+              const is49 = val === '49a' || val === '49b';
+              const borderCol = st.d === 1 ? 'var(--success, var(--v-success))' : groupBorderColors[g % groupBorderColors.length];
+              const bgStyle = is49
+                ? (st.swap49 ? 'background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-foreground));' : 'background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-foreground));')
+                : 'background: var(--card, var(--v-card)); color: var(--foreground, var(--v-foreground));';
+              const tag = st.d === 1 ? '全表' : `组${g}`;
+              return `
+                <div class="flex flex-col items-center gap-1 min-w-[46px] flex-1">
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">[${i}]</span>
+                  <div class="w-full h-11 rounded-md border-2 flex items-center justify-center font-mono text-xs sm:text-sm font-bold transition-colors" style="border-color: ${borderCol}; ${bgStyle}">${val}</div>
+                  <span class="h-4 text-xs font-mono" style="color: ${borderCol}">${tag}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    tabBtns.forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; idx = 0; render(); }));
+    btnPrev.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    btnNext.addEventListener('click', () => { if (idx < getSteps().length - 1) { idx++; render(); } });
+    btnReset.addEventListener('click', () => { idx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

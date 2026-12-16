@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>磁盘移臂调度折线图（FCFS / SSTF / SCAN / C-SCAN）</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="fcfs">FCFS</button>
+      <button class="tab" data-tab="sstf">SSTF 最短寻道</button>
+      <button class="tab" data-tab="scan">SCAN 电梯</button>
+      <button class="tab" data-tab="cscan">C-SCAN 循环</button>
+    </div>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">磁道 0–200，起点 100，初始向右。请求：55, 58, 39, 150, 160, 184</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const requests = [55, 58, 39, 150, 160, 184];
+const algos = {
+  fcfs: { seq: [100, ...requests], desc: '严格按请求到达顺序移动，磁头大跨度来回折返。' },
+  sstf: { seq: [100, 58, 55, 39, 150, 160, 184], desc: '磁头从 100 到 58 只需移动 42，比到 150 的 50 更近。每一步都选最近的请求。' },
+  scan: { seq: [100, 150, 160, 184, 200, 58, 55, 39], desc: '向右服务至 184 后继续到端点 200，再向左依次服务 58、55、39。端点不计入请求数。' },
+  cscan: { seq: [100, 150, 160, 184, 200, 0, 39, 55, 58], desc: '到达端点 200 后空返至 0，再向右服务 39、55、58。空返距离 200 计入总路程，两个端点不计入请求数。' }
+};
+let tab = 'fcfs';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const a = algos[tab];
+  const total = a.seq.slice(1).reduce((sum, track, i) => sum + Math.abs(track - a.seq[i]), 0);
+  const name = tab === 'cscan' ? 'C-SCAN' : tab.toUpperCase();
+  document.getElementById('info-title').textContent = `${name}：总寻道长度 = ${total}（平均每次请求 ${(total / requests.length).toFixed(2)}）`;
+  document.getElementById('info-desc').textContent = a.desc;
+  const xMap = v => 30 + (v / 200) * 460;
+  const ticks = [0, 50, 100, 150, 200].map(t => `<line x1="${xMap(t)}" y1="18" x2="${xMap(t)}" y2="26" stroke="var(--border,var(--v-border))" stroke-width="1.5"/><text x="${xMap(t)}" y="14" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground,var(--v-muted))">${t}</text>`).join('');
+  const pts = a.seq.map((v, i) => [xMap(v), 36 + i * 20, v]);
+  const poly = pts.map(p => `${p[0]},${p[1]}`).join(' ');
+  const dots = pts.map(([x, y, v], i) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${i===0?'var(--warning,var(--v-warning))':'var(--primary,var(--v-primary))'}"/><text x="${x + (v > 170 ? -24 : 8)}" y="${y + 4}" font-size="12" font-family="monospace" font-weight="700" fill="var(--foreground,var(--v-fg))">${v}</text>`).join('');
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 ${pts.at(-1)[1] + 16}" style="max-width:520px">
+    <line x1="30" y1="22" x2="490" y2="22" stroke="var(--border,var(--v-border))" stroke-width="2"/>
+    ${ticks}
+    <polyline points="${poly}" fill="none" stroke="var(--primary,var(--v-primary))" stroke-width="2.4"/>
+    ${dots}
+  </svg>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

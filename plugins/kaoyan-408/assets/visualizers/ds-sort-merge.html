@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-background)); color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button data-tab="passes" type="button" class="tab-btn px-2.5 py-1 font-medium transition-colors cursor-pointer">二路归并全过程</button>
+        <button data-tab="merge" type="button" class="tab-btn px-2.5 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">Merge 合并与稳定性</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">上一步</button>
+        <span id="step-label" class="font-mono tabular-nums px-1.5 text-[var(--muted-foreground)]">0 / 3</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">下一步</button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">重置</button>
+      </div>
+    </div>
+
+    <!-- Visual Box -->
+    <div id="visual-box" class="w-full overflow-x-auto"></div>
+
+    <!-- Description -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-0.5 text-xs leading-relaxed">
+      <div id="title-line" class="font-semibold text-[var(--primary)]"></div>
+      <p id="desc-line" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const passRows = [
+      {
+        label: '初始态',
+        groups: [[49], [38], [65], [97], [76], [13], [27]],
+        title: '初始态（n = 7）：视作 7 个长度为 1 的有序子表',
+        desc: '二路归并每次把相邻两个有序子表合并为一个更长的有序表。对于 n = 7，共需 ⌈log₂7⌉ = 3 趟归并。'
+      },
+      {
+        label: '第 1 趟',
+        groups: [[38, 49], [65, 97], [13, 76], [27]],
+        title: '第 1 趟完成：两两合并为长度 ≤ 2 的有序段',
+        desc: '(49,38)→[38,49]，(65,97)→[65,97]，(76,13)→[13,76]；末尾落单的 [27] 直接轮空照抄。本趟耗时 O(n)。'
+      },
+      {
+        label: '第 2 趟',
+        groups: [[38, 49, 65, 97], [13, 27, 76]],
+        title: '第 2 趟完成：两两合并为长度 ≤ 4 的有序段',
+        desc: '合并得到 [38,49,65,97] 与 [13,27,76]。注意此时依然没有任何元素一定在最终位置（例如 13 还在后半段）。'
+      },
+      {
+        label: '第 3 趟',
+        groups: [[13, 27, 38, 49, 65, 76, 97]],
+        title: '第 3 趟完成：合并为完整有序表！',
+        desc: '共 ⌈log₂n⌉ 趟、每趟线性扫一遍 O(n)，无论初始序列正序、逆序还是乱序，总时间恒为 O(n log₂n)！'
+      }
+    ];
+
+    const mergeSteps = [
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 0, j: 0, out: [], pick: null,
+        title: 'Merge 第 0 步：辅助数组 B[] 存两段有序表，双指针 i、j 指向各自首部',
+        desc: '归并排序需要 O(n) 的辅助数组 B[] 暂存待合并元素。接下来每次比较 B[i] 与 B[j]，将较小者写入结果数组 A[]。'
+      },
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 0, j: 1, out: ['13'], pick: 'R',
+        title: '第 1 步：比较 38 vs 13 → 13 更小，写入 A[0]，j 右移',
+        desc: '右侧 13 < 38，将 13 放入 A[0]，右指针 j 指向 49b。'
+      },
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 1, j: 1, out: ['13', '38'], pick: 'L',
+        title: '第 2 步：比较 38 vs 49b → 38 更小，写入 A[1]，i 右移',
+        desc: '左侧 38 < 49b，将 38 放入 A[1]，左指针 i 指向 49a。'
+      },
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 2, j: 1, out: ['13', '38', '49a'], pick: 'L-eq',
+        title: '第 3 步（稳定性关键！）：49a == 49b → 优先取左段 49a！',
+        desc: '代码中写 B[i] <= B[j]（带等号取左边），确保原本在前的 49a 依然排在 49b 之前——这就是归并排序稳定的核心！'
+      },
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 2, j: 2, out: ['13', '38', '49a', '49b'], pick: 'R',
+        title: '第 4 步：比较 65 vs 49b → 49b 更小，写入 A[3]，j 右移',
+        desc: '右侧 49b < 65，放入 A[3]，紧跟在 49a 之后。'
+      },
+      {
+        left: ['38', '49a', '65'], right: ['13', '49b', '76'],
+        i: 3, j: 3, out: ['13', '38', '49a', '49b', '65', '76'], pick: 'done',
+        title: '第 5 步：65 < 76 写入后左段耗尽，右段剩余 76 直接拷贝收尾',
+        desc: '两个长度为 m、k 的有序表合并，最多比较 m + k - 1 次、最少比较 min(m, k) 次，时间严格 O(m + k)。'
+      }
+    ];
+
+    let tab = 'passes';
+    let idx = 0;
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const visualBox = document.getElementById('visual-box');
+    const titleLine = document.getElementById('title-line');
+    const descLine = document.getElementById('desc-line');
+
+    function getMax() { return tab === 'passes' ? passRows.length - 1 : mergeSteps.length - 1; }
+
+    function render() {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === tab;
+        const bl = b.dataset.tab !== 'passes' ? 'border-l border-[var(--card-border)] ' : '';
+        b.className = `tab-btn px-2.5 py-1 font-medium transition-colors cursor-pointer ${bl}` +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+
+      const max = getMax();
+      stepLabel.textContent = `${idx} / ${max}`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === max;
+
+      if (tab === 'passes') {
+        const cur = passRows[idx];
+        titleLine.textContent = cur.title;
+        descLine.textContent = cur.desc;
+
+        visualBox.innerHTML = `<div class="space-y-2 py-1">` + passRows.map((row, rIdx) => {
+          const visible = rIdx <= idx;
+          const isCur = rIdx === idx;
+          const isFinal = rIdx === passRows.length - 1 && isCur;
+          const rowCls = !visible ? 'opacity-20' : isCur ? 'opacity-100' : 'opacity-70';
+          const groupsHtml = row.groups.map(g => {
+            const borderCls = isFinal
+              ? 'border-[var(--success)] bg-[var(--card)]'
+              : isCur
+                ? 'border-[var(--primary)] bg-[var(--card)]'
+                : 'border-[var(--card-border)] bg-[var(--card)]';
+            const nums = g.map(v => `<span class="px-1.5 py-0.5 font-mono text-xs font-bold ${isFinal ? 'text-[var(--success)]' : 'text-[var(--foreground)]'}">${v}</span>`).join('<span class="text-[var(--card-border)]">|</span>');
+            return `<div class="inline-flex items-center rounded border-2 ${borderCls} px-0.5 py-0.5">${nums}</div>`;
+          }).join('');
+          return `
+            <div class="flex items-center gap-2 transition-opacity ${rowCls}">
+              <span class="w-12 shrink-0 text-xs font-mono ${isCur ? 'text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]'}">${row.label}</span>
+              <div class="flex flex-wrap items-center gap-2">${groupsHtml}</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      } else {
+        const st = mergeSteps[idx];
+        titleLine.textContent = st.title;
+        descLine.textContent = st.desc;
+
+        const renderSeg = (items, ptr, ptrName, isLeft) => items.map((val, k) => {
+          const used = k < ptr;
+          const isPtr = k === ptr;
+          const is49 = val === '49a' || val === '49b';
+          let cls = used
+            ? 'border-[var(--card-border)] bg-[var(--secondary)] text-[var(--muted-foreground)] opacity-45'
+            : isPtr
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold'
+              : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-semibold';
+          if (st.pick === 'L-eq' && is49 && !used) {
+            cls = 'border-[var(--warning)] bg-[var(--warning)] text-[var(--primary-foreground)] font-bold';
+          }
+          return `
+            <div class="flex flex-col items-center gap-0.5 w-11">
+              <div class="w-full h-9 rounded border-2 flex items-center justify-center font-mono text-xs ${cls}">${val}</div>
+              <span class="h-4 text-xs font-mono font-bold text-[var(--primary)]">${isPtr ? ptrName : ''}</span>
+            </div>
+          `;
+        }).join('');
+
+        const outCells = Array.from({ length: 6 }, (_, k) => {
+          const val = st.out[k];
+          const isNew = val && (st.pick === 'done' ? k >= 4 : k === st.out.length - 1);
+          const is49Hit = st.pick === 'L-eq' && k === 2;
+          const cls = is49Hit
+            ? 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold'
+            : isNew
+              ? 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold'
+              : val
+                ? 'border-[var(--success)] bg-[var(--card)] text-[var(--success)] font-bold'
+                : 'border-dashed border-[var(--card-border)] bg-transparent text-[var(--muted-foreground)]';
+          return `<div class="w-11 h-9 rounded border-2 flex items-center justify-center font-mono text-xs ${cls}">${val || '—'}</div>`;
+        }).join('');
+
+        visualBox.innerHTML = `
+          <div class="space-y-3 py-1 px-1">
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <div class="space-y-1">
+                <div class="text-xs font-mono text-[var(--muted-foreground)] text-center">左有序段 B[low..mid]</div>
+                <div class="flex items-start gap-1">${renderSeg(st.left, st.i, 'i', true)}</div>
+              </div>
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">+</span>
+              <div class="space-y-1">
+                <div class="text-xs font-mono text-[var(--muted-foreground)] text-center">右有序段 B[mid+1..high]</div>
+                <div class="flex items-start gap-1">${renderSeg(st.right, st.j, 'j', false)}</div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-mono text-[var(--success)] text-center font-semibold">↓ 合并结果 A[]</div>
+              <div class="flex items-center justify-center gap-1.5">${outCells}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    tabBtns.forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; idx = 0; render(); }));
+    btnPrev.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    btnNext.addEventListener('click', () => { if (idx < getMax()) { idx++; render(); } });
+    btnReset.addEventListener('click', () => { idx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>

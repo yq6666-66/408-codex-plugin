@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考研英语阅读定位与干扰项排除路径</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <span style="font-weight:600">点击选项逐项核对原文证据句（原创示例）</span>
+    <div class="tabs">
+      <button class="tab" data-opt="A">选项 A</button>
+      <button class="tab" data-opt="B">选项 B</button>
+      <button class="tab" data-opt="C">选项 C</button>
+      <button class="tab" data-opt="D">选项 D</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const opts = {
+  A: { text: 'A. Automation has completely eliminated low-skill manufacturing jobs.', tag: '过度推断 / 绝对化 ✗', ok: false, hi: 0, desc: '原文只说 reshaped（重塑）和 partially replaced（部分替代），选项用 completely eliminated 属于典型的绝对化过度推断。' },
+  B: { text: 'B. Retraining programs play a vital role in helping workers adapt to technological shifts.', tag: '同义替换 ✓ 正确', ok: true, hi: 1, desc: '原文“continuous upskilling is essential for employees to navigate industrial transitions”与 B 项精准同义替换（upskilling=retraining，essential=vital）。' },
+  C: { text: 'C. Workers refuse to accept automation because training costs are too high.', tag: '无中生有 / 因果倒置 ✗', ok: false, hi: 1, desc: '原文并未提及 workers refuse 或 training costs 过高，属于凭常识臆造因果。' },
+  D: { text: 'D. Industrial transitions are mainly caused by a shortage of skilled labor.', tag: '偷换因果 ✗', ok: false, hi: 0, desc: '原文逻辑是“技术变革推动产业转型，因此需要再培训”，选项把结果说成了原因。' }
+};
+const sents = [
+  'While automation has reshaped factory floors and partially replaced repetitive tasks, ',
+  'researchers stress that continuous upskilling is essential for employees to navigate industrial transitions.'
+];
+let cur = 'B';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.opt === cur));
+  const o = opts[cur];
+  document.getElementById('info-title').textContent = `${cur} 项判定：${o.tag}`;
+  document.getElementById('info-desc').textContent = o.desc;
+  const pHtml = sents.map((s, i) => i === o.hi ? `<mark style="background:var(--warning,var(--v-warning));color:var(--primary-foreground,var(--v-primary-fg));padding:1px 3px;border-radius:3px">${s}</mark>` : s).join('');
+  document.getElementById('stage').innerHTML = `
+    <div class="card-box" style="margin-bottom:8px"><b>[原创短文]</b> ${pHtml}</div>
+    <div class="card-box" style="border-color:${o.ok?'var(--success,var(--v-success))':'var(--error,var(--v-error))'}"><b>${o.text}</b></div>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { cur = b.dataset.opt; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

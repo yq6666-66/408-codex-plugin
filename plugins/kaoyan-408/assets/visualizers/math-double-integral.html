@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二重积分交换积分次序与极坐标区域</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 9px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg, .stage canvas { display: block; margin: 0 auto; max-width: 100%; user-select: none; }
+.canvas-3d { width: 100%; max-width: 520px; height: 225px; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; cursor: grab; touch-action: none; background: var(--card, var(--v-card)); }
+.canvas-3d:active { cursor: grabbing; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); }
+.card-box { border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 8px; padding: 10px; background: var(--card, var(--v-card)); font-size: 13px; line-height: 1.7; }
+.chip { display: inline-block; padding: 2px 7px; border-radius: 5px; margin: 2px; border: 1px solid var(--border, var(--v-border)); font-size: 12px; cursor: pointer; }
+.chip.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="xtype">X 型（先 y 后 x）</button>
+      <button class="tab" data-tab="ytype">Y 型（先 x 后 y）</button>
+      <button class="tab" data-tab="polar">极坐标 (r, θ)</button>
+    </div>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">画图定限：后积先定限，限内画条线</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+let tab = 'xtype';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const stage = document.getElementById('stage');
+  if (tab === 'xtype' || tab === 'ytype') {
+    const isX = tab === 'xtype';
+    document.getElementById('info-title').textContent = isX
+      ? 'X 型区域 D：{ 0 ≤ x ≤ 1,  x² ≤ y ≤ x } → ∫₀¹ dx ∫_{x²}^{x} f(x,y) dy'
+      : '交换次序为 Y 型：{ 0 ≤ y ≤ 1,  y ≤ x ≤ √y } → ∫₀¹ dy ∫_{y}^{√y} f(x,y) dx';
+    document.getElementById('info-desc').textContent = isX
+      ? '竖直向上画穿线（箭头）：下边界先穿入抛物线 y = x²，上边界穿出直线 y = x。'
+      : '水平向右画穿线（箭头）：左边界先穿入直线 x = y，右边界穿出抛物线 x = √y。';
+    const sx = x => 110 + x * 240, sy = y => 165 - y * 135;
+    let para = '';
+    for (let t = 0; t <= 1.01; t += 0.05) para += (para ? ' L ' : 'M ') + sx(t).toFixed(1) + ' ' + sy(t*t).toFixed(1);
+    const fillPath = para + ` L ${sx(0)} ${sy(0)} Z`;
+    const arrows = isX
+      ? [0.25, 0.5, 0.75].map(x => `<line x1="${sx(x)}" y1="${sy(x*x)}" x2="${sx(x)}" y2="${sy(x)}" stroke="var(--warning,var(--v-warning))" stroke-width="2.5"/>`).join('')
+      : [0.2, 0.45, 0.7].map(y => `<line x1="${sx(y)}" y1="${sy(y)}" x2="${sx(Math.sqrt(y))}" y2="${sy(y)}" stroke="var(--warning,var(--v-warning))" stroke-width="2.5"/>`).join('');
+    stage.innerHTML = `<svg viewBox="0 0 500 185" style="max-width:500px">
+      <line x1="80" y1="165" x2="410" y2="165" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+      <line x1="110" y1="175" x2="110" y2="16" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+      <path d="${fillPath}" fill="var(--primary,var(--v-primary))" opacity="0.22"/>
+      <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="var(--primary,var(--v-primary))" stroke-width="2.2"/>
+      <path d="${para}" fill="none" stroke="var(--chart-2,var(--v-c2))" stroke-width="2.2"/>
+      ${arrows}
+      <text x="210" y="72" font-size="12" font-weight="700" fill="var(--primary,var(--v-primary))">y = x</text>
+      <text x="285" y="135" font-size="12" font-weight="700" fill="var(--chart-2,var(--v-c2))">y = x²</text>
+      <text x="360" y="34" font-size="12" font-family="monospace" fill="var(--foreground,var(--v-fg))">(1,1)</text>
+    </svg>`;
+  } else {
+    document.getElementById('info-title').textContent = '极坐标偏心圆 x² + y² ≤ 2x（即 r ≤ 2cosθ）：∫_{-π/2}^{π/2} dθ ∫_{0}^{2cosθ} f(r cosθ, r sinθ) r dr';
+    document.getElementById('info-desc').textContent = '切记极坐标面积元素 dx dy = r dr dθ（绝不能漏掉雅可比因子 r！）。射线从原点出发穿出圆周 r = 2cosθ。';
+    const cx = 250, cy = 95, R = 68;
+    const rays = [-45, -20, 15, 40].map(deg => {
+      const th = deg * Math.PI / 180, rr = 2 * R * Math.cos(th);
+      return `<line x1="${cx - R}" y1="${cy}" x2="${(cx - R + rr * Math.cos(th)).toFixed(1)}" y2="${(cy - rr * Math.sin(th)).toFixed(1)}" stroke="var(--warning,var(--v-warning))" stroke-width="2"/>`;
+    }).join('');
+    stage.innerHTML = `<svg viewBox="0 0 500 185" style="max-width:500px">
+      <line x1="120" y1="${cy}" x2="400" y2="${cy}" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+      <line x1="${cx - R}" y1="15" x2="${cx - R}" y2="175" stroke="var(--border,var(--v-border))" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--primary,var(--v-primary))" fill-opacity="0.2" stroke="var(--primary,var(--v-primary))" stroke-width="2.2"/>
+      ${rays}
+      <text x="${cx + R + 8}" y="${cy + 4}" font-size="12" font-family="monospace" fill="var(--foreground,var(--v-fg))">(2,0)</text>
+      <text x="330" y="40" font-size="12" font-weight="700" fill="var(--primary,var(--v-primary))">r = 2cosθ</text>
+    </svg>`;
+  }
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

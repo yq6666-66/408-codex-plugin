@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU 进程调度甘特图对比（FCFS / SJF / RR）</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="fcfs">FCFS 先来先服务</button>
+      <button class="tab" data-tab="sjf">非抢占 SJF</button>
+      <button class="tab" data-tab="rr">时间片轮转 RR(q=2)</button>
+    </div>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">P1(0,6) P2(1,5) P3(2,2)</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const sched = {
+  fcfs: {
+    segs: [['P1',0,6,'var(--chart-1,var(--v-c1))'],['P2',6,11,'var(--chart-2,var(--v-c2))'],['P3',11,13,'var(--chart-3,var(--v-c3))']],
+    rows: [['P1',0,6,6,6,0],['P2',1,5,11,10,5],['P3',2,2,13,11,9]],
+    title: 'FCFS：平均周转 = 9.00，平均等待 = 4.67（存在护航效应）',
+    desc: '短作业 P3(耗时 2) 被迫排在长作业 P1、P2 后面等了 9 个时间片，对短作业极不友好。'
+  },
+  sjf: {
+    segs: [['P1',0,6,'var(--chart-1,var(--v-c1))'],['P3',6,8,'var(--chart-3,var(--v-c3))'],['P2',8,13,'var(--chart-2,var(--v-c2))']],
+    rows: [['P1',0,6,6,6,0],['P2',1,5,13,12,7],['P3',2,2,8,6,4]],
+    title: '非抢占 SJF：平均周转 = 8.00，平均等待 = 3.67（平均等待时间最优）',
+    desc: 't=6 时 P2(5) 与 P3(2) 均已到达，SJF 优先运行更短的 P3，显著降低平均等待时间，但长作业可能饥饿。'
+  },
+  rr: {
+    segs: [
+      ['P1',0,2,'var(--chart-1,var(--v-c1))'],['P2',2,4,'var(--chart-2,var(--v-c2))'],['P3',4,6,'var(--chart-3,var(--v-c3))'],
+      ['P1',6,8,'var(--chart-1,var(--v-c1))'],['P2',8,10,'var(--chart-2,var(--v-c2))'],['P1',10,12,'var(--chart-1,var(--v-c1))'],
+      ['P2',12,13,'var(--chart-2,var(--v-c2))']
+    ],
+    rows: [['P1',0,6,12,12,6],['P2',1,5,13,12,7],['P3',2,2,6,4,2]],
+    title: '时间片轮转 RR(q=2)：平均周转 = 9.33，平均等待 = 5.00（响应极快、无饥饿）',
+    desc: '所有进程在 4 个单位时间内均得到首次响应，短进程 P3 在 t=6 迅速完工，最适合分时交互系统。'
+  }
+};
+let tab = 'fcfs';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const s = sched[tab];
+  document.getElementById('info-title').textContent = s.title;
+  document.getElementById('info-desc').textContent = s.desc;
+  const scale = 36, ox = 24;
+  const bars = s.segs.map(([name, a, b, col]) => {
+    const x = ox + a * scale, w = (b - a) * scale;
+    return `<rect x="${x}" y="12" width="${w}" height="32" rx="4" fill="${col}" stroke="var(--card,var(--v-card))" stroke-width="1.5"/>
+            <text x="${x + w/2}" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground,var(--v-primary-fg))">${name}</text>
+            <text x="${x}" y="58" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground,var(--v-muted))">${a}</text>`;
+  }).join('') + `<text x="${ox + 13*scale}" y="58" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground,var(--v-muted))">13</text>`;
+  const tbl = `<table class="tbl"><tr><th>进程</th><th>到达</th><th>运行</th><th>完成</th><th>周转</th><th>等待</th></tr>` +
+    s.rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + `</table>`;
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 66" style="max-width:520px">${bars}</svg><div style="margin-top:6px">${tbl}</div>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

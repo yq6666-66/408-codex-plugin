@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4 子网划分与 CIDR 最长前缀匹配</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="sub">子网划分 (/24 → /26)</button>
+      <button class="tab" data-tab="lpm">CIDR 最长前缀匹配</button>
+    </div>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">可用主机数 = 2^(32-前缀) - 2</span>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+let tab = 'sub';
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  if (tab === 'sub') {
+    document.getElementById('info-title').textContent = '192.168.1.0/24 借 2 位主机号划 4 个 /26 子网（每子网 2⁶-2 = 62 台主机）';
+    document.getElementById('info-desc').textContent = '主机号全 0 为网络地址，全 1 为广播地址，均不可分配给普通主机。子网掩码 255.255.255.192。';
+    document.getElementById('stage').innerHTML = `<table class="tbl">
+      <tr><th>子网序号</th><th>子网号(2位)</th><th>网络地址</th><th>可用主机范围 (62台)</th><th>广播地址</th></tr>
+      <tr><td>子网 0</td><td>00</td><td class="hi-pri">192.168.1.0/26</td><td>.1 ~ .62</td><td>192.168.1.63</td></tr>
+      <tr><td>子网 1</td><td>01</td><td class="hi-pri">192.168.1.64/26</td><td>.65 ~ .126</td><td>192.168.1.127</td></tr>
+      <tr><td>子网 2</td><td>10</td><td class="hi-pri">192.168.1.128/26</td><td>.129 ~ .190</td><td>192.168.1.191</td></tr>
+      <tr><td>子网 3</td><td>11</td><td class="hi-pri">192.168.1.192/26</td><td>.193 ~ .254</td><td>192.168.1.255</td></tr>
+    </table>`;
+  } else {
+    document.getElementById('info-title').textContent = '目的 IP 206.0.71.130（第3字节 71 = 01000111₂）查路由表 → 命中 /24 最长前缀！';
+    document.getElementById('info-desc').textContent = '目的地址与各表项掩码逐位与运算：/22、/23、/24 三条均匹配，路由器按“最长前缀匹配”原则选前缀最长的接口 E2。';
+    document.getElementById('stage').innerHTML = `<table class="tbl">
+      <tr><th>目的网络 (CIDR)</th><th>前缀长度</th><th>与目的 IP 按位与结果</th><th>是否匹配</th><th>下一跳接口</th></tr>
+      <tr><td>206.0.68.0/22</td><td>22 位</td><td>206.0.68.0</td><td>匹配</td><td>E0</td></tr>
+      <tr><td>206.0.70.0/23</td><td>23 位</td><td>206.0.70.0</td><td>匹配</td><td>E1</td></tr>
+      <tr><td class="hi-ok">206.0.71.0/24</td><td class="hi-ok">24 位 (最长!)</td><td class="hi-ok">206.0.71.0</td><td class="hi-ok">选中 ✓</td><td class="hi-ok">E2</td></tr>
+      <tr><td>0.0.0.0/0</td><td>0 位 (默认)</td><td>0.0.0.0</td><td>兜底匹配</td><td>E3</td></tr>
+    </table>`;
+  }
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

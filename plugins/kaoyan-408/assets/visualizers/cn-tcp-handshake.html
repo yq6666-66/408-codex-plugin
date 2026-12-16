@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCP 三次握手与四次挥手状态机</title>
+  <style>
+:root {
+  --v-bg: #ffffff; --v-card: #ffffff; --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1; --v-card-border: #e2e8f0;
+  --v-fg: #0f172a; --v-muted: #475569;
+  --v-primary: #0f766e; --v-primary-fg: #ffffff;
+  --v-success: #15803d; --v-warning: #d97706; --v-error: #dc2626;
+  --v-c1: #0f766e; --v-c2: #2563eb; --v-c3: #d97706; --v-c4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-bg: #0f172a; --v-card: #1e293b; --v-secondary: #334155;
+    --v-border: #475569; --v-card-border: #334155;
+    --v-fg: #f8fafc; --v-muted: #94a3b8;
+    --v-primary: #14b8a6; --v-primary-fg: #042f2e;
+    --v-success: #22c55e; --v-warning: #f59e0b; --v-error: #f87171;
+    --v-c1: #14b8a6; --v-c2: #60a5fa; --v-c3: #fbbf24; --v-c4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+.wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
+.tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
+.tab { padding: 4px 10px; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted-foreground, var(--v-muted)); border: 0; border-left: 1px solid var(--card-border, var(--v-card-border)); font: inherit; }
+.tab:first-child { border-left: 0; }
+.tab.active { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); }
+.ctrls { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 4px 8px; border-radius: 4px; border: 1px solid var(--card-border, var(--v-card-border)); background: transparent; color: var(--foreground, var(--v-fg)); cursor: pointer; font: inherit; }
+.btn:hover:not(:disabled) { background: var(--secondary, var(--v-secondary)); }
+.btn.pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); border-color: var(--primary, var(--v-primary)); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.step-num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted-foreground, var(--v-muted)); padding: 0 4px; }
+.stage { width: 100%; overflow-x: auto; }
+.stage svg { display: block; margin: 0 auto; width: 100%; user-select: none; }
+.info { padding-top: 8px; border-top: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; line-height: 1.55; }
+.info-title { font-weight: 600; color: var(--primary, var(--v-primary)); margin-bottom: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.info p { margin: 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl th, .tbl td { border: 1px solid var(--card-border, var(--v-card-border)); padding: 4px 6px; text-align: center; }
+.tbl th { background: var(--secondary, var(--v-secondary)); color: var(--muted-foreground, var(--v-muted)); font-weight: 600; }
+.hi-ok { background: var(--success, var(--v-success)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-pri { background: var(--primary, var(--v-primary)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-warn { background: var(--warning, var(--v-warning)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.hi-err { background: var(--error, var(--v-error)); color: var(--primary-foreground, var(--v-primary-fg)); font-weight: 700; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; font-size: 12px; }
+.pill { padding: 3px 8px; border-radius: 5px; border: 1px solid var(--card-border, var(--v-card-border)); background: var(--card, var(--v-card)); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="tabs">
+      <button class="tab" data-tab="hs3">三次握手（建立连接）</button>
+      <button class="tab" data-tab="wv4">四次挥手（释放连接）</button>
+    </div>
+    <div class="ctrls">
+      <button class="btn" id="btn-prev">上一步</button>
+      <span class="step-num" id="step-num">0 / 3</span>
+      <button class="btn pri" id="btn-next">下一步</button>
+      <button class="btn" id="btn-reset">重置</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="info">
+    <div class="info-title" id="info-title"></div>
+    <p id="info-desc"></p>
+  </div>
+</div>
+<script>
+const flows = {
+  hs3: [
+    { msgs: [], cs: 'CLOSED', ss: 'LISTEN', title: '初态：服务器处于 LISTEN，客户端准备发起连接', desc: 'TCP 是全双工可靠传输协议，双方都需要同步初始序号（ISN）并确认彼此收发能力。' },
+    { msgs: [{dir:'R', txt:'① SYN=1, seq=x'}], cs: 'SYN-SENT', ss: 'LISTEN', title: '第 1 次握手：客户端发 SYN=1, seq=x（消耗 1 个序号，不携数据）', desc: '客户端进入 SYN-SENT 状态，等待服务器确认。' },
+    { msgs: [{dir:'R', txt:'① SYN=1, seq=x'},{dir:'L', txt:'② SYN=1, ACK=1, seq=y, ack=x+1'}], cs: 'SYN-SENT', ss: 'SYN-RCVD', title: '第 2 次握手：服务器回 SYN+ACK（消耗 1 个序号）', desc: '服务器进入 SYN-RCVD，分配缓存并确认客户端序号 x+1。' },
+    { msgs: [{dir:'R', txt:'① SYN=1, seq=x'},{dir:'L', txt:'② SYN=1, ACK=1, seq=y, ack=x+1'},{dir:'R', txt:'③ ACK=1, seq=x+1, ack=y+1 (可携数据)'}], cs: 'ESTABLISHED', ss: 'ESTABLISHED', title: '第 3 次握手：双方进入 ESTABLISHED！为什么不能两次？', desc: '第三次握手可携带数据；它防止已失效的旧 SYN 报文突然到达服务器导致白白建立空连接浪费资源。' }
+  ],
+  wv4: [
+    { msgs: [], cs: 'ESTABLISHED', ss: 'ESTABLISHED', title: '初态：双方已连接，客户端主动提出释放连接', desc: '因 TCP 全双工，两个方向必须分别关闭，因此释放需要四次挥手。' },
+    { msgs: [{dir:'R', txt:'① FIN=1, seq=u'}], cs: 'FIN-WAIT-1', ss: 'ESTABLISHED', title: '第 1 次挥手：客户端发 FIN=1, seq=u（消耗 1 个序号）', desc: '客户端不再发数据，但仍可接收服务器发来的剩余数据。' },
+    { msgs: [{dir:'R', txt:'① FIN=1, seq=u'},{dir:'L', txt:'② ACK=1, seq=v, ack=u+1'}], cs: 'FIN-WAIT-2', ss: 'CLOSE-WAIT', title: '第 2 次挥手：服务器确认，连接进入“半关闭”状态', desc: '客户端→服务器方向关闭，但服务器可能还有数据没发完，处于 CLOSE-WAIT。' },
+    { msgs: [{dir:'R', txt:'① FIN=1, seq=u'},{dir:'L', txt:'② ACK=1, seq=v, ack=u+1'},{dir:'L', txt:'③ FIN=1, ACK=1, seq=w, ack=u+1'}], cs: 'FIN-WAIT-2', ss: 'LAST-ACK', title: '第 3 次挥手：服务器数据发完，发 FIN=1, ACK=1 请求关闭反方向', desc: '服务器进入 LAST-ACK，等待客户端最后一次确认。' },
+    { msgs: [{dir:'R', txt:'① FIN=1, seq=u'},{dir:'L', txt:'② ACK=1, seq=v, ack=u+1'},{dir:'L', txt:'③ FIN=1, ACK=1, seq=w, ack=u+1'},{dir:'R', txt:'④ ACK=1, seq=u+1, ack=w+1'}], cs: 'TIME-WAIT (2MSL)', ss: 'CLOSED', title: '第 4 次挥手：客户端进入 TIME-WAIT 等待 2MSL 后再 CLOSED', desc: '等 2MSL 有两大作用：1) 防止第 ④ 个 ACK 丢失以便响应服务器重传的 FIN；2) 让本连接旧报文在网络中彻底消逝。' }
+  ]
+};
+let tab = 'hs3', idx = 0;
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  const list = flows[tab], st = list[idx];
+  document.getElementById('step-num').textContent = `${idx} / ${list.length - 1}`;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === list.length - 1;
+  document.getElementById('info-title').textContent = st.title;
+  document.getElementById('info-desc').textContent = st.desc;
+  const lines = st.msgs.map((m, i) => {
+    const y = 52 + i * 32, active = i === st.msgs.length - 1;
+    const col = active ? 'var(--primary,var(--v-primary))' : 'var(--border,var(--v-border))';
+    const x1 = m.dir === 'R' ? 115 : 405, x2 = m.dir === 'R' ? 400 : 120;
+    const arr = m.dir === 'R' ? `${x2+5},${y} ${x2-4},${y-4} ${x2-4},${y+4}` : `${x2-5},${y} ${x2+4},${y-4} ${x2+4},${y+4}`;
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="${active?2.6:1.8}"/>
+            <polygon points="${arr}" fill="${col}"/>
+            <text x="260" y="${y - 6}" text-anchor="middle" font-size="12" font-family="monospace" font-weight="${active?700:500}" fill="${active?'var(--primary,var(--v-primary))':'var(--muted-foreground,var(--v-muted))'}">${m.txt}</text>`;
+  }).join('');
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 176" style="max-width:520px">
+    <rect x="30" y="6" width="150" height="24" rx="5" fill="var(--secondary,var(--v-secondary))" stroke="var(--primary,var(--v-primary))"/><text x="105" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground,var(--v-fg))">客户端: ${st.cs}</text>
+    <rect x="340" y="6" width="150" height="24" rx="5" fill="var(--secondary,var(--v-secondary))" stroke="var(--primary,var(--v-primary))"/><text x="415" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground,var(--v-fg))">服务器: ${st.ss}</text>
+    <line x1="105" y1="32" x2="105" y2="170" stroke="var(--border,var(--v-border))" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="415" y1="32" x2="415" y2="170" stroke="var(--border,var(--v-border))" stroke-width="2" stroke-dasharray="4 3"/>
+    ${lines}
+  </svg>`;
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; idx = 0; render(); });
+document.getElementById('btn-prev').onclick = () => { if (idx > 0) { idx--; render(); } };
+document.getElementById('btn-next').onclick = () => { if (idx < flows[tab].length - 1) { idx++; render(); } };
+document.getElementById('btn-reset').onclick = () => { idx = 0; render(); };
+render();
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+  if (e.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+});
+</script>
+</body>
+</html>

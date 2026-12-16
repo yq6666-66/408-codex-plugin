@@ -9,7 +9,7 @@ description: 考研英语一/二的词句解释、语法、阅读翻译与写作
 
 允许讲评时，可从[项目原创条目](../../references/study-materials/entries.json)匹配卷型、学年及主题，按已确认的 ID 运行插件根的 `scripts/knowledge_cards.py --mode explain --id EN-EXT-00N`（替换为所选条目的确切 ID）。来源位置见[来源册](../../references/study-materials/sources.json)。独立作答只用[原创练习题面](../../references/study-materials/questions.json)或当前材料，等学生提交再讲评。
 
-- 始终读取 [能力路由契约](../../references/capability-routing-contract.md)。
+- 始终读取 [能力路由契约](../../references/capability-routing-contract.md) 与 [时间敏感响应契约](../../references/time-sensitive-response-contract.md)。
 - 讲题必须读取 [新手图文讲解契约](../../references/beginner-visual-answer-contract.md)。
 - 涉及真题、文本来源或原创内容时读取 [真题来源与入库契约](../../references/past-paper-source-contract.md) 与 [证据与版权契约](../../references/evidence-copyright-contract.md)。
 
@@ -19,7 +19,7 @@ description: 考研英语一/二的词句解释、语法、阅读翻译与写作
 
 ## 分项流程
 
-默认按新手详细模式讲解；只有用户明确要求“只要答案/简洁版/不要过程”时才压缩。教学模式优先于格式：允许揭示答案的详细讲解可先给“题号—答案—考点”总览，逐级提示或独立作答只列当前状态与考点。每批最多四题，逐题完整展开；分批时列明本批题号和剩余题号。用户说“考考我”“先别给答案”“我自己做”“出一道题”时进入独立作答模式；说“卡住了”“提示我”时逐级提示。图片、截图或多页文章按题面完整性检查核对页序与裁切，只有足以改变答案的歧义才追问。
+默认按新手详细模式讲解，并遵循[时间敏感响应契约](../../references/time-sensitive-response-contract.md)：简单词句短问自动走 L1 极速快答，或按用户主动指定时长（含“只要答案/简洁版/不要过程”）压缩篇幅；需要直观演示长难句分层拆解或阅读定位干扰项排除且允许揭示答案时，可调用插件根 `scripts/visual_demos.py list --subject english` 导出对应离线交互 HTML（脚本不可用时降级为纯文本主干标注）。教学模式优先于格式：允许揭示答案的详细讲解可先给“题号—答案—考点”总览，逐级提示或独立作答只列当前状态与考点。每批最多四题，逐题完整展开；分批时列明本批题号和剩余题号。用户说“考考我”“先别给答案”“我自己做”“出一道题”时进入独立作答模式；说“卡住了”“提示我”时逐级提示。图片、截图或多页文章按题面完整性检查核对页序与裁切，只有足以改变答案的歧义才追问。
 
 ### 阅读、完形与新题型
 

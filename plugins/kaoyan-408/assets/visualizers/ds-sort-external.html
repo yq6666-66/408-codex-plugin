@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+:root {
+  --v-background: #ffffff;
+  --v-card: #ffffff;
+  --v-secondary: #f1f5f9;
+  --v-border: #cbd5e1;
+  --v-card-border: #e2e8f0;
+  --v-foreground: #0f172a;
+  --v-muted-foreground: #475569;
+  --v-primary: #0f766e;
+  --v-primary-foreground: #ffffff;
+  --v-success: #15803d;
+  --v-warning: #d97706;
+  --v-error: #dc2626;
+  --v-chart-1: #0f766e;
+  --v-chart-2: #2563eb;
+  --v-chart-3: #d97706;
+  --v-chart-4: #9333ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --v-background: #0f172a;
+    --v-card: #1e293b;
+    --v-secondary: #334155;
+    --v-border: #475569;
+    --v-card-border: #334155;
+    --v-foreground: #f8fafc;
+    --v-muted-foreground: #94a3b8;
+    --v-primary: #14b8a6;
+    --v-primary-foreground: #042f2e;
+    --v-success: #22c55e;
+    --v-warning: #f59e0b;
+    --v-error: #f87171;
+    --v-chart-1: #14b8a6;
+    --v-chart-2: #60a5fa;
+    --v-chart-3: #fbbf24;
+    --v-chart-4: #c084fc;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-background)); color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+p { margin: 0; }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.bg-transparent { background: transparent; }
+.p-0 { padding: 0; } .p-1 { padding: 4px; } .p-2 { padding: 8px; }
+.m-0 { margin: 0; } .mx-auto { margin-left: auto; margin-right: auto; } .my-5 { margin-top: 20px; margin-bottom: 20px; } .mb-1 { margin-bottom: 4px; }
+.px-0\.5 { padding-left: 2px; padding-right: 2px; } .px-1 { padding-left: 4px; padding-right: 4px; } .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.px-2 { padding-left: 8px; padding-right: 8px; } .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; } .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; } .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.pt-1 { padding-top: 4px; } .pt-2 { padding-top: 8px; } .pb-0\.5 { padding-bottom: 2px; } .pb-2 { padding-bottom: 8px; }
+.space-y-0\.5 > * + * { margin-top: 2px; } .space-y-1 > * + * { margin-top: 4px; } .space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; } .space-y-2\.5 > * + * { margin-top: 10px; } .space-y-3 > * + * { margin-top: 12px; }
+.block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+.flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; } .items-start { align-items: flex-start; } .self-stretch { align-self: stretch; }
+.justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .justify-around { justify-content: space-around; }
+.gap-0\.5 { gap: 2px; } .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; } .gap-4 { gap: 16px; }
+.gap-x-4 { column-gap: 16px; } .gap-y-1 { row-gap: 4px; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sm\:text-sm { font-size: 14px; } }
+.w-0\.5 { width: 2px; } .w-2\.5 { width: 10px; } .w-4 { width: 16px; } .w-7 { width: 28px; } .w-11 { width: 44px; } .w-12 { width: 48px; } .w-14 { width: 56px; } .w-full { width: 100%; }
+.h-0\.5 { height: 2px; } .h-2\.5 { height: 10px; } .h-4 { height: 16px; } .h-8 { height: 32px; } .h-9 { height: 36px; } .h-10 { height: 40px; } .h-11 { height: 44px; }
+.min-w-0 { min-width: 0; } .min-w-\[42px\] { min-width: 42px; } .min-w-\[46px\] { min-width: 46px; } .min-w-\[48px\] { min-width: 48px; }
+.min-w-\[52px\] { min-width: 52px; } .min-w-\[54px\] { min-width: 54px; } .min-w-\[180px\] { min-width: 180px; }
+.min-h-\[76px\] { min-height: 76px; }
+.max-w-\[500px\] { max-width: 500px; } .max-w-\[520px\] { max-width: 520px; } .max-w-\[530px\] { max-width: 530px; } .max-w-\[540px\] { max-width: 540px; } .max-w-\[560px\] { max-width: 560px; }
+.overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+.rounded { border-radius: 4px; } .rounded-md { border-radius: 6px; } .rounded-full { border-radius: 9999px; }
+.border { border: 1px solid var(--border, var(--v-border)); } .border-2 { border: 2px solid var(--border, var(--v-border)); }
+.border-b { border-bottom: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t { border-top: 1px solid var(--card-border, var(--v-card-border)); }
+.border-t-2 { border-top: 2px solid var(--border, var(--v-border)); }
+.border-l { border-left: 1px solid var(--card-border, var(--v-card-border)); }
+.border-dashed { border-style: dashed; }
+.text-xs { font-size: 12px; line-height: 1.4; } .text-sm { font-size: 14px; line-height: 1.4; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
+.text-center { text-align: center; } .leading-relaxed { line-height: 1.6; } .underline { text-decoration: underline; } .line-through { text-decoration: line-through; }
+.select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+.transition-colors { transition: background-color 120ms, color 120ms, border-color 120ms; }
+.transition-opacity { transition: opacity 120ms; }
+.opacity-20 { opacity: 0.2; } .opacity-45 { opacity: 0.45; } .opacity-50 { opacity: 0.5; } .opacity-55 { opacity: 0.55; } .opacity-60 { opacity: 0.6; } .opacity-70 { opacity: 0.7; } .opacity-100 { opacity: 1; }
+.disabled\:opacity-40:disabled { opacity: 0.4; }
+.hover\:opacity-90:hover { opacity: 0.9; }
+.hover\:bg-\[var\(--secondary\)\]:hover { background: var(--secondary, var(--v-secondary)); }
+.hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground, var(--v-foreground)); }
+.bg-\[var\(--card\)\] { background: var(--card, var(--v-card)); }
+.bg-\[var\(--secondary\)\] { background: var(--secondary, var(--v-secondary)); }
+.bg-\[var\(--primary\)\] { background: var(--primary, var(--v-primary)); }
+.bg-\[var\(--success\)\] { background: var(--success, var(--v-success)); }
+.bg-\[var\(--warning\)\] { background: var(--warning, var(--v-warning)); }
+.bg-\[var\(--error\)\] { background: var(--error, var(--v-error)); }
+.bg-\[var\(--border\)\] { background: var(--border, var(--v-border)); }
+.text-\[var\(--foreground\)\] { color: var(--foreground, var(--v-foreground)); }
+.text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground, var(--v-muted-foreground)); }
+.text-\[var\(--primary\)\] { color: var(--primary, var(--v-primary)); }
+.text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground, var(--v-primary-foreground)); }
+.text-\[var\(--success\)\] { color: var(--success, var(--v-success)); }
+.text-\[var\(--warning\)\] { color: var(--warning, var(--v-warning)); }
+.text-\[var\(--error\)\] { color: var(--error, var(--v-error)); }
+.border-\[var\(--card-border\)\] { border-color: var(--card-border, var(--v-card-border)); }
+.border-\[var\(--border\)\] { border-color: var(--border, var(--v-border)); }
+.border-\[var\(--primary\)\] { border-color: var(--primary, var(--v-primary)); }
+.border-\[var\(--success\)\] { border-color: var(--success, var(--v-success)); }
+.border-\[var\(--warning\)\] { border-color: var(--warning, var(--v-warning)); }
+.border-\[var\(--error\)\] { border-color: var(--error, var(--v-error)); }
+.border-\[var\(--chart-1\)\] { border-color: var(--chart-1, var(--v-chart-1)); }
+.border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
+</style>
+</head>
+<body class="text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2 min-w-0">
+    <!-- Control row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="inline-flex rounded-md border border-[var(--card-border)] overflow-hidden">
+        <button data-tab="loser" type="button" class="tab-btn px-2 py-1 font-medium transition-colors cursor-pointer">败者树 (k=4)</button>
+        <button data-tab="replace" type="button" class="tab-btn px-2 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">置换-选择</button>
+        <button data-tab="huffman" type="button" class="tab-btn px-2 py-1 font-medium transition-colors border-l border-[var(--card-border)] cursor-pointer">最佳归并树</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="btn-prev" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">上一步</button>
+        <span id="step-label" class="font-mono tabular-nums px-1 text-[var(--muted-foreground)]">0 / 2</span>
+        <button id="btn-next" type="button" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">下一步</button>
+        <button id="btn-reset" type="button" class="px-2 py-1 rounded border border-[var(--card-border)] hover:bg-[var(--secondary)] cursor-pointer">重置</button>
+      </div>
+    </div>
+
+    <!-- Visual area -->
+    <div id="visual-box" class="w-full overflow-x-auto"></div>
+
+    <!-- Description -->
+    <div class="pt-2 border-t border-[var(--card-border)] space-y-0.5 text-xs leading-relaxed">
+      <div id="title-line" class="font-semibold text-[var(--primary)]"></div>
+      <p id="desc-line" class="text-[var(--foreground)]"></p>
+    </div>
+  </div>
+
+  <script>
+    const loserSteps = [
+      {
+        ls: ['b3(6)', 'b1(9)', 'b0(10)', 'b2(20)'],
+        leaves: ['b0: 10', 'b1: 9', 'b2: 20', 'b3: 6'],
+        hiNodes: [0], hiLeaves: [3], pathEdges: [],
+        title: '败者树（1/3）：已建好的 4 路败者树，冠军为 ls[0] = b3(6)',
+        desc: '非叶结点 ls[1..3] 只存两两比赛的“败者（较大者）”，胜者继续往上传，最终最小冠军放在顶端 ls[0]。'
+      },
+      {
+        ls: ['—', 'b1(9)', 'b0(10)', 'b2(20)'],
+        leaves: ['b0: 10', 'b1: 9', 'b2: 20', 'b3: 15'],
+        hiNodes: [3], hiLeaves: [3], pathEdges: ['l3-n3'],
+        title: '败者树（2/3）：输出 6，读入 b3 新值 15 → 第 1 次比较 vs ls[3]=20',
+        desc: '新元素 15 只沿父结点向上比：15 < 20，所以 20 继续当败者留在 ls[3]，胜者 b3(15) 继续向上挑战 ls[1]！'
+      },
+      {
+        ls: ['b1(9)', 'b3(15)', 'b0(10)', 'b2(20)'],
+        leaves: ['b0: 10', 'b1: 9', 'b2: 20', 'b3: 15'],
+        hiNodes: [0, 1], hiLeaves: [3], pathEdges: ['l3-n3', 'n3-n1', 'n1-n0'],
+        title: '败者树（3/3）：第 2 次比较 15 vs ls[1]=9 → 15 败留 ls[1]，9 胜出！',
+        desc: '全程只比较了 ⌈log₂4⌉ = 2 次（完全没碰左半边 ls[2] 和 b0），就选出了新冠军 b1(9)，总比较次数与 k 无关！'
+      }
+    ];
+
+    const replaceSteps = [
+      {
+        stream: [7, 2, 10, 5],
+        wa: [{ v: 4, s: 'pick' }, { v: 6, s: 'ok' }, { v: 9, s: 'ok' }],
+        minimax: '—', run1: [], run2: [],
+        title: '置换-选择（内存工作区 w = 3）：初始读满 3 个元素 [4, 6, 9]',
+        desc: '选出工作区最小元素 4 准备写入第 1 个归并段，记当前段尾最大值 MINIMAX = 4。'
+      },
+      {
+        stream: [2, 10, 5],
+        wa: [{ v: 7, s: 'ok' }, { v: 6, s: 'pick' }, { v: 9, s: 'ok' }],
+        minimax: '4', run1: [4], run2: [],
+        title: '输出 4 并读入 7：工作区 [7, 6, 9] 中 ≥ 4 的最小者是 6',
+        desc: '6 ≥ 4，可以安全接在 4 后面保持递增，准备输出 6，更新 MINIMAX = 6。'
+      },
+      {
+        stream: [10, 5],
+        wa: [{ v: 7, s: 'pick' }, { v: 2, s: 'frozen' }, { v: 9, s: 'ok' }],
+        minimax: '6', run1: [4, 6], run2: [],
+        title: '输出 6 并读入 2：2 < 6 被“冻结”（红框），改选 ≥ 6 的最小者 7！',
+        desc: '新读入的 2 比已输出的 6 小，不能塞进当前段，先在工作区里“冻结”留给下一段；从其余可用数中选 7 输出。'
+      },
+      {
+        stream: [5],
+        wa: [{ v: 10, s: 'ok' }, { v: 2, s: 'frozen' }, { v: 9, s: 'pick' }],
+        minimax: '7', run1: [4, 6, 7], run2: [],
+        title: '输出 7 并读入 10：10 ≥ 7 可用，本轮选 ≥ 7 的最小者 9 输出',
+        desc: '当前归并段已输出 3 个数，但工作区里还有 9 和 10 可继续输出，段长已经准备突破内存容量 w = 3！'
+      },
+      {
+        stream: [],
+        wa: [{ v: 10, s: 'pick' }, { v: 2, s: 'frozen' }, { v: 5, s: 'frozen' }],
+        minimax: '9', run1: [4, 6, 7, 9], run2: [],
+        title: '输出 9 并读入 5（5 < 9 冻结）：继续输出最后可用元素 10',
+        desc: '输出 10 后，工作区剩余元素 [2, 5] 全部被冻结（无 ≥ 10 的元素），第 1 段宣告结束！'
+      },
+      {
+        stream: [],
+        wa: [{ v: 2, s: 'ok' }, { v: 5, s: 'ok' }],
+        minimax: '重置', run1: [4, 6, 7, 9, 10], run2: [2, 5],
+        title: '完成！第 1 段 [4,6,7,9,10] 长度达 5（> w=3），解冻生成第 2 段 [2,5]',
+        desc: '置换-选择排序生成的初始归并段长度不等，平均长度可达 2w，直接把归并段总数 r 砍掉一半！'
+      }
+    ];
+
+    const huffmanSteps = [
+      {
+        mode: 'wrong',
+        title: '反面教材（不补虚段）：3 路合并 4 个段 [2, 3, 6, 9] → WPL = 31（62 次 I/O）',
+        desc: '直接先把 3 个最小段 [2,3,6] 合成 11，顶层只剩 2 路 [11,9] 合成 20。结果根的 1 个浅层分支被白白浪费，把权值 6 压到了第 2 层！'
+      },
+      {
+        mode: 'right',
+        title: '正确做法（补 1 个虚段 0）：(4-1) mod (3-1) = 1 → 补 u = 2-1 = 1 个虚段 → WPL = 25',
+        desc: '在最底层补 1 个权值为 0 的虚段与 [2,3] 凑满 3 路（合为 5），把较重的段 6 提到了第 1 层！WPL 从 31 降到 25（省下 12 次磁盘读写）！'
+      }
+    ];
+
+    let tab = 'loser';
+    let idx = 0;
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnReset = document.getElementById('btn-reset');
+    const stepLabel = document.getElementById('step-label');
+    const visualBox = document.getElementById('visual-box');
+    const titleLine = document.getElementById('title-line');
+    const descLine = document.getElementById('desc-line');
+
+    function getMax() {
+      return tab === 'loser' ? loserSteps.length - 1 : tab === 'replace' ? replaceSteps.length - 1 : huffmanSteps.length - 1;
+    }
+
+    function renderLoser(st) {
+      const nPos = [
+        { x: 260, y: 22, tag: 'ls[0]' },
+        { x: 260, y: 66, tag: 'ls[1]' },
+        { x: 155, y: 112, tag: 'ls[2]' },
+        { x: 365, y: 112, tag: 'ls[3]' }
+      ];
+      const lPos = [
+        { x: 95,  y: 164 },
+        { x: 215, y: 164 },
+        { x: 305, y: 164 },
+        { x: 425, y: 164 }
+      ];
+      const edges = [
+        { id: 'n1-n0', x1: 260, y1: 52,  x2: 260, y2: 36 },
+        { id: 'n2-n1', x1: 155, y1: 98,  x2: 260, y2: 80 },
+        { id: 'n3-n1', x1: 365, y1: 98,  x2: 260, y2: 80 },
+        { id: 'l0-n2', x1: 95,  y1: 150, x2: 155, y2: 126 },
+        { id: 'l1-n2', x1: 215, y1: 150, x2: 155, y2: 126 },
+        { id: 'l2-n3', x1: 305, y1: 150, x2: 365, y2: 126 },
+        { id: 'l3-n3', x1: 425, y1: 150, x2: 365, y2: 126 }
+      ];
+
+      const edgesSvg = edges.map(e => {
+        const hi = st.pathEdges.includes(e.id);
+        return `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${hi ? 'var(--primary, var(--v-primary))' : 'var(--border, var(--v-border))'}" stroke-width="${hi ? '3' : '1.8'}" />`;
+      }).join('');
+
+      const nodesSvg = nPos.map((p, i) => {
+        const hi = st.hiNodes.includes(i);
+        const isChamp = i === 0;
+        const fill = hi ? (isChamp ? 'var(--success, var(--v-success))' : 'var(--primary, var(--v-primary))') : 'var(--card, var(--v-card))';
+        const stroke = hi ? (isChamp ? 'var(--success, var(--v-success))' : 'var(--primary, var(--v-primary))') : isChamp ? 'var(--success, var(--v-success))' : 'var(--border, var(--v-border))';
+        const txt = hi ? 'var(--primary-foreground, var(--v-primary-foreground))' : 'var(--foreground, var(--v-foreground))';
+        return `
+          <rect x="${p.x - 34}" y="${p.y - 14}" width="68" height="28" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+          <text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" font-family="monospace" fill="${txt}">${st.ls[i]}</text>
+          <text x="${p.x - 42}" y="${p.y + 4}" text-anchor="end" font-size="12" font-family="monospace" fill="var(--muted-foreground, var(--v-muted-foreground))">${p.tag}</text>
+        `;
+      }).join('');
+
+      const leavesSvg = lPos.map((p, i) => {
+        const hi = st.hiLeaves.includes(i);
+        return `
+          <rect x="${p.x - 34}" y="${p.y - 14}" width="68" height="28" rx="6" fill="${hi ? 'var(--warning, var(--v-warning))' : 'var(--secondary, var(--v-secondary))'}" stroke="${hi ? 'var(--warning, var(--v-warning))' : 'var(--border, var(--v-border))'}" stroke-width="2" />
+          <text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" font-family="monospace" fill="${hi ? 'var(--primary-foreground, var(--v-primary-foreground))' : 'var(--foreground, var(--v-foreground))'}">${st.leaves[i]}</text>
+        `;
+      }).join('');
+
+      visualBox.innerHTML = `
+        <svg viewBox="0 0 520 186" class="w-full max-w-[520px] mx-auto block select-none" aria-label="4路败者树">
+          ${edgesSvg}${nodesSvg}${leavesSvg}
+        </svg>
+      `;
+    }
+
+    function renderReplace(st) {
+      const waHtml = st.wa.map(item => {
+        const cls = item.s === 'pick'
+          ? 'border-[var(--success)] bg-[var(--success)] text-[var(--primary-foreground)] font-bold'
+          : item.s === 'frozen'
+            ? 'border-[var(--error)] bg-[var(--card)] text-[var(--error)] font-bold border-dashed'
+            : 'border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] font-semibold';
+        const tag = item.s === 'pick' ? '选出' : item.s === 'frozen' ? '冻结' : '可用';
+        return `
+          <div class="flex flex-col items-center gap-0.5 w-14">
+            <div class="w-full h-10 rounded border-2 flex items-center justify-center font-mono text-sm ${cls}">${item.v}</div>
+            <span class="text-xs ${item.s === 'frozen' ? 'text-[var(--error)]' : item.s === 'pick' ? 'text-[var(--success)] font-bold' : 'text-[var(--muted-foreground)]'}">${tag}</span>
+          </div>
+        `;
+      }).join('');
+
+      const streamHtml = st.stream.length
+        ? st.stream.map(v => `<span class="px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono text-xs">${v}</span>`).join('')
+        : `<span class="text-xs text-[var(--muted-foreground)]">（已读完）</span>`;
+
+      visualBox.innerHTML = `
+        <div class="space-y-3 py-2 px-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div class="flex items-center gap-1.5 flex-wrap"><span class="text-[var(--muted-foreground)]">待读输入流：</span>${streamHtml}</div>
+            <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-bold">MINIMAX = ${st.minimax}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-around gap-4 py-1">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold text-center text-[var(--muted-foreground)]">内存工作区 WA（容量 w = 3）</div>
+              <div class="flex items-center justify-center gap-2">${waHtml}</div>
+            </div>
+            <div class="space-y-1.5 text-xs font-mono min-w-[180px]">
+              <div class="p-2 rounded border border-[var(--success)] bg-[var(--card)]">
+                <span class="text-[var(--success)] font-bold">段 1：</span>[${st.run1.join(', ') || '…'}]
+              </div>
+              <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--card)]">
+                <span class="text-[var(--muted-foreground)] font-bold">段 2：</span>[${st.run2.join(', ') || '等待解冻'}]
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHuffman(st) {
+      if (st.mode === 'wrong') {
+        visualBox.innerHTML = `
+          <svg viewBox="0 0 520 182" class="w-full max-w-[520px] mx-auto block select-none" aria-label="未补虚段的非最优3路归并树">
+            <line x1="260" y1="30" x2="175" y2="88" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="260" y1="30" x2="365" y2="88" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="175" y1="88" x2="95"  y2="148" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="175" y1="88" x2="175" y2="148" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="175" y1="88" x2="255" y2="148" stroke="var(--error, var(--v-error))" stroke-width="2.5" />
+
+            <circle cx="260" cy="30" r="18" fill="var(--card, var(--v-card))" stroke="var(--error, var(--v-error))" stroke-width="2.2" />
+            <text x="260" y="34.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">20</text>
+            <text x="286" y="34" font-size="12" fill="var(--error, var(--v-error))" font-weight="600">顶层仅 2 路（浪费 1 路！）</text>
+
+            <circle cx="175" cy="88" r="17" fill="var(--card, var(--v-card))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="175" y="92.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">11</text>
+
+            <rect x="345" y="72" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="365" y="92.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">9</text>
+
+            <rect x="75"  y="132" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="95"  y="152.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">2</text>
+            <rect x="155" y="132" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="175" y="152.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">3</text>
+            <rect x="235" y="132" width="40" height="32" rx="6" fill="var(--error, var(--v-error))" stroke="var(--error, var(--v-error))" stroke-width="2" />
+            <text x="255" y="152.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground, var(--v-primary-foreground))">6</text>
+            <text x="284" y="152" font-size="12" fill="var(--error, var(--v-error))" font-weight="600">6 被压在深层 → WPL = 31</text>
+          </svg>
+        `;
+      } else {
+        visualBox.innerHTML = `
+          <svg viewBox="0 0 520 182" class="w-full max-w-[520px] mx-auto block select-none" aria-label="补虚段后的最佳3路归并树">
+            <line x1="260" y1="30" x2="155" y2="88" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="260" y1="30" x2="265" y2="88" stroke="var(--success, var(--v-success))" stroke-width="2.5" />
+            <line x1="260" y1="30" x2="375" y2="88" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="155" y1="88" x2="75"  y2="148" stroke="var(--primary, var(--v-primary))" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="155" y1="88" x2="155" y2="148" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <line x1="155" y1="88" x2="235" y2="148" stroke="var(--border, var(--v-border))" stroke-width="2" />
+
+            <circle cx="260" cy="30" r="18" fill="var(--card, var(--v-card))" stroke="var(--success, var(--v-success))" stroke-width="2.4" />
+            <text x="260" y="34.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">20</text>
+            <text x="286" y="34" font-size="12" fill="var(--success, var(--v-success))" font-weight="700">严格 3 叉！WPL = 5 + 20 = 25</text>
+
+            <circle cx="155" cy="88" r="17" fill="var(--card, var(--v-card))" stroke="var(--primary, var(--v-primary))" stroke-width="2.2" />
+            <text x="155" y="92.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">5</text>
+
+            <rect x="245" y="72" width="40" height="32" rx="6" fill="var(--success, var(--v-success))" stroke="var(--success, var(--v-success))" stroke-width="2" />
+            <text x="265" y="92.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground, var(--v-primary-foreground))">6</text>
+            <rect x="355" y="72" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="375" y="92.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">9</text>
+
+            <rect x="50"  y="132" width="50" height="32" rx="6" fill="var(--card, var(--v-card))" stroke="var(--primary, var(--v-primary))" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="75"  y="152.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary, var(--v-primary))">0(虚)</text>
+            <rect x="135" y="132" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="155" y="152.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">2</text>
+            <rect x="215" y="132" width="40" height="32" rx="6" fill="var(--secondary, var(--v-secondary))" stroke="var(--border, var(--v-border))" stroke-width="2" />
+            <text x="235" y="152.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground, var(--v-foreground))">3</text>
+            <text x="276" y="152" font-size="12" fill="var(--success, var(--v-success))" font-weight="600">6 升到第 1 层，省 12 次 I/O！</text>
+          </svg>
+        `;
+      }
+    }
+
+    function render() {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === tab;
+        const bl = b.dataset.tab !== 'loser' ? 'border-l border-[var(--card-border)] ' : '';
+        b.className = `tab-btn px-2 py-1 font-medium transition-colors cursor-pointer ${bl}` +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+
+      const max = getMax();
+      stepLabel.textContent = `${idx} / ${max}`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === max;
+
+      if (tab === 'loser') {
+        const st = loserSteps[idx];
+        titleLine.textContent = st.title;
+        descLine.textContent = st.desc;
+        renderLoser(st);
+      } else if (tab === 'replace') {
+        const st = replaceSteps[idx];
+        titleLine.textContent = st.title;
+        descLine.textContent = st.desc;
+        renderReplace(st);
+      } else {
+        const st = huffmanSteps[idx];
+        titleLine.textContent = st.title;
+        descLine.textContent = st.desc;
+        renderHuffman(st);
+      }
+    }
+
+    tabBtns.forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; idx = 0; render(); }));
+    btnPrev.addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+    btnNext.addEventListener('click', () => { if (idx < getMax()) { idx++; render(); } });
+    btnReset.addEventListener('click', () => { idx = 0; render(); });
+
+    render();
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowLeft') document.getElementById('btn-prev')?.click();
+      if (ev.key === 'ArrowRight') document.getElementById('btn-next')?.click();
+    });
+  </script>
+</body>
+</html>
