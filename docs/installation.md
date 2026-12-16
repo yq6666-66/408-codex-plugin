@@ -2,12 +2,12 @@
 
 ## 选择并安装版本
 
-功能分支的 3.0.0 候选版含 16 个入口。需要原有 17 个入口时使用 [v2.8.0](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)，或参考[入口迁移表](skill-migration.md)。
+主分支的 3.0.0 候选版含 16 个入口。需要原有 17 个入口时使用 [v2.8.0](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)，或参考[入口迁移表](skill-migration.md)。
 
 按需要选择一条命令检出仓库。支持本地市场的客户端可以选择仓库根目录，安装并启用插件。重新加载客户端并开启新对话后核对版本。
 
 ```powershell
-git clone --branch feat/all-subject-visualizers-and-time-sensitive --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-candidate
+git clone --branch main --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-candidate
 git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-previous
 ```
 
