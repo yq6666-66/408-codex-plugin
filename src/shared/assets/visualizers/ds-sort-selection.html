@@ -44,7 +44,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
-body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-background)); color: var(--foreground, var(--v-foreground)); -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 p { margin: 0; }
@@ -118,7 +118,7 @@ p { margin: 0; }
 .border-\[var\(--chart-2\)\] { border-color: var(--chart-2, var(--v-chart-2)); }
 </style>
 </head>
-<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+<body class="text-[var(--foreground)] antialiased p-0 m-0">
   <div class="py-2 space-y-2 min-w-0">
     <!-- Control row -->
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">

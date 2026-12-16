@@ -25,7 +25,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
-body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
 .wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
 .tabs { display: inline-flex; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
@@ -64,7 +64,7 @@ body { margin: 0; padding: 0; background: transparent; color: var(--foreground, 
       <button class="tab" data-tab="scan">SCAN 电梯</button>
       <button class="tab" data-tab="cscan">C-SCAN 循环</button>
     </div>
-    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">起磁道 100(向右) | 请求: 55,58,39,150,160,184</span>
+    <span class="mono" style="font-size:12px;color:var(--muted-foreground,var(--v-muted))">磁道 0–200，起点 100，初始向右。请求：55, 58, 39, 150, 160, 184</span>
   </div>
   <div class="stage" id="stage"></div>
   <div class="info">
@@ -73,31 +73,27 @@ body { margin: 0; padding: 0; background: transparent; color: var(--foreground, 
   </div>
 </div>
 <script>
+const requests = [55, 58, 39, 150, 160, 184];
 const algos = {
-  fcfs: { seq: [100, 55, 58, 39, 150, 160, 184], total: 45+3+19+111+10+24, title: 'FCFS：总寻道长度 = 212（平均 35.33）', desc: '严格按请求到达顺序移动，磁头大跨度来回折返，公平但寻道开销大。' },
-  sstf: { seq: [100, 150, 160, 184, 58, 55, 39], total: 50+10+24+126+3+16, title: 'SSTF（每次选最近磁道）：100→58(42) 还是 150(50)？纠正：先去 58！', desc: '' },
-  scan: { seq: [100, 150, 160, 184, 58, 55, 39], total: 50+10+24+126+3+16, title: 'SCAN（LOOK 电梯，先向右扫到底再折返）：总寻道 = 229（平均 38.17）', desc: '先沿当前增方向处理完 150→160→184，再掉头处理 58→55→39，无饥饿问题。' },
-  cscan: { seq: [100, 150, 160, 184, 39, 55, 58], total: 50+10+24+145+16+3, title: 'C-SCAN（循环单向扫描）：总寻道 = 248（平均 41.33）', desc: '向右扫完 184 后直接跳回最小请求 39 再向右扫 55→58，对两端磁道等待时间更均匀。' }
-};
-// Exact SSTF from 100 on {55,58,39,150,160,184}: 100->58(42)->55(3)->39(16)->150(111)->160(10)->184(24) = 206!
-algos.sstf = {
-  seq: [100, 58, 55, 39, 150, 160, 184],
-  total: 42 + 3 + 16 + 111 + 10 + 24,
-  title: 'SSTF（最短寻道优先）：总寻道长度 = 206（平均 34.33，本例最短）',
-  desc: '100 距 58 仅 42（比 150 的 50 更近），依次走 58→55→39 再扫 150→160→184。性能好但可能造成远端请求饥饿。'
+  fcfs: { seq: [100, ...requests], desc: '严格按请求到达顺序移动，磁头大跨度来回折返。' },
+  sstf: { seq: [100, 58, 55, 39, 150, 160, 184], desc: '磁头从 100 到 58 只需移动 42，比到 150 的 50 更近。每一步都选最近的请求。' },
+  scan: { seq: [100, 150, 160, 184, 200, 58, 55, 39], desc: '向右服务至 184 后继续到端点 200，再向左依次服务 58、55、39。端点不计入请求数。' },
+  cscan: { seq: [100, 150, 160, 184, 200, 0, 39, 55, 58], desc: '到达端点 200 后空返至 0，再向右服务 39、55、58。空返距离 200 计入总路程，两个端点不计入请求数。' }
 };
 let tab = 'fcfs';
 function render() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   const a = algos[tab];
-  document.getElementById('info-title').textContent = a.title;
+  const total = a.seq.slice(1).reduce((sum, track, i) => sum + Math.abs(track - a.seq[i]), 0);
+  const name = tab === 'cscan' ? 'C-SCAN' : tab.toUpperCase();
+  document.getElementById('info-title').textContent = `${name}：总寻道长度 = ${total}（平均每次请求 ${(total / requests.length).toFixed(2)}）`;
   document.getElementById('info-desc').textContent = a.desc;
   const xMap = v => 30 + (v / 200) * 460;
   const ticks = [0, 50, 100, 150, 200].map(t => `<line x1="${xMap(t)}" y1="18" x2="${xMap(t)}" y2="26" stroke="var(--border,var(--v-border))" stroke-width="1.5"/><text x="${xMap(t)}" y="14" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground,var(--v-muted))">${t}</text>`).join('');
   const pts = a.seq.map((v, i) => [xMap(v), 36 + i * 20, v]);
   const poly = pts.map(p => `${p[0]},${p[1]}`).join(' ');
   const dots = pts.map(([x, y, v], i) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${i===0?'var(--warning,var(--v-warning))':'var(--primary,var(--v-primary))'}"/><text x="${x + (v > 170 ? -24 : 8)}" y="${y + 4}" font-size="12" font-family="monospace" font-weight="700" fill="var(--foreground,var(--v-fg))">${v}</text>`).join('');
-  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 172" style="max-width:520px">
+  document.getElementById('stage').innerHTML = `<svg viewBox="0 0 520 ${pts.at(-1)[1] + 16}" style="max-width:520px">
     <line x1="30" y1="22" x2="490" y2="22" stroke="var(--border,var(--v-border))" stroke-width="2"/>
     ${ticks}
     <polyline points="${poly}" fill="none" stroke="var(--primary,var(--v-primary))" stroke-width="2.4"/>

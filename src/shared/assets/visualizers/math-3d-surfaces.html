@@ -25,7 +25,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; }
-body { margin: 0; padding: 0; background: transparent; color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 0; background: var(--background, var(--v-bg)); color: var(--foreground, var(--v-fg)); -webkit-font-smoothing: antialiased; }
 .wrap { padding: 8px 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--card-border, var(--v-card-border)); font-size: 12px; }
 .tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--card-border, var(--v-card-border)); border-radius: 6px; overflow: hidden; }
@@ -67,7 +67,7 @@ body { margin: 0; padding: 0; background: transparent; color: var(--foreground, 
       <button class="tab" data-tab="para">椭圆抛物面</button>
       <button class="tab" data-tab="saddle">马鞍面</button>
       <button class="tab" data-tab="cone">圆锥面</button>
-      <button class="tab" data-tab="sphere">椭球/球面</button>
+      <button class="tab" data-tab="sphere">单位球面</button>
     </div>
     <div class="ctrls">
       <button class="btn" id="v-iso">等轴测</button>
@@ -87,10 +87,10 @@ const ctx = canvas.getContext('2d');
 let tab = 'para', yaw = 0.65, pitch = 0.48, dragging = false, lx = 0, ly = 0;
 
 const meta = {
-  para: { title: '椭圆抛物面：z = x² + y²（拖动鼠标 360° 旋转视角）', desc: '水平截痕 z=c(c>0) 是圆/椭圆，竖直截痕是抛物线；在点 (0.6, 0, 0.36) 处法向量 n = (2x, 2y, -1) = (1.2, 0, -1)。' },
+  para: { title: '椭圆抛物面：z = x² + y²（拖动鼠标 360° 旋转视角）', desc: '水平截痕 z=c(c>0) 是圆，竖直截痕是抛物线；在点 (0.6, 0, 0.36) 处法向量 n = (2x, 2y, -1) = (1.2, 0, -1)。' },
   saddle: { title: '双曲抛物面（马鞍面）：z = x² - y²', desc: 'x 方向向上弯（抛物线 z=x²），y 方向向下弯（z=-y²）；原点 (0,0,0) 是驻点但非极值点（经典反例！）。' },
-  cone: { title: '上半圆锥面：z = √(x² + y²)（尖点在原点，不可微！）', desc: '所有水平截面 z=c 为半径 c 的圆；注意原点处偏导数不存在，常考“连续但不可微”及三重积分边界。' },
-  sphere: { title: '球面/椭球面：x² + y² + z² = 1', desc: '任意坐标面截痕均为圆/椭圆；球面上点 (x₀,y₀,z₀) 的外法向量即径向向量 (x₀,y₀,z₀)，切平面为 x₀x+y₀y+z₀z=1。' }
+  cone: { title: '上半圆锥面：z = √(x² + y²)（尖点在原点，不可微！）', desc: '水平截面 z=c（c>0） 为半径 c 的圆；注意原点处偏导数不存在，常考“连续但不可微”及三重积分边界。' },
+  sphere: { title: '单位球面：x² + y² + z² = 1', desc: '任意坐标面截痕均为圆；球面上点 (x₀,y₀,z₀) 的外法向量即径向向量 (x₀,y₀,z₀)，切平面为 x₀x+y₀y+z₀z=1。' }
 };
 
 function cssVar(name, fb) {
@@ -102,15 +102,22 @@ function project(x, y, z, w, h) {
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
   const x1 = x * cy - y * sy;
   const y1 = x * sy + y * cy;
-  const z1 = z;
+  // Center the view without changing surface or normal coordinates.
+  const z1 = z - (tab === 'para' || tab === 'cone' ? 0.6 : 0);
   const y2 = y1 * cp - z1 * sp;
   const z2 = y1 * sp + z1 * cp;
   const scale = Math.min(w, h) * 0.28 * (4.2 / (4.2 - y2 * 0.35));
   return { sx: w * 0.5 + x1 * scale, sy: h * 0.56 - z2 * scale, depth: y2 };
 }
 
+function height(x, y) {
+  if (tab === 'para') return x*x + y*y;
+  if (tab === 'saddle') return x*x - y*y;
+  return Math.hypot(x, y);
+}
+
 function buildQuads() {
-  const quads = [], N = 14;
+  const quads = [], N = 16;
   if (tab === 'sphere') {
     for (let i = 0; i < N; i++) {
       const th0 = (i / N) * Math.PI, th1 = ((i + 1) / N) * Math.PI;
@@ -122,12 +129,14 @@ function buildQuads() {
     }
     return quads;
   }
-  const fn = (x, y) => tab === 'para' ? 0.65 * (x*x + y*y) - 0.6 : tab === 'saddle' ? 0.55 * (x*x - y*y) : Math.hypot(x, y) * 0.9 - 0.65;
+  const extent = tab === 'para' ? 0.8 : 1;
+  const coord = i => (2 * i / N - 1) * extent;
+  const point = (x, y) => [x, y, height(x, y)];
   for (let i = 0; i < N; i++) {
-    const x0 = -1.15 + (2.3 * i) / N, x1 = -1.15 + (2.3 * (i + 1)) / N;
+    const x0 = coord(i), x1 = coord(i + 1);
     for (let j = 0; j < N; j++) {
-      const y0 = -1.15 + (2.3 * j) / N, y1 = -1.15 + (2.3 * (j + 1)) / N;
-      quads.push([[x0,y0,fn(x0,y0)],[x1,y0,fn(x1,y0)],[x1,y1,fn(x1,y1)],[x0,y1,fn(x0,y1)]]);
+      const y0 = coord(j), y1 = coord(j + 1);
+      quads.push([point(x0,y0), point(x1,y0), point(x1,y1), point(x0,y1)]);
     }
   }
   return quads;
@@ -150,8 +159,8 @@ function draw() {
   const warn = cssVar('--warning', cssVar('--v-warning', '#d97706'));
 
   // Axes
-  const o = project(0, 0, -0.65, w, h);
-  [[1.55,0,-0.65,'x'],[0,1.55,-0.65,'y'],[0,0,1.25,'z']].forEach(([ax,ay,az,lbl]) => {
+  const o = project(0, 0, 0, w, h);
+  [[1.55,0,0,'x'],[0,1.55,0,'y'],[0,0,1.25,'z']].forEach(([ax,ay,az,lbl]) => {
     const p = project(ax, ay, az, w, h);
     ctx.strokeStyle = border; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(o.sx, o.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke();
@@ -179,8 +188,10 @@ function draw() {
 
   // Normal vector hint on paraboloid/sphere
   if (tab === 'para' || tab === 'sphere') {
-    const p0 = tab === 'para' ? [0.6, 0, 0.65*0.36 - 0.6] : [0.7, 0, 0.714];
-    const p1 = tab === 'para' ? [0.6 + 0.45, 0, p0[2] - 0.35] : [1.2, 0, 1.21];
+    const p0 = tab === 'para' ? [0.6, 0, height(0.6, 0)] : [Math.SQRT1_2, 0, Math.SQRT1_2];
+    const normal = tab === 'para' ? [2*p0[0], 2*p0[1], -1] : p0;
+    const lengthScale = 0.55 / Math.hypot(...normal);
+    const p1 = p0.map((v, i) => v + lengthScale * normal[i]);
     const a = project(p0[0], p0[1], p0[2], w, h), b = project(p1[0], p1[1], p1[2], w, h);
     ctx.strokeStyle = warn; ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
