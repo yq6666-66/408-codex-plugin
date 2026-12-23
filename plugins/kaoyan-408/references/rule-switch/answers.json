@@ -1,0 +1,802 @@
+[
+  {
+    "id": "M01",
+    "fixed": "x→0，分母为x，分子为exp(x)+常数",
+    "changed": "分子常数项−1改成0",
+    "source": {
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
+      "locator": "§4.8 L’Hôpital’s Rule"
+    },
+    "a": {
+      "method": "洛必达法则或等价无穷小",
+      "condition": "分子、分母都趋于0；分母导数非零，导数比极限存在。",
+      "explanation": "导数比为e^x，极限为1。"
+    },
+    "b": {
+      "method": "检查左右极限，不能直接使用洛必达法则",
+      "condition": "分子趋于1而分母趋于0，不是0/0或∞/∞型。",
+      "explanation": "左极限−∞，右极限+∞，双侧极限不存在。"
+    },
+    "transfer": {
+      "method": "连续两次洛必达或泰勒展开",
+      "condition": "原式及第一次求导之比均为0/0，且相关导数比极限存在。",
+      "explanation": "第一次得−sin x/(2x)，第二次得−cos x/2，极限−1/2。"
+    }
+  },
+  {
+    "id": "M02",
+    "fixed": "分界点0，右侧f(x)=x，左侧为线性函数，f(0)=0",
+    "changed": "左侧系数1改为−1",
+    "source": {
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function",
+      "locator": "§3.2 Differentiability"
+    },
+    "a": {
+      "method": "比较左右差商极限",
+      "condition": "左右导数均存在且相等。",
+      "explanation": "左右导数均为1，所以f′(0)=1。"
+    },
+    "b": {
+      "method": "比较左右差商极限，判为不可导",
+      "condition": "左导数−1与右导数1不相等；连续不足以保证可导。",
+      "explanation": "f=|x|，尖点处不可导。"
+    },
+    "transfer": {
+      "method": "左右差商极限",
+      "condition": "两侧差商虽然符号不同，但都趋于0。",
+      "explanation": "g′(0)=0，不能单凭分段表达式不同认定不可导。"
+    }
+  },
+  {
+    "id": "M03",
+    "fixed": "区间[−1,1]，连续且开区间可导的多项式；问能否用罗尔定理保证驻点",
+    "changed": "一次项系数0改为3",
+    "source": {
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+      "locator": "§4.4 Rolle’s Theorem"
+    },
+    "a": {
+      "method": "罗尔定理",
+      "condition": "闭区间连续、开区间可导，且两端函数值均为1。",
+      "explanation": "可保证ξ存在；直接求导可验证ξ=0。"
+    },
+    "b": {
+      "method": "先检查端点值；不能套罗尔，直接求导判断",
+      "condition": "两端函数值−2和4不相等。",
+      "explanation": "f′(x)=2x+3，在(−1,1)始终为正，故无驻点。"
+    },
+    "transfer": {
+      "method": "罗尔定理及解导数方程",
+      "condition": "多项式连续、可导，且h(0)=h(1)=0。",
+      "explanation": "3ξ²−1=0，区间内ξ=1/√3。"
+    }
+  },
+  {
+    "id": "M04",
+    "fixed": "f(x)=x²；区间下端0，右端1；问最大值是否存在",
+    "changed": "右端点由包含改为不包含",
+    "source": {
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+      "locator": "§4.3 Extreme Value Theorem"
+    },
+    "a": {
+      "method": "最值定理结合单调性或端点比较",
+      "condition": "函数连续，定义区间闭且有界。",
+      "explanation": "在x=1取得最大值1。"
+    },
+    "b": {
+      "method": "用单调性和上确界判断，不能直接用闭区间最值定理",
+      "condition": "右端点1不在定义区间内。",
+      "explanation": "上确界1，但没有最大值。"
+    },
+    "transfer": {
+      "method": "配方法或驻点检验",
+      "condition": "区间不是闭区间，最值定理不保证；但顶点x=1属于区间。",
+      "explanation": "函数在x=1取得最大值3，不能将定理不适用误作没有最值。"
+    }
+  },
+  {
+    "id": "M05",
+    "fixed": "积分区间[1,+∞)，被积函数x^(−p)",
+    "changed": "p由2改为1",
+    "source": {
+      "title": "OpenStax Calculus Volume 2",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals",
+      "locator": "§3.7 Improper Integrals，p-integrals"
+    },
+    "a": {
+      "method": "p型反常积分或截断后取极限",
+      "condition": "无穷远端的p=2>1。",
+      "explanation": "积分为lim(R→∞)(1−1/R)=1，收敛。"
+    },
+    "b": {
+      "method": "p型反常积分或截断后取极限",
+      "condition": "p=1为发散边界，不满足p>1。",
+      "explanation": "截断积分ln R→+∞，发散。"
+    },
+    "transfer": {
+      "method": "在0端作反常积分极限",
+      "condition": "奇点在有限端点0；∫₀¹x^(−p)dx要求p<1。",
+      "explanation": "lim(ε→0+)(2−2√ε)=2，收敛。"
+    }
+  },
+  {
+    "id": "M06",
+    "fixed": "被积函数x³，右端2",
+    "changed": "左端由−2改为−1",
+    "source": {
+      "title": "OpenStax Calculus Volume 1",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem",
+      "locator": "§5.4 Integrating Even and Odd Functions"
+    },
+    "a": {
+      "method": "奇函数在对称区间积分为0",
+      "condition": "x³为奇函数，积分上下限互为相反数。",
+      "explanation": "结果0。"
+    },
+    "b": {
+      "method": "原函数计算或拆分对称部分",
+      "condition": "x³是奇函数，但[−1,2]不关于原点对称。",
+      "explanation": "[x⁴/4]₋₁²=15/4。"
+    },
+    "transfer": {
+      "method": "拆成奇函数项与偶函数项，分别积分",
+      "condition": "整个被积函数并非奇函数；仅x⁵项抵消，2x²项加倍。",
+      "explanation": "2∫₀³ 2x²dx=36。"
+    }
+  },
+  {
+    "id": "M07",
+    "fixed": "y′+x乘以y的幂=x",
+    "changed": "y的幂由1改为2",
+    "source": {
+      "title": "OpenStax Calculus Volume 2",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+      "locator": "§4.5 First-Order Linear Equations"
+    },
+    "a": {
+      "method": "一阶线性积分因子法（分离变量法也可）",
+      "condition": "可写成y′+P(x)y=Q(x)，未知函数及其导数均一次。",
+      "explanation": "积分因子μ=e^(x²/2)，通解y=1+Ce^(−x²/2)。"
+    },
+    "b": {
+      "method": "分离变量",
+      "condition": "y²使方程非线性；可写成y′=x(1−y²)。",
+      "explanation": "非恒值解可分离dy/(1−y²)=x dx；除法前保留y=±1两种恒值解。"
+    },
+    "transfer": {
+      "method": "积分因子法",
+      "condition": "标准形式P(x)=2，Q(x)=e^x；y一次。",
+      "explanation": "μ=e^(2x)，y=e^x/3+Ce^(−2x)。"
+    }
+  },
+  {
+    "id": "M08",
+    "fixed": "原点为驻点，函数为x²加二次y项",
+    "changed": "y²系数由1改为−1",
+    "source": {
+      "title": "OpenStax Calculus Volume 3",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+      "locator": "§4.7 Second Derivative Test"
+    },
+    "a": {
+      "method": "二阶偏导数判别或直接非负性证明",
+      "condition": "原点梯度为零，D=fxx fyy−fxy²=4>0，fxx=2>0。",
+      "explanation": "原点是严格局部最小值点。"
+    },
+    "b": {
+      "method": "二阶偏导数判别或沿不同方向举反例",
+      "condition": "原点梯度为零，D=−4<0。",
+      "explanation": "原点为鞍点，沿x轴增大、沿y轴减小。"
+    },
+    "transfer": {
+      "method": "直接比较函数值，二阶判别不能下结论",
+      "condition": "D=0，普通二阶判别失效，但f非负且仅在原点为0。",
+      "explanation": "原点仍为严格最小值点；D=0不等价于无极值。"
+    }
+  },
+  {
+    "id": "M09",
+    "fixed": "二阶矩阵A=[[2,1],[4,k]]；问能否使用A⁻¹求解任意Ax=b",
+    "changed": "k由3改为2",
+    "source": {
+      "title": "Fundamentals of Matrix Algebra (Hartman), Mathematics LibreTexts",
+      "url": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Fundamentals_of_Matrix_Algebra_%28Hartman%29/02%3A_Matrix_Arithmetic/2.07%3A_Properties_of_the_Matrix_Inverse",
+      "locator": "§2.7 Invertibility and equations"
+    },
+    "a": {
+      "method": "检验行列式非零后用逆矩阵",
+      "condition": "A为方阵且det(A)=2≠0。",
+      "explanation": "A可逆；任意b均有唯一解。"
+    },
+    "b": {
+      "method": "检查秩或增广矩阵，不可用逆矩阵",
+      "condition": "det(A)=0，且第二行是第一行的两倍。",
+      "explanation": "A不可逆，Ax=b视b可能无解或有无穷多解。"
+    },
+    "transfer": {
+      "method": "三角矩阵行列式判定",
+      "condition": "方阵的对角线乘积−2≠0。",
+      "explanation": "B可逆，任意c均有唯一解。"
+    }
+  },
+  {
+    "id": "M10",
+    "fixed": "系数矩阵[[1,2],[2,4]]，首行等式x+2y=3",
+    "changed": "第二行右端由6改为7",
+    "source": {
+      "title": "Interactive Linear Algebra (Margalit & Rabinoff), Mathematics LibreTexts",
+      "url": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/02%3A_Systems_of_Linear_Equations-_Geometry/2.08%3A_The_Rank_Theorem",
+      "locator": "The Rank Theorem：rank and column space, consistency"
+    },
+    "a": {
+      "method": "增广矩阵消元或秩判别",
+      "condition": "r(A)=r([A|b])=1<未知量个数2。",
+      "explanation": "相容，有无穷多解；x=3−2t，y=t。"
+    },
+    "b": {
+      "method": "增广矩阵消元或秩判别",
+      "condition": "r(A)=1而r([A|b])=2，系数秩与增广秩不等。",
+      "explanation": "第二式减去第一式两倍得0=1，无解。"
+    },
+    "transfer": {
+      "method": "增广矩阵消元并确定自由变量",
+      "condition": "两个独立方程，相容；系数秩与增广秩均2，小于未知量个数3。",
+      "explanation": "令z=t，则y=1+t，x=1−2t；无穷多解。"
+    }
+  },
+  {
+    "id": "M11",
+    "fixed": "A为3×3矩阵，讨论Ax=0",
+    "changed": "r(A)由2改为3",
+    "source": {
+      "title": "Interactive Linear Algebra (Margalit & Rabinoff), Mathematics LibreTexts",
+      "url": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_%28Margalit_and_Rabinoff%29/02%3A_Systems_of_Linear_Equations-_Geometry/2.08%3A_The_Rank_Theorem",
+      "locator": "The Rank Theorem：rank + nullity = number of columns"
+    },
+    "a": {
+      "method": "秩－零度定理",
+      "condition": "零空间维数等于列数减秩；此处3−2>0。",
+      "explanation": "存在非零解，解空间维数1。"
+    },
+    "b": {
+      "method": "秩－零度定理",
+      "condition": "列满秩，3−3=0。",
+      "explanation": "仅零解，零空间维数0。"
+    },
+    "transfer": {
+      "method": "秩－零度定理",
+      "condition": "列数为6；行满秩不是列满秩。",
+      "explanation": "零空间维数6−4=2，存在非零解。"
+    }
+  },
+  {
+    "id": "M12",
+    "fixed": "A=[[2,1],[0,k]]，实数域；判断可否通过特征向量相似对角化",
+    "changed": "k由3改为2",
+    "source": {
+      "title": "A First Course in Linear Algebra (Kuttler), Mathematics LibreTexts",
+      "url": "https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_%28Kuttler%29/07%3A_Spectral_Theory/7.02%3A_Diagonalization",
+      "locator": "§7.2 Diagonalization"
+    },
+    "a": {
+      "method": "判断特征值互异",
+      "condition": "两个不同实特征值2、3，具有两个线性无关的特征向量。",
+      "explanation": "可对角化。"
+    },
+    "b": {
+      "method": "检验重根的特征子空间维数",
+      "condition": "唯一特征值2的代数重数为2，但dim ker(A−2I)=1。",
+      "explanation": "只有一个独立特征向量，不能对角化。"
+    },
+    "transfer": {
+      "method": "检验特征向量是否构成基（或直接观察已对角）",
+      "condition": "λ=4的特征空间维数2，λ=−1的维数1，独立特征向量共3个。",
+      "explanation": "可对角化；重特征值本身不是阻碍。"
+    }
+  },
+  {
+    "id": "M13",
+    "fixed": "P(A)=1/2，P(B)=1/2；判断是否独立",
+    "changed": "P(AB)由1/4改为0",
+    "source": {
+      "title": "OpenStax Introductory Statistics 2e",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
+      "locator": "§3.3 Multiplication Rule"
+    },
+    "a": {
+      "method": "独立性乘积判据",
+      "condition": "P(A∩B)=P(A)P(B)。",
+      "explanation": "1/4=1/2×1/2，独立。"
+    },
+    "b": {
+      "method": "独立性乘积判据，区分互斥与独立",
+      "condition": "P(A∩B)=0≠P(A)P(B)=1/4。",
+      "explanation": "互斥但不独立。"
+    },
+    "transfer": {
+      "method": "条件概率独立判据",
+      "condition": "P(D)>0且P(C|D)=P(C)。",
+      "explanation": "P(C∩D)=1/4=P(C)P(D)，独立。"
+    }
+  },
+  {
+    "id": "M14",
+    "fixed": "袋内3红2白，均匀抽2次，记红球次数X；求P(X=2)",
+    "changed": "每次抽后放回改为不放回",
+    "source": {
+      "title": "OpenStax Introductory Statistics 2e",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-chapter-review",
+      "locator": "Chapter 4，Binomial and Hypergeometric experiments"
+    },
+    "a": {
+      "method": "二项分布",
+      "condition": "试验次数固定、两次独立、红球概率恒为3/5。",
+      "explanation": "X~B(2,3/5)，P(X=2)=(3/5)²=9/25。"
+    },
+    "b": {
+      "method": "超几何分布或条件概率连乘",
+      "condition": "有限总体、不放回抽取，第二次红球概率随第一次结果变化。",
+      "explanation": "P(X=2)=(3/5)(2/4)=3/10。"
+    },
+    "transfer": {
+      "method": "超几何分布",
+      "condition": "有限总体内不放回抽取；抽取之间不独立。",
+      "explanation": "C(2,1)C(8,2)/C(10,3)=56/120=7/15。"
+    }
+  },
+  {
+    "id": "M15",
+    "fixed": "Var(X)=4，Var(Y)=9，求Var(X+Y)",
+    "changed": "Cov(X,Y)由0改为2",
+    "source": {
+      "title": "Penn State STAT 414 Introduction to Probability Theory",
+      "url": "https://online.stat.psu.edu/stat414/Lesson24",
+      "locator": "Lesson 24，Several Independent Random Variables，variance of sums"
+    },
+    "a": {
+      "method": "方差和公式，协方差为零时简化",
+      "condition": "Cov(X,Y)=0；不要求额外证明独立。",
+      "explanation": "Var(X+Y)=4+9+2×0=13。"
+    },
+    "b": {
+      "method": "完整方差公式，必须保留协方差项",
+      "condition": "Cov(X,Y)=2≠0。",
+      "explanation": "Var(X+Y)=4+9+2×2=17。"
+    },
+    "transfer": {
+      "method": "线性组合方差公式",
+      "condition": "独立且方差有限推出协方差为0；系数必须平方。",
+      "explanation": "4×5+9×2=38。"
+    }
+  },
+  {
+    "id": "M16",
+    "fixed": "来自正态总体的独立同分布样本n=16，求双侧95%均值置信区间，标准差估计值为4",
+    "changed": "总体标准差已知σ=4改为总体标准差未知、样本标准差s=4",
+    "source": {
+      "title": "OpenStax Introductory Statistics 2e",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-formula-review",
+      "locator": "Chapter 8 Formula Review，known σ and unknown σ confidence intervals"
+    },
+    "a": {
+      "method": "标准正态Z区间",
+      "condition": "正态总体、独立同分布样本且总体标准差σ已知。",
+      "explanation": "10±1.96×4/√16，即[8.04,11.96]（近似）。"
+    },
+    "b": {
+      "method": "Student t区间，自由度15",
+      "condition": "正态总体、独立同分布样本且总体标准差未知，以样本标准差估计。",
+      "explanation": "10±t₀.₉₇₅,₁₅×4/√16，约10±2.131。"
+    },
+    "transfer": {
+      "method": "Student t区间，自由度8",
+      "condition": "正态总体，σ未知，使用s；自由度n−1=8。",
+      "explanation": "23±t₀.₉₅,₈×6/√9，约23±3.719。"
+    }
+  },
+  {
+    "id": "C01",
+    "fixed": "有向无环图 s→a=2，s→b=5，且 b→a 存在",
+    "changed": "b→a 的权值 4→-4",
+    "source": {
+      "title": "Algorithms, 4th Edition: Shortest Paths",
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "locator": "Dijkstra’s algorithm; Acyclic edge-weighted digraphs"
+    },
+    "a": {
+      "method": "Dijkstra 适用，距离为2",
+      "condition": "所有边权均非负",
+      "explanation": "候选路径代价为2和9，较小者为2；非负边权保证已确定距离不会再下降。"
+    },
+    "b": {
+      "method": "Dijkstra 不保证正确；可按拓扑顺序松弛，距离为1",
+      "condition": "有负权边，图无有向环",
+      "explanation": "Dijkstra 会先确定 a 的2，但经 b 的距离为5-4=1；DAG 可拓扑松弛。"
+    },
+    "transfer": {
+      "method": "不能；拓扑松弛得到1",
+      "condition": "负权破坏 Dijkstra 保证，且该图是 DAG",
+      "explanation": "路径 p→r→q 长6-5=1，小于直接路径3。"
+    }
+  },
+  {
+    "id": "C02",
+    "fixed": "一次查询 x=2，数组长度5，不改变数组；只选标准升序二分或顺序扫描",
+    "changed": "中间的4改为0",
+    "source": {
+      "title": "OpenDSA: Search in Sorted Arrays",
+      "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/pubbook/odsa-all-0013bb43-a12f-4ab3-9b86-73b317f1e37e/fall-2024/Public_OpenDSA_F24/html/SortedSearch.html",
+      "locator": "Binary Search; Other Considerations"
+    },
+    "a": {
+      "method": "升序二分查找",
+      "condition": "数组按升序排列，可随机访问",
+      "explanation": "利用中间值排除一半，最坏 O(log n)。"
+    },
+    "b": {
+      "method": "顺序扫描",
+      "condition": "数组并非升序，不能保证二分排除方向正确",
+      "explanation": "在中间0处二分舍弃左边，可能漏掉2；顺序扫描 O(n) 能保证正确。"
+    },
+    "transfer": {
+      "method": "顺序扫描",
+      "condition": "含逆序对，升序二分前提不成立",
+      "explanation": "比较中间3会丢弃左边的11。"
+    }
+  },
+  {
+    "id": "C03",
+    "fixed": "图的边 A→B、B→C，且无其他结点；要求排列满足所有边方向",
+    "changed": "是否额外有 C→A",
+    "source": {
+      "title": "OpenDSA: Topological Sort",
+      "url": "https://opendsa-server.cs.vt.edu/OpenDSA/Books/Catalog/html/GraphTopsort.html",
+      "locator": "Queue-based topological sorting"
+    },
+    "a": {
+      "method": "可以，A,B,C",
+      "condition": "有向无环图",
+      "explanation": "A 零入度，删除后 B 零入度，随后 C。"
+    },
+    "b": {
+      "method": "不能，报告有环",
+      "condition": "有向环导致不存在完整拓扑序",
+      "explanation": "每点初始入度1，没有可移除的顶点。"
+    },
+    "transfer": {
+      "method": "不能；先移除 Q 后算法停滞",
+      "condition": "R 和 S 形成环",
+      "explanation": "剩余 R、S、T 无零入度点；不能把部分序列算完整。"
+    }
+  },
+  {
+    "id": "C04",
+    "fixed": "同一组记录按键升序，两个等键记录标签依次为甲、乙；其他键 2、9 固定",
+    "changed": "输出等键记录的相对顺序",
+    "source": {
+      "title": "OpenDSA: Sorting Terminology and Notation",
+      "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/pubbook/odsa-all-0013bb43-a12f-4ab3-9b86-73b317f1e37e/fall-2024/Public_OpenDSA_F24/html/SortNotation.html",
+      "locator": "Stability definition"
+    },
+    "a": {
+      "method": "此次保持等键相对次序，不能证明算法对所有输入稳定",
+      "condition": "两个键5记录仍甲在乙之前",
+      "explanation": "样本是符合稳定性的证据，不是普遍证明。"
+    },
+    "b": {
+      "method": "此次不稳定，可反证所用排序实现的稳定性",
+      "condition": "两个键5记录次序反转",
+      "explanation": "数值有序不等于稳定；反例足以否定普遍稳定。"
+    },
+    "transfer": {
+      "method": "能，属于不稳定排序反例",
+      "condition": "键8的B、D相对次序反转",
+      "explanation": "等键次序从A,B,D变为A,D,B。"
+    }
+  },
+  {
+    "id": "C05",
+    "fixed": "8位模式 10010110 扩成16位且保持原数值",
+    "changed": "按有符号补码还是无符号解释",
+    "source": {
+      "title": "Cornell CS3410: RISC-V Memory",
+      "url": "https://courses.cs.cornell.edu/cs3410/2026sp/notes/asm-mem.html",
+      "locator": "Sign and zero extension"
+    },
+    "a": {
+      "method": "符号扩展：11111111 10010110",
+      "condition": "有符号补码，最高位1",
+      "explanation": "原数150-256=-106，复制符号位保持负值。"
+    },
+    "b": {
+      "method": "零扩展：00000000 10010110",
+      "condition": "无符号整数，高位填0",
+      "explanation": "原数150，补零后仍为150。"
+    },
+    "transfer": {
+      "method": "零扩展为0x0A35",
+      "condition": "数据是无符号整数",
+      "explanation": "最高位虽为1也不能复制为符号位。"
+    }
+  },
+  {
+    "id": "C06",
+    "fixed": "空Cache共4行，每块8字节，读地址0、32、0；如需选择替换者则用LRU",
+    "changed": "直接映射↔全相联",
+    "source": {
+      "title": "Cornell CS3410: Caches",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html",
+      "locator": "Direct-mapped vs fully associative caches"
+    },
+    "a": {
+      "method": "缺、缺、缺；按块号 mod 4 定位",
+      "condition": "直接映射每个主存块只能进入一行",
+      "explanation": "块0、4同映射到行0，互相替换。"
+    },
+    "b": {
+      "method": "缺、缺、命中；查所有行的标记",
+      "condition": "全相联可将块放入任意空行",
+      "explanation": "两块可以共存，容量足够无需替换。"
+    },
+    "transfer": {
+      "method": "缺、缺、命中",
+      "condition": "全相联，两不同块可分别占用2行",
+      "explanation": "块0和4没有强制映射冲突。"
+    }
+  },
+  {
+    "id": "C07",
+    "fixed": "数据已在有效Cache行中，CPU执行一次写命中；不发生替换，不考虑写缓冲",
+    "changed": "写透↔写回策略",
+    "source": {
+      "title": "Cornell CS3410: Caches",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/caches.html",
+      "locator": "Write-through; Write-back and dirty bit"
+    },
+    "a": {
+      "method": "更新Cache和下一层",
+      "condition": "写透且写命中",
+      "explanation": "每次命中写同步传给下一层。"
+    },
+    "b": {
+      "method": "只写Cache、置脏，不立即更新下一层",
+      "condition": "写回且尚未写回/替换",
+      "explanation": "被修改的数据可暂存于当前行，待写回时更新下一层。"
+    },
+    "transfer": {
+      "method": "先向下一层写回旧块，再复用该行",
+      "condition": "写回策略且旧行是脏的",
+      "explanation": "否则该次修改丢失；这不是写透的逐次写更新。"
+    }
+  },
+  {
+    "id": "C08",
+    "fixed": "4位加法器执行0111+0001，保留低4位1000；非C语言表达式",
+    "changed": "把两个操作数解释为无符号或有符号补码",
+    "source": {
+      "title": "Cornell CS3410: Numbers",
+      "url": "https://www.cs.cornell.edu/courses/cs3410/2024fa/notes/numbers.html",
+      "locator": "Two's complement; arithmetic and representable range"
+    },
+    "a": {
+      "method": "按最高位进位判断，无溢出，结果1000即8",
+      "condition": "无符号表示范围0～15，7+1可表示且无最高位进位",
+      "explanation": "结果在4位无符号范围内。"
+    },
+    "b": {
+      "method": "按同号相加异号结果判断，有正溢出，截断位串1000",
+      "condition": "4位补码范围-8～7，+8不可表示",
+      "explanation": "两个正数相加却得到符号位1；不能只看最高位进位。"
+    },
+    "transfer": {
+      "method": "不溢出，低4位1000即-8",
+      "condition": "-7+(-1)=-8仍可表示；同为负数，结果负",
+      "explanation": "产生最高位进位并不意味着有符号溢出。"
+    }
+  },
+  {
+    "id": "C09",
+    "fixed": "单CPU、无开销/IO，A在0到达运行8，B在2到达运行2；已知剩余时间",
+    "changed": "非抢占最短作业优先↔抢占式最短剩余时间优先",
+    "source": {
+      "title": "OSTEP: Scheduling Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "Shortest Job First; Shortest Time-to-Completion First"
+    },
+    "a": {
+      "method": "A[0,8)，B[8,10)",
+      "condition": "非抢占策略，已运行A不因B到达中断",
+      "explanation": "B更短也必须等A完成。"
+    },
+    "b": {
+      "method": "A[0,2)，B[2,4)，A[4,10)",
+      "condition": "可抢占且B的剩余时间2小于A的6",
+      "explanation": "到达时重新比较剩余CPU时间，先运行B。"
+    },
+    "transfer": {
+      "method": "不抢占；C[0,4)，D[4,6)",
+      "condition": "C只剩1，D需2；新任务剩余时间反而更长",
+      "explanation": "可抢占不等于每次新任务到来必抢占。"
+    }
+  },
+  {
+    "id": "C10",
+    "fixed": "合法文件映射页不驻留，须复用已有可靠后备副本的驻留页框；其他条件相同，不主动写回",
+    "changed": "受害页dirty=0↔1",
+    "source": {
+      "title": "OSTEP: Beyond Physical Memory: Policies",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+      "locator": "§22.9 Considering Dirty Pages"
+    },
+    "a": {
+      "method": "可直接回收受害页框，无需保存内容",
+      "condition": "受害页未修改，后备副本仍有效",
+      "explanation": "丢弃内存副本不会丢失新数据。"
+    },
+    "b": {
+      "method": "先写回受害页的修改数据，再复用",
+      "condition": "受害页被修改，原后备副本不包含新内容",
+      "explanation": "直接复用会导致修改丢失；按实际共享/私有映射策略将修改保存至有效后备位置，不必一概写原文件。"
+    },
+    "transfer": {
+      "method": "不需要，直接回收",
+      "condition": "当前干净且后备副本有效",
+      "explanation": "判定依据是当前是否有未保存修改，不是曾经写过。"
+    }
+  },
+  {
+    "id": "C11",
+    "fixed": "标准计数信号量；仅一线程执行P，之前无等待者且无V",
+    "changed": "初值1↔0",
+    "source": {
+      "title": "OSTEP: Semaphores",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf",
+      "locator": "Definition; Binary Semaphore; Counting Semaphore"
+    },
+    "a": {
+      "method": "P 立即成功返回，消耗一个许可",
+      "condition": "执行P前可用许可为1",
+      "explanation": "至少一个许可可用，因此无需等待。"
+    },
+    "b": {
+      "method": "阻塞等待许可",
+      "condition": "执行P前可用许可为0，且没有V补充",
+      "explanation": "没有可用许可，不能进入受保护区域。"
+    },
+    "transfer": {
+      "method": "第三个P阻塞",
+      "condition": "两个许可均已消耗，当前可用数为0",
+      "explanation": "不是按初值永远允许每个线程进入。"
+    }
+  },
+  {
+    "id": "C12",
+    "fixed": "访问合法虚拟地址、读权限允许，页号3，页内偏移20；无TLB命中，采用请求分页，驻留时页框5",
+    "changed": "当前页驻留标志为1↔0",
+    "source": {
+      "title": "OSTEP: Beyond Physical Memory: Mechanisms",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+      "locator": "Present bit; The Page Fault"
+    },
+    "a": {
+      "method": "查页表获得页框5并结合偏移20完成转换，不发生缺页",
+      "condition": "该合法页当前驻留，PTE可用",
+      "explanation": "TLB不命中仅说明需要页表查询，非缺页。"
+    },
+    "b": {
+      "method": "触发缺页处理，调入后重试访问",
+      "condition": "该页合法且权限允许，但当前不在内存",
+      "explanation": "没有可直接使用的驻留页框。"
+    },
+    "transfer": {
+      "method": "不必；页表查询后填充TLB并完成地址转换",
+      "condition": "页表有效、驻留且允许读",
+      "explanation": "TLB miss与page fault是两类不同事件。"
+    }
+  },
+  {
+    "id": "C13",
+    "fixed": "已建立连接、先前连续字节截至999，收到5字节新段；无序号回绕，无SYN/FIN，不考虑延迟ACK",
+    "changed": "新段起始序号1000↔1005",
+    "source": {
+      "title": "RFC 9293 Transmission Control Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "locator": "Sequence Numbers; Cumulative Acknowledgments"
+    },
+    "a": {
+      "method": "ACK=1005",
+      "condition": "新段恰好接上首个期待字节1000，形成连续数据",
+      "explanation": "收到1000～1004，下一个期待1005。"
+    },
+    "b": {
+      "method": "ACK=1000",
+      "condition": "1000～1004仍缺失，累计ACK不能跨越缺口",
+      "explanation": "即使缓存乱序段，当前连续前缀仍只到999。"
+    },
+    "transfer": {
+      "method": "ACK=230",
+      "condition": "新段填满先前缺口，连续区间延伸至229",
+      "explanation": "不能仅用刚收到数据段的末尾加1，须结合已缓存的连续后段。"
+    }
+  },
+  {
+    "id": "C14",
+    "fixed": "转发IPv4报文总长2020字节、首部20字节无选项、无既有分片、出口MTU=1500，正常支持所需ICMP",
+    "changed": "DF=0↔1",
+    "source": {
+      "title": "RFC 1812 IPv4 Router Requirements; RFC 791",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+      "locator": "5.2.6 Fragmentation and Reassembly; ICMP code 4"
+    },
+    "a": {
+      "method": "可以分片再转发，如1480和520字节数据两片",
+      "condition": "总长超MTU且DF清零，允许路由器分片",
+      "explanation": "例中首片数据1480可被8整除、总长1500，末片数据520、总长540。"
+    },
+    "b": {
+      "method": "不能分片转发；丢弃并报告需分片且DF置位的ICMP错误（按正常发送条件）",
+      "condition": "超MTU且DF置位，路由器不得分片",
+      "explanation": "必须让源端调整报文大小等，而不能无视DF。"
+    },
+    "transfer": {
+      "method": "无需分片，可正常转发",
+      "condition": "报文总长不超过MTU，DF仅禁止分片",
+      "explanation": "DF不是无条件拒绝转发的标志。"
+    }
+  },
+  {
+    "id": "C15",
+    "fixed": "转发表192.0.0.0/8→A、192.16.0.0/16→B、默认→C，无其他条目",
+    "changed": "目标第二字节16↔17",
+    "source": {
+      "title": "RFC 1812 IPv4 Router Requirements",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+      "locator": "5.2.4.3 Route Selection; Longest Match"
+    },
+    "a": {
+      "method": "出口B",
+      "condition": "同时匹配/8和/16，后者前缀更长",
+      "explanation": "匹配多个有效前缀时优先最长匹配。"
+    },
+    "b": {
+      "method": "出口A",
+      "condition": "仅匹配/8和默认路由，不匹配/16",
+      "explanation": "最长有效匹配为/8，不能按更长前缀优先而忽视是否匹配。"
+    },
+    "transfer": {
+      "method": "出口Y",
+      "condition": "第二字节127的高两位为01，匹配10.64.0.0/10，且最长",
+      "explanation": "/10覆盖10.64至10.127开头的地址。"
+    }
+  },
+  {
+    "id": "C16",
+    "fixed": "cwnd=4000字节，已有未确认在途1000字节；不考虑恢复、探测、窗口缩减或其他发送限制",
+    "changed": "rwnd从5000变为2500",
+    "source": {
+      "title": "RFC 5681 TCP Congestion Control",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+      "locator": "3.1 Slow Start and Congestion Avoidance; effective limiting window"
+    },
+    "a": {
+      "method": "min(cwnd,rwnd)-在途=3000字节",
+      "condition": "cwnd=4000小于rwnd=5000，拥塞窗口限制",
+      "explanation": "可在途总量最多4000，扣掉1000。"
+    },
+    "b": {
+      "method": "min(cwnd,rwnd)-在途=1500字节",
+      "condition": "rwnd=2500小于cwnd=4000，接收窗口限制",
+      "explanation": "可在途总量最多2500，扣掉1000。"
+    },
+    "transfer": {
+      "method": "0字节",
+      "condition": "在途已等于较小的接收窗口，发送额度用尽",
+      "explanation": "不能只看拥塞窗口仍有2000余量。"
+    }
+  }
+]
