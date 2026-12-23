@@ -6,12 +6,12 @@
 
 ## 选择版本
 
-当前版本：`3.0.0`（本地候选，16 个默认入口）。本次新增 34 个离线演示和按时间要求调整讲解详略的技能。本分支补充条件辨析训练（未发布，不增加入口）。旧技能的替代用法见[入口迁移表](docs/skill-migration.md)。
+当前版本：`3.0.0`（16 个默认入口）。本次新增 34 个离线演示和按时间要求调整讲解详略的技能。新增「差一个条件」模式（32 对原创题、32 道独立迁移，不增加入口）。旧技能的替代用法见[入口迁移表](docs/skill-migration.md)。
 
 | 版本 | 适合谁 | 下载 |
 | --- | --- | --- |
-| `3.0.0` 本地候选 | 试用离线演示和限时讲解 | [从主分支安装](docs/installation.md) |
-| `v2.8.0` 稳定版 | 继续使用原有的 17 个技能入口 | [稳定版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
+| `v3.0.0` 正式版 | 16 个入口、离线演示、限时讲解与条件辨析 | [Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0) |
+| `v2.8.0` 旧稳定版 | 继续使用原有的 17 个技能入口 | [稳定版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
 | `v3.0.0-rc.1` 预发布版 | 使用 15 个重组后的入口、60 张原有知识卡，以及新增的 24 条知识与 24 道原创题 | [RC Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0-rc.1) |
 | `v2.9.0-dev.1` 历史预发布版 | 使用原有 17 个入口和 60 张公共知识卡 | [历史 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.9.0-dev.1) |
 
@@ -21,14 +21,14 @@
 
 ### Codex CLI
 
-先按下方命令检出主分支，再进入 `kaoyan-408-candidate` 目录运行以下命令，添加本地市场并安装候选版。
+使用正式版标签添加市场并安装插件。
 
 ```powershell
-codex plugin marketplace add .
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0
 codex plugin add kaoyan-408@kaoyan-408
 ```
 
-需要稳定版时，在单独的配置中安装 v2.8.0。
+需要回退时，在单独的配置中安装 v2.8.0。
 
 ```powershell
 codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
@@ -39,7 +39,7 @@ codex plugin list --json
 若客户端支持本地市场，也可以先检出所选版本，在客户端的插件目录选择该仓库提供的市场。以下两条分别准备当前版本和回退版本；按需要选择一条执行。
 
 ```powershell
-git clone --branch main --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-candidate
+git clone --branch v3.0.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-current
 git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-previous
 ```
 
@@ -47,7 +47,7 @@ git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugi
 
 ### 构建与校验
 
-候选版尚未发布。参照[构建与校验步骤](docs/release-3.0.0.md)在本地生成 ZIP 和 SHA-256 文件。
+正式版 ZIP 与 SHA-256 文件见 Release。也可参照[构建与校验步骤](docs/release-3.0.0.md)在本地生成 ZIP 和 SHA-256 文件。
 
 ### 开始一段学习
 

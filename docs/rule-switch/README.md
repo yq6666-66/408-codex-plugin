@@ -14,7 +14,7 @@
 ## 07-质量与风险
 验证题库完整性、ID、范围、题面隔离和流程反例；独立盲解；静态门禁不代替宿主行为测试。即时正确不是掌握。
 ## 08-变更记录
-2026-12-22 至 2026-12-23 北京时间 01–09 逐项确认，2026-12-23 18:09 明确批准 README 与开工。基线 main 06d2705cc86228401ce6df20e05890e7e7a28cfb；仅 feat/rule-switch，不合并、不发布。
+2026-12-22 至 2026-12-23 北京时间 01–09 逐项确认，2026-12-23 18:09 明确批准 README 与开工。基线 main 06d2705cc86228401ce6df20e05890e7e7a28cfb；初始实现仅在 feat/rule-switch。2026-12-23 20:37 用户明确批准将已验证分支纳入 3.0.0 正式版。
 ## 09-技术文档
 [模式](../../plugins/kaoyan-408/references/modes/rule-switch.md)；[题面](../../plugins/kaoyan-408/references/rule-switch/questions.json) 和 [讲评库](../../plugins/kaoyan-408/references/rule-switch/answers.json) 按相同稳定 ID 对应。题面库保留内部选题范围/主题，但禁止显示在题号或作答前泄题。新题组同时加入题面和答案库，保持 ID 唯一，排除其他变量变化；逐题盲解并核对方法、条件，独立迁移必须采用新情境。规则出处是知识依据（不是题源）；无法验证标待核。无新学习记录 Schema；使用现有记录契约。
 ## README 使用示例
@@ -33,4 +33,4 @@
 - Linux 临时隔离 checkout，现有固定开发依赖（无新运行依赖）：版本检查、资源同步、技能同步、知识验证、仓库验证均通过；全量 unittest 618 项，616 通过、2 跳过（Windows 专属编码）。Semgrep 1.162.0 禁用版本更新检查后单独运行原仓库扫描参数，8 规则、603 文件、0 findings；默认排除项保持。原 check.py 在 Semgrep 版本查询阶段等待，单独完成后续门禁，不声称一次命令已退出成功。
 - 使用本机官方 skill-creator quick_validate.py 对 16 个入口实际验证，16/16；本机没有独立 plugin-creator 验证器，读取 OpenAI 公共 plugin-json-spec.md（SHA-256 5d7223255decc44fcb93f3aa80bb17afc1469b2d3c339d65d9473c5c0c54fcdd）走项目已有 spec-backed repository fallback；生成并校验当前 plugin tree evidence。插件包不等于真实宿主教学验收。
 
-- 本地候选 ZIP 构建成功：170 个允许清单文件；SHA-256 b0440ed2a4f257e0c9d2efe277323f5322005b3f905e199acebf98ffbe3c30a8（未上传、未发布）。仅文档记录不改变插件树。
+- 本地候选 ZIP 构建成功：170 个允许清单文件；SHA-256 b0440ed2a4f257e0c9d2efe277323f5322005b3f905e199acebf98ffbe3c30a8（分支验收时未上传、未发布；正式发布以对应 Release 为准）。仅文档记录不改变插件树。
