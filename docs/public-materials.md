@@ -33,3 +33,7 @@
 来源册收录课程作者、教材、语言教学机构、正式规范及政府刊载文本。包内使用项目原创表述、原创例题和链接；未将课程讲义、网页全文、原题、图表或答案打入候选包。
 
 两位未见答案的求解者完成了本批独立作答。首轮发现补码加法器输入的解释有两种，修订后重新盲解。24 道最终题面及额外一道卡片自测均有[逐题答案对照和绑定哈希](../eval/candidate-materials/blind-review.json)。
+
+## 差一个条件分支材料
+
+[题面](../plugins/kaoyan-408/references/rule-switch/questions.json)不含评分和解析；[评分与规则来源](../plugins/kaoyan-408/references/rule-switch/answers.json)仅获准讲评后读取。题目为原创，非真题，不代表完整最新大纲覆盖。

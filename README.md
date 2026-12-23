@@ -6,12 +6,12 @@
 
 ## 选择版本
 
-当前版本：`3.0.0`（本地候选，16 个默认入口）。本次新增 34 个离线演示和按时间要求调整讲解详略的技能。旧技能的替代用法见[入口迁移表](docs/skill-migration.md)。
+当前版本：`3.0.0`（16 个默认入口）。本次新增 34 个离线演示和按时间要求调整讲解详略的技能。新增「差一个条件」模式（32 对原创题、32 道独立迁移，不增加入口）。旧技能的替代用法见[入口迁移表](docs/skill-migration.md)。
 
 | 版本 | 适合谁 | 下载 |
 | --- | --- | --- |
-| `3.0.0` 本地候选 | 试用离线演示和限时讲解 | [从主分支安装](docs/installation.md) |
-| `v2.8.0` 稳定版 | 继续使用原有的 17 个技能入口 | [稳定版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
+| `v3.0.0` 正式版 | 16 个入口、离线演示、限时讲解与条件辨析 | [Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0) |
+| `v2.8.0` 旧稳定版 | 继续使用原有的 17 个技能入口 | [稳定版 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0) |
 | `v3.0.0-rc.1` 预发布版 | 使用 15 个重组后的入口、60 张原有知识卡，以及新增的 24 条知识与 24 道原创题 | [RC Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v3.0.0-rc.1) |
 | `v2.9.0-dev.1` 历史预发布版 | 使用原有 17 个入口和 60 张公共知识卡 | [历史 Release](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.9.0-dev.1) |
 
@@ -21,14 +21,14 @@
 
 ### Codex CLI
 
-先按下方命令检出主分支，再进入 `kaoyan-408-candidate` 目录运行以下命令，添加本地市场并安装候选版。
+使用正式版标签添加市场并安装插件。
 
 ```powershell
-codex plugin marketplace add .
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0
 codex plugin add kaoyan-408@kaoyan-408
 ```
 
-需要稳定版时，在单独的配置中安装 v2.8.0。
+需要回退时，在单独的配置中安装 v2.8.0。
 
 ```powershell
 codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
@@ -39,7 +39,7 @@ codex plugin list --json
 若客户端支持本地市场，也可以先检出所选版本，在客户端的插件目录选择该仓库提供的市场。以下两条分别准备当前版本和回退版本；按需要选择一条执行。
 
 ```powershell
-git clone --branch main --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-candidate
+git clone --branch v3.0.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-current
 git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-previous
 ```
 
@@ -47,7 +47,7 @@ git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugi
 
 ### 构建与校验
 
-候选版尚未发布。参照[构建与校验步骤](docs/release-3.0.0.md)在本地生成 ZIP 和 SHA-256 文件。
+正式版 ZIP 与 SHA-256 文件见 Release。也可参照[构建与校验步骤](docs/release-3.0.0.md)在本地生成 ZIP 和 SHA-256 文件。
 
 ### 开始一段学习
 
@@ -56,6 +56,7 @@ git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugi
 | 发给插件的请求 | 本轮要得到的帮助 |
 | --- | --- |
 | FIFO 有 3 个空页框，依次访问 1、2、3、1、4。我在第 4 次访问把 1 挪到了队尾。我从哪里开始错？只给提示，别说最后淘汰谁。 | 找到第一处错，留出下一步自己判断。 |
+| 使用 $kaoyan-variant-lab 开始差一个条件，数学二与 408 混合快练。 | 单题独立作答，条件与方法分别判定，双题后再揭示差异及迁移。 |
 | 给我一组能区分 FIFO 与 LRU 的原创对照题，每题两个空页框。我先独立做。 | 先见题面，作答后再看首次分歧与验算。 |
 | 我的记录是：分页题看完解析后立即重做正确；Cache 题隔天独立答对一次；TCP 没有记录。按这三个主题列出覆盖和证据。 | 区分立即重做、一次独立作答和未覆盖。 |
 | 我考数学二和 408，这周共 8 小时，周末有 4 小时，帮我排一周。 | 分配总计 8 小时；规划和实际完成分别展示。 |
@@ -87,7 +88,7 @@ git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugi
 | `kaoyan-math-coach` | 数学一／二的推导、条件和计算。 |
 | `kaoyan-english-coach` | 英语一／二的阅读、翻译与写作。 |
 | `kaoyan-politics-coach` | 理论辨析、材料题和背诵复测。 |
-| `kaoyan-variant-lab` | 自编最小对照题，给出两种条件的首次分歧与可复算依据。 |
+| `kaoyan-variant-lab` | 自编最小对照题；差一个条件模式逐题练习、辨析方法和必要条件、再做迁移复测。 |
 | `kaoyan-written-answer-rubric` | 按练习口径或授权分值表逐步评分，说明等价解与待人工判断项。 |
 
 ### 真题、资料与招生
@@ -101,6 +102,10 @@ git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugi
 | `kaoyan-syllabus-diff` | 对照同科同卷型、同发布层级的两版原文，标明差异和缺证位置。 |
 
 原有 17 种用法及退出默认清单的 8 个名称均列在[旧入口迁移表](docs/skill-migration.md)。
+
+## 差一个条件（Rule Switch）
+
+本分支提供 32 对原创题及 32 道独立迁移题：数学一／二共用 12 对、数学一专属概率 4 对、408 四科各 4 对。支持五分钟快练、指定考点和混合练习。直接指定 `$kaoyan-variant-lab` 或说“差一个条件”；普通 A/B 不变。[流程、题库维护与验收](docs/rule-switch/README.md)。
 
 ## 408 知识点依据
 

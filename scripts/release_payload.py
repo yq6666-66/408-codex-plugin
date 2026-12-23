@@ -53,7 +53,7 @@ RC1_RESOURCES = {
     "modes/paper-discover.md", "modes/paper-analyze.md",
     "study-materials/entries.json", "study-materials/questions.json", "study-materials/sources.json",
 }
-CANDIDATE_RESOURCES = RC1_RESOURCES | {"time-sensitive-response-contract.md"}
+CANDIDATE_RESOURCES = RC1_RESOURCES | {"time-sensitive-response-contract.md", "modes/rule-switch.md", "rule-switch/questions.json", "rule-switch/answers.json"}
 CANDIDATE_RUNTIME_SCRIPTS = {
     "visual_demos.py",
 }

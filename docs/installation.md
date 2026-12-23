@@ -2,23 +2,23 @@
 
 ## 选择并安装版本
 
-主分支的 3.0.0 候选版含 16 个入口。需要原有 17 个入口时使用 [v2.8.0](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)，或参考[入口迁移表](skill-migration.md)。
+v3.0.0 正式版含 16 个入口。需要原有 17 个入口时使用 [v2.8.0](https://github.com/yq6666-66/408-codex-plugin/releases/tag/v2.8.0)，或参考[入口迁移表](skill-migration.md)。
 
 按需要选择一条命令检出仓库。支持本地市场的客户端可以选择仓库根目录，安装并启用插件。重新加载客户端并开启新对话后核对版本。
 
 ```powershell
-git clone --branch main --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-candidate
+git clone --branch v3.0.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-current
 git clone --branch v2.8.0 --depth 1 https://github.com/yq6666-66/408-codex-plugin.git kaoyan-408-previous
 ```
 
-使用 Codex CLI 时，在 kaoyan-408-candidate 目录中运行第一条命令，或使用第二条命令添加稳定版市场。已有同名市场时先确认来源并按下文的恢复步骤处理。最后安装插件并核对版本。
+使用 Codex CLI 时，在 kaoyan-408-current 目录中运行第一条命令，或使用第二条命令添加正式版市场。已有同名市场时先确认来源并按下文的恢复步骤处理。最后安装插件并核对版本。
 
 ```powershell
 codex plugin marketplace add .
 ```
 
 ```powershell
-codex plugin marketplace add yq6666-66/408-codex-plugin --ref v2.8.0
+codex plugin marketplace add yq6666-66/408-codex-plugin --ref v3.0.0
 ```
 
 ```powershell
